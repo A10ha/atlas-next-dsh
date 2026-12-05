@@ -59,7 +59,7 @@ Atlas bundle 与现有所属模块一起安装本服务。`atlasDashboard.snapsh
 
 #### 模型看到的内容
 
-状态检查读取官方账户可用性或供应商模型目录，不发送会话内容。
+`atlasDashboard.checkModel(provider, model)` 读取官方账户可用性或供应商模型目录，不发送会话内容。
 
 #### Token 影响
 

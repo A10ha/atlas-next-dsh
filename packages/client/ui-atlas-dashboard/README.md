@@ -61,7 +61,7 @@ The [companion status component](../../atlas/atlas-dashboard/README.md) defines 
 
 #### What the model sees
 
-Status checks query provider metadata and send no conversation content.
+The status bar calls `atlasDashboard.checkModel(provider, model)` to read provider metadata without sending conversation content.
 
 #### Token effect
 

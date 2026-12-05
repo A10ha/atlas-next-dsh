@@ -20,6 +20,7 @@
 
 Host 入口随包提供类型声明，例如 `import type { MemoryEntry } from '@atlas-next/dsh-atlas/memory'`。从 `@atlas-next/dsh-atlas/client` 导入 `AtlasClientRemotes` 类型可检查远程接口的请求和返回值。浏览器模块由 DSH Web 加载器启动。
 
+<a id="use-and-remove"></a>
 ## 使用与卸载
 
 使用 DSH LiveShare 时，查看者可以阅读获授权的原生会话。随手记、记忆库及其他 Atlas 私人界面只在所有者页面加载。

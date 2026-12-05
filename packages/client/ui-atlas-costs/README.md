@@ -9,8 +9,6 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-On stock DSH `0.2.2-rc.5`, expand Remote account balance in Settings → Usage statistics and choose a provider to see its query settings and results.
-
 Open Settings → Usage statistics to inspect native Session tokens, the model heatmap and request logs. Select Learning usage for its own totals and reference-cost estimates. Search provider and model summaries, open conversations and configure reference pricing. Estimates are separate from provider bills and account balances.
 
 ## Table of Contents
@@ -24,6 +22,8 @@ Open Settings → Usage statistics to inspect native Session tokens, the model h
 
 <a id="use-this-package"></a>
 ## Use this package
+
+On stock DSH `0.2.2-rc.5`, expand Remote account balance in Settings → Usage statistics and choose a provider to see its query settings and results.
 
 Open Settings → Usage statistics, alongside Models and providers. The page defaults to the last seven local calendar days; Today, Last 30 days, All time and Custom dates are also available. Custom dates include both selected local days; today ends at the current time. Invalid or future date ranges are not submitted. The compact overview shows tokens, calls, sessions and cache-hit percentage. The heatmap has one row per provider/model and one column per time bucket. All cells use the same intensity scale relative to the period’s busiest cell. Hatching marks an incomplete scan. Input, output, cache read and cache write are separate; reasoning is included in output and is never added twice. Request logs, Providers, Models and Pricing tabs provide searchable tables with 20 rows per page, expandable token totals and timestamp links to native Sessions. Pricing accepts a currency and four nonnegative per-million token rates, with up to six decimal places. Current reference rates estimate every selected period; missing rates or usage remain unpriced and different currencies never combine. Saved versions remain in backups; these estimates do not create billing records or enable budgets.
 

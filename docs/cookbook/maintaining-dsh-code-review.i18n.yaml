@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/cookbook/maintaining-dsh-code-review.md
 /maintaining-the-dsh-code-review-skill:
-  en: 7356eb0a9cc41144
-  zh: 3194fbcf27f4fac1
+  en: 0455a7a3e3829219
+  zh: 99b1943937b39198
 /maintaining-the-dsh-code-review-skill/what-the-maintainer-receives:
   en: 1c4d0f340591ca39
   zh: 81bd728a7c2296cb

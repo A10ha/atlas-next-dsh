@@ -25,7 +25,7 @@ kind: "package-reference"
 <a id="use-this-package"></a>
 ## 使用此包
 
-[Atlas bundle](../../bundle/atlas-app/README.zh.md) 保留此插件为禁用行。[设计档案](../../../atlas/branding/README.zh.md)保存已选 02E 图稿与源码快照。自定义组合可将它与原生 Client 本地化、渲染器和侧栏包一同挂载。它没有配置字段。
+[Atlas bundle](../../bundle/atlas-app/README.zh.md) 保留此插件为禁用行。它显示随包提供的 [Atlas 标记](src/client/assets/atlas-mark.png)。自定义组合可将它与原生 Client 本地化、渲染器和侧栏包一同挂载。它没有配置字段。
 
 标记遵循宿主请求的尺寸，并在两种主题中保留铜橙配色。Client 语言切换使用现有本地化服务；产品名保持为 Atlas Next。
 

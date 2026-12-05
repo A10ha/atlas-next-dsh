@@ -22,7 +22,10 @@ import { en, zh, type CostsKey } from './locales.ts'
 const NS = 'atlas.costs'
 declare module '@deepseek-ai/dsh-client-ui-slots' {
   interface LocaleNamespaceMap { 'atlas.costs': CostsKey }
-  interface SlotMap { 'atlas.usage.balance': { kind: 'single'; scope: 'root' } }
+  interface SlotMap {
+    /** 注册用量统计页末尾唯一的账户余额组件。页面不传入属性，组件通过注入获取余额状态和操作。没有贡献时不显示余额区域。 */
+    'atlas.usage.balance': { kind: 'single'; scope: 'root' }
+  }
 }
 /** 标准插槽和原生用量 Remote。 */
 export const inject = ['slots', 'locale', 'remote', 'remote.atlasCosts', 'uiWorkspace']

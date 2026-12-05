@@ -35,7 +35,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@deepseek-ai/dsh-atlas-browser` | yes | Explicit Atlas browser work mode using the native isolated Playwright MCP provider |
 | `@deepseek-ai/dsh-atlas-channels` | yes | Atlas Bot nodes, four platform adapters and ABP channel routing |
 | `@deepseek-ai/dsh-atlas-costs` | yes | Native session usage monitoring and historical Atlas billing storage |
-| `@deepseek-ai/dsh-atlas-dashboard` | no | Read-only live Atlas configuration and runtime status summaries |
+| `@deepseek-ai/dsh-atlas-dashboard` | yes | Live Atlas runtime summaries and model route checks |
 | `@deepseek-ai/dsh-atlas-decision` | yes | Audited TypeSafe Jev decisions shared by Atlas knowledge and tool review |
 | `@deepseek-ai/dsh-atlas-learning` | yes | Opt-in incremental Atlas knowledge extraction through native Agents and reviewed atomic submission |
 | `@deepseek-ai/dsh-atlas-memory` | yes | Trusted scoped Atlas memory and reviewed reusable methods |

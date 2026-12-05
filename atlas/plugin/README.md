@@ -20,6 +20,7 @@ Enable the official Custom plugin indexes bundle in the desktop profile to add a
 
 The package includes declarations for its host entry points. For example, use `import type { MemoryEntry } from '@atlas-next/dsh-atlas/memory'`. Import the `AtlasClientRemotes` type from `@atlas-next/dsh-atlas/client` to check remote requests and return values. The DSH Web loader starts the browser module.
 
+<a id="use-and-remove"></a>
 ## Use and remove
 
 With DSH LiveShare, viewers can read native conversations they have access to. Quick note, Memory library, and other private Atlas surfaces load only on the owner's page.

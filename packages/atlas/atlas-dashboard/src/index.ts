@@ -26,7 +26,9 @@ const nativeSession: typeof sessionRuntime = sessionRuntime
 
 /** 控制同一路由的探测频次和最长等待时间。 */
 export interface Config {
+  /** 同一路由的最短检查间隔（毫秒），从上次检查开始时计。 */
   modelCheckIntervalMs: number
+  /** 每次供应商检查的最长等待时间（毫秒）。 */
   modelCheckTimeoutMs: number
 }
 /** 默认每分钟检测一次可见路由。 */

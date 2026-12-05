@@ -41,4 +41,4 @@ The storage adapter leaves requests and their cache keys unchanged.
 <a id="dev-note"></a>
 ### Dev Note
 
-The [compatibility record](../../../atlas/evidence/dsh-plugin-phase3-2026-12-04.md#后台学习与-jev-判断) identifies the release tested with this adapter.
+See the [plugin guide](../../../atlas/plugin/README.md#use-and-remove) for the supported DSH release and Jev setup.

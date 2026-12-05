@@ -1437,6 +1437,18 @@ interface RecoveryStatus {
 
 [仪表盘服务](../../packages/atlas/atlas-dashboard/README.zh.md) 汇总易失且分别标记可用性的事实。`revision` 在单个 Host 进程内排序通知，`observedAt` 表示摘要读取时间，不是远端测试时间。原生访问检查过滤会话专属活动。
 
+### `ModelProbe`
+
+模型检查返回最近一次供应商检查的结果与完成时间。DeepSeek 官方 API 检查账户鉴权和可用性。其他路由检查供应商目录是否列出所选模型。实际对话请求单独记录。
+
+```ts type-equiv
+/** 检查结果和完成时间，不包含密钥、余额金额或端点地址。 */
+interface ModelProbe {
+  result: ModelProbeResult
+  checkedAt: number
+}
+```
+
 ### `DashboardFact`
 
 ```ts type-equiv
@@ -1802,9 +1814,16 @@ Source: [`packages/atlas/atlas-costs/src/index.ts`](../../packages/atlas/atlas-c
 
 ### `ctx.atlasDashboard` — `AtlasDashboard`
 
-只读摘要与合并状态流，卸载仅关闭订阅，不取消业务任务。
+卸载时结束状态流和本服务的模型探测。
 
 ```ts cordis-catalog
+/** 仅由配置档所有者检查已保存的路由，同一时限内复用结果。
+ * @param provider 已选供应商。
+ * @param model 已选模型。
+ * @returns 连接鉴权或目录结果，不发送生成请求。
+ */
+@Remote async checkModel(provider: string, model: string): Promise<ModelProbe>
+
 /** 只读取各来源已持有的状态；局部失败显示未知并保留其他来源。
  * @returns 不含密钥、网络端点、正文或备份文件的快照。
  */

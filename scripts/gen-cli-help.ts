@@ -179,7 +179,7 @@ export async function collectCliHelp(
 async function collectHelp(): Promise<HelpPage[]> {
   const directory = mkdtempSync(join(tmpdir(), 'dsh-cli-help-'))
   const profiles = Object.keys(PROFILE_TEMPLATES)
-  // Concurrent profile boots share the repository worker budget.
+  // 每次帮助查询都启动隔离的 CLI。限制并发启动数，给同时运行的文档编译留出资源。
   const reader = prefetchHelp(async (args, signal) => {
     // Each invocation boots against its own empty Harness and agents homes.
     const home = mkdtempSync(join(directory, 'invocation-'))
@@ -207,7 +207,7 @@ async function collectHelp(): Promise<HelpPage[]> {
     } finally {
       signal.removeEventListener('abort', abort)
     }
-  }, topLevelHelpArgs(profiles), defaultParallelism())
+  }, topLevelHelpArgs(profiles), Math.min(2, defaultParallelism()))
   try {
     return await collectCliHelp(reader.readHelp, profiles)
   } finally {

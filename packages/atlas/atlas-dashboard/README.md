@@ -59,7 +59,7 @@ The [companion status component](../../client/ui-atlas-dashboard/README.md) defi
 
 #### What the model sees
 
-Status checks query official account availability or a provider model directory. They send no conversation content.
+`atlasDashboard.checkModel(provider, model)` queries official account availability or a provider model directory. It sends no conversation content.
 
 #### Token effect
 

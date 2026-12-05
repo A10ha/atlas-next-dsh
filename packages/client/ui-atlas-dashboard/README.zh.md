@@ -61,7 +61,7 @@ Atlas bundle 将本插件挂载到 `main.status`。配置项 `retryIntervalMs` �
 
 #### 模型看到的内容
 
-状态检查读取供应商元数据，不发送会话内容。
+状态栏通过 `atlasDashboard.checkModel(provider, model)` 读取供应商元数据，不发送会话内容。
 
 #### Token 影响
 

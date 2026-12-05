@@ -600,6 +600,25 @@ export interface PricingConfig {
 ```
 <!-- END GENERATED config-catalog:@deepseek-ai/dsh-atlas-costs -->
 
+<!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-atlas-dashboard -->
+<a id="deepseek-aidsh-atlas-dashboard"></a>
+
+## `@deepseek-ai/dsh-atlas-dashboard`
+
+- `inject`: `atlasMemory` · `atlasLearning` · `atlasDecision` · `atlasResources` · `atlasChannels` · `atlasRecovery` · `agents` · `settings` · `remoteAccess` · `llm` · `credentials`
+- `source`: [`packages/atlas/atlas-dashboard/src/index.ts:28`](../packages/atlas/atlas-dashboard/src/index.ts)
+
+```ts config-catalog
+/** 控制同一路由的探测频次和最长等待时间。 */
+export interface Config {
+  /** 同一路由的最短检查间隔（毫秒），从上次检查开始时计。 */
+  modelCheckIntervalMs: number
+  /** 每次供应商检查的最长等待时间（毫秒）。 */
+  modelCheckTimeoutMs: number
+}
+```
+<!-- END GENERATED config-catalog:@deepseek-ai/dsh-atlas-dashboard -->
+
 <!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-atlas-decision -->
 <a id="deepseek-aidsh-atlas-decision"></a>
 
@@ -5329,7 +5348,6 @@ These load from a `cordis.yml` entry with no `config:` block; they declare no co
 | `@deepseek-ai/dsh-api-account-controller` | `deepseekAccount` · `agents` | [`packages/api/account-controller/src/index.ts`](../packages/api/account-controller/src/index.ts) |
 | `@deepseek-ai/dsh-api-remote-access` | — | [`packages/api/remote-access/src/index.ts`](../packages/api/remote-access/src/index.ts) |
 | `@deepseek-ai/dsh-api-remotes` | `typertGateway` | [`packages/api/remotes/src/index.ts`](../packages/api/remotes/src/index.ts) |
-| `@deepseek-ai/dsh-atlas-dashboard` | `atlasMemory` · `atlasLearning` · `atlasDecision` · `atlasResources` · `atlasChannels` · `atlasRecovery` · `agents` · `settings` · `remoteAccess` | [`packages/atlas/atlas-dashboard/src/index.ts`](../packages/atlas/atlas-dashboard/src/index.ts) |
 | `@deepseek-ai/dsh-authorization` | `credentials` | [`packages/credentials/authorization/src/index.ts`](../packages/credentials/authorization/src/index.ts) |
 | `@deepseek-ai/dsh-browser-use` | — | [`packages/browser-use/browser-use/src/index.ts`](../packages/browser-use/browser-use/src/index.ts) |
 | `@deepseek-ai/dsh-client-file-upload` | `agents` · `attachments` · `commands` · `connection` | [`packages/client/file-upload/src/index.ts`](../packages/client/file-upload/src/index.ts) |

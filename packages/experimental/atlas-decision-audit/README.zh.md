@@ -41,4 +41,4 @@ kind: "package-reference"
 <a id="dev-note"></a>
 ### 开发备注
 
-测试使用的发行版见[兼容记录](../../../atlas/evidence/dsh-plugin-phase3-2026-12-04.md#后台学习与-jev-判断)。
+支持的 DSH 版本与 Jev 设置见[插件指南](../../../atlas/plugin/README.zh.md#use-and-remove)。

@@ -40,4 +40,4 @@ Office 预览通过 Workspace Files 检查源文件授权与版本，再使用 `
 
 ## 相关记录
 
-[后台调度提案](../../proposed/simplification/2026-09-17-defer-office-background-scheduling.zh.md) 质疑没有生产调用方时保留推测性优先级的必要性；本记录仍定义已实现的行为。
+[后台调度提案](https://github.com/deepseek-ai/deepseek-harness/blob/master/.agents/notes/proposed/simplification/2026-09-17-defer-office-background-scheduling.md) 质疑没有生产调用方时保留推测性优先级的必要性；本记录仍定义已实现的行为。

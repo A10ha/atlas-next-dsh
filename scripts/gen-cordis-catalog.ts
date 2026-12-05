@@ -374,6 +374,7 @@ export const LINK_MAP: Readonly<Record<string, string>> = {
   LearningStatus: 'atlas.md',
   DashboardSnapshot: 'atlas.md',
   DashboardFact: 'atlas.md',
+  ModelProbe: 'atlas.md',
   MemoryAdmissionVerifier: 'atlas.md',
   MemoryFreezeRequest: 'atlas.md',
   MemoryFrozenBatch: 'atlas.md',

@@ -745,9 +745,15 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
   },
   {
     key: 'atlasDashboard',
-    summary: '只读摘要与合并状态流，卸载仅关闭订阅，不取消业务任务。',
-    description: '只读摘要与合并状态流，卸载仅关闭订阅，不取消业务任务。',
+    summary: '卸载时结束状态流和本服务的模型探测。',
+    description: '卸载时结束状态流和本服务的模型探测。',
     methods: [
+      {
+        signature: '@Remote async checkModel(provider: string, model: string): Promise<ModelProbe>',
+        description: '仅由配置档所有者检查已保存的路由，同一时限内复用结果。',
+        parameters: [{ name: 'provider', description: '已选供应商。' }, { name: 'model', description: '已选模型。' }],
+        returns: '连接鉴权或目录结果，不发送生成请求。',
+      },
       {
         signature: '@Remote(\'snapshot\') snapshot(): DashboardSnapshot',
         description: '只读取各来源已持有的状态；局部失败显示未知并保留其他来源。',
@@ -9203,6 +9209,14 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'ModelObservation',
     declaration: 'export interface ModelObservation {\n    sessionId: SessionId;\n    provider: string;\n    model: string;\n    busy: boolean;\n    result: \'success\' | \'failure\' | null;\n    checkedAt: number | null;\n}',
+  },
+  {
+    name: 'ModelProbe',
+    declaration: 'export interface ModelProbe {\n    result: ModelProbeResult;\n    checkedAt: number;\n}',
+  },
+  {
+    name: 'ModelProbeResult',
+    declaration: 'export type ModelProbeResult = \'connected\' | \'connection-failed\' | \'credential-required\' | \'account-unavailable\' | \'connection-unverified\' | \'listed\' | \'not-listed\' | \'catalog-unavailable\';',
   },
   {
     name: 'ModelProviderGroup',

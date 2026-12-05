@@ -3289,6 +3289,11 @@
     },
     {
       "doc": "docs/subsystems/atlas.md",
+      "symbol": "ModelProbe",
+      "source": "packages/atlas/atlas-dashboard/src/types.ts"
+    },
+    {
+      "doc": "docs/subsystems/atlas.md",
       "symbol": "DashboardFact",
       "source": "packages/atlas/atlas-dashboard/src/types.ts"
     },

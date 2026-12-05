@@ -25,7 +25,7 @@ This optional plugin displays the Atlas Next name and copper memory-seed mark in
 <a id="use-this-package"></a>
 ## Use this package
 
-The [Atlas bundle](../../bundle/atlas-app/README.md) retains this plugin as a disabled row. Its [design archive](../../../atlas/branding/README.md) contains the selected 02E artwork and source snapshots. A custom composition can mount it alongside the native Client locale, renderer and sidebar packages. It has no configuration fields.
+The [Atlas bundle](../../bundle/atlas-app/README.md) retains this plugin as a disabled row. It renders the packaged [Atlas mark](src/client/assets/atlas-mark.png). A custom composition can mount it alongside the native Client locale, renderer and sidebar packages. It has no configuration fields.
 
 The mark follows the host's requested size and keeps its copper colors in both themes. Changing the Client language uses the existing locale service; the product name remains Atlas Next.
 
