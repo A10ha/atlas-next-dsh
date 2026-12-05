@@ -77,7 +77,9 @@ export function NoteEditor({ view, update, save, copy, useSaved, onClose, upload
             <span>{value}</span>
             <Tooltip label={t('removeReference', { path: value })} portal>
               <Button variant="ghost" type="button" aria-label={t('removeReference', { path: value })}
-                onClick={() => { setDraft({ assets: draft.assets.filter(item => item !== value) }) }}><IconCloseOutlineRegular size={14} /></Button>
+                onClick={() => { setDraft({ assets: draft.assets.filter(item => item !== value) }) }}>
+                <IconCloseOutlineRegular size={14} />
+              </Button>
             </Tooltip>
           </li>)}
         </ul>}

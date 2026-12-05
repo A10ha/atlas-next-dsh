@@ -45,22 +45,23 @@ function assemble(ctx: Context, stockHost: boolean): void {
     let retry: ReturnType<typeof setTimeout> | undefined
     let pending = false
     const lifetime = new AbortController()
+    const isAborted = (): boolean => lifetime.signal.aborted
     checks.set(null)
     const refresh = async (): Promise<void> => {
-      if (pending || lifetime.signal.aborted || document.hidden) return
+      if (pending || isAborted() || document.hidden) return
       clearTimeout(retry)
       pending = true
       try {
         const response = await ctx.remote.atlasDashboard.checkModel(provider, id)
-        if (!lifetime.signal.aborted) {
+        if (!isAborted()) {
           checks.set({ provider, model: id, result: response.ok ? response.value.result : 'check-unavailable',
             checkedAt: response.ok ? response.value.checkedAt : Date.now() })
         }
       } catch (_error) {
-        if (!lifetime.signal.aborted) checks.set({ provider, model: id, result: 'check-unavailable', checkedAt: Date.now() })
+        if (!isAborted()) checks.set({ provider, model: id, result: 'check-unavailable', checkedAt: Date.now() })
       } finally {
         pending = false
-        if (!lifetime.signal.aborted) retry = setTimeout(check, config.retryIntervalMs)
+        if (!isAborted()) retry = setTimeout(check, config.retryIntervalMs)
       }
     }
     const check = (): void => { void refresh() }

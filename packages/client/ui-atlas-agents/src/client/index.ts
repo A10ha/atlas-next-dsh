@@ -70,6 +70,10 @@ function assemble(ctx: Context, stockHost: boolean): void {
   const t = ctx.locale.bind('atlas.agents'), roles = ctx.remote.atlasRoles, resources = ctx.remote.atlasResources
   const models = new Models(ctx.remote.session)
   const panel = 'atlas-agents' as MainPanelId
+  // 原版宿主只提供插件列表入口，集成宿主还可注册嵌入页面。
+  const navigation: Pick<Context['pluginNavigation'], 'openList'> & Partial<Pick<Context['pluginNavigation'], 'registerDestination'>> =
+    ctx.pluginNavigation
+  const registerDestination = navigation.registerDestination?.bind(navigation)
   const handle = createConfigViewStore(), instance = handle.create(), store: typeof handle = { ...handle, create: () => instance }
   let generation: AbortController | undefined, closed = false, noticeId = 0
   const isClosed = () => closed
@@ -205,10 +209,10 @@ function assemble(ctx: Context, stockHost: boolean): void {
     trashedSkills: () => operation(async () => unwrap(await resources.trashedSkills()), false),
     restoreSkill: id => operation(async () => unwrap(await resources.restoreSkill(id)), 'skillRestored'),
     configureModels: stockHost ? undefined : () => { ctx.emit('settings/open', 'models') },
-    openPlugins: ctx.pluginNavigation.registerDestination === undefined ? () => { ctx.pluginNavigation.openList() } : undefined,
+    openPlugins: registerDestination === undefined ? () => { navigation.openList() } : undefined,
   }
-  if (ctx.pluginNavigation.registerDestination !== undefined) {
-    ctx.effect(() => ctx.pluginNavigation.registerDestination(panel, () => { open('plugins') }))
+  if (registerDestination !== undefined) {
+    ctx.effect(() => registerDestination(panel, () => { open('plugins') }))
   }
   ctx.effect(() => ctx.slots.registerFactory({ name: 'schedule.task.role', scope: 'root' }, AutomationRoleField))
   ctx.slots.inject('main', () => ctx.slots.register({ name: 'main', key: panel, locale: 'atlas.agents', store, inject: () => injected }, ConfigPage))
