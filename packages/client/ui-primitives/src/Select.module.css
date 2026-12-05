@@ -1,0 +1,7 @@
+.field { position: relative; display: inline-flex; min-width: 0; max-width: 100%; vertical-align: middle; }
+.menu { width: 100%; min-width: 0; }
+.trigger { width: 100%; min-width: 0; justify-content: space-between; gap: 12px; padding-inline: 12px; font: inherit; text-align: start; }
+.trigger svg { flex: none; }
+.value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.validation { position: absolute; inset: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+@media (pointer: coarse) { .trigger { min-height: 40px; font-size: 16px; } }

@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.2-alpha.2/atlas-memory-entities/guide.md
+/:
+  en: 304b9375097d29e5
+  zh: f8840f957b6a004c
+/atlas-memory-entities-and-retrieval:
+  en: ce61890684786072
+  zh: b4945126cd3df583
+/atlas-memory-entities-and-retrieval/change:
+  en: 2e537f1f3884ba72
+  zh: 90f1cde635eba32e
+/atlas-memory-entities-and-retrieval/migration:
+  en: 7fb7e8038f74f447
+  zh: f47219907f832af9

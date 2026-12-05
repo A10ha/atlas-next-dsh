@@ -1,0 +1,26 @@
+{
+  "formatVersion": 2,
+  "roots": [
+    {"key":"event:atlas-purge/state","kind":"event","event":"atlas-purge/state","surface":false,"digest":"3a5fa7b5784208b72989208dc8006f301948ea432797c4962dac48797da21573"}
+  ],
+  "types": [],
+  "nodes": {
+    "05d2ae1e0c7f8770": {"kind":"union","types":["1571525adc95a24e","9e07693fd7cd9bab"]},
+    "0657d3ca5ac4e7bf": {"kind":"primitive","type":"number"},
+    "0c4205180f75b9ee": {"kind":"literal","value":false},
+    "12a0cfa619ac4a5f": {"kind":"literal","value":"read-only"},
+    "1571525adc95a24e": {"kind":"literal","value":"never"},
+    "1617419b6980f2cd": {"kind":"literal","value":"atlas-purge/state"},
+    "18fce9540bb20897": {"kind":"literal","value":"danger-full-access"},
+    "21ba7272e7222883": {"kind":"object","properties":[{"name":"approval","type":"05d2ae1e0c7f8770","optional":false},{"name":"preset","type":"4cd48f3e5108bd6e","optional":false},{"name":"sandbox","type":"fab2bb09bc5e3b9d","optional":false}],"indices":[]},
+    "3a5fa7b5784208b7": {"kind":"object","properties":[{"name":"data","type":"757cc200c16d7b1d","optional":false},{"name":"ignorable","type":"dacf3d5f3e4ff619","optional":true},{"name":"seq","type":"0657d3ca5ac4e7bf","optional":false},{"name":"time","type":"0657d3ca5ac4e7bf","optional":false},{"name":"type","type":"1617419b6980f2cd","optional":false}],"indices":[]},
+    "4cd48f3e5108bd6e": {"kind":"primitive","type":"string"},
+    "757cc200c16d7b1d": {"kind":"union","types":["76ff2d3d64fb0a98","ec020ec9d7456c62"]},
+    "76ff2d3d64fb0a98": {"kind":"object","properties":[{"name":"active","type":"0c4205180f75b9ee","optional":false}],"indices":[]},
+    "9e07693fd7cd9bab": {"kind":"literal","value":"ask"},
+    "a3edd1efd1fef21b": {"kind":"literal","value":"workspace-write"},
+    "dacf3d5f3e4ff619": {"kind":"literal","value":true},
+    "ec020ec9d7456c62": {"kind":"object","properties":[{"name":"active","type":"dacf3d5f3e4ff619","optional":false},{"name":"previous","type":"21ba7272e7222883","optional":false}],"indices":[]},
+    "fab2bb09bc5e3b9d": {"kind":"union","types":["12a0cfa619ac4a5f","18fce9540bb20897","a3edd1efd1fef21b"]}
+  }
+}

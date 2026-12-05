@@ -1,0 +1,10 @@
+version: 1
+scenario: atlas-memory-governance
+profile: sdk
+composition: sdk-atlas-memory-governance
+recording: authored
+header:
+  class: sdk-atlas-memory-governance
+  pin: true
+  childSystemPrompts: [1, 2]
+  childToolSchemas: [1, 2]

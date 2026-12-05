@@ -1,0 +1,27 @@
+- dialog "设置":
+  - text: 设置
+  - navigation:
+    - button "通用设置"
+    - button "模型"
+    - button "内置插件"
+    - button "Agent 预设"
+  - button "打开配置文件"
+  - button "关闭"
+  - heading "模型" [level=2]
+  - paragraph: 管理对话模型的连接与凭据，记忆向量化可单独配置。
+  - searchbox "搜索供应商"
+  - button "刷新"
+  - list:
+    - listitem:
+      - text: minimax-cn
+      - img "API 密钥已配置"
+      - text: API 密钥已配置
+      - button "编辑 minimax-cn": 编辑
+      - button "删除 minimax-cn": 删除
+      - text: https://gateway.minimax.example/v1 0 个模型
+    - listitem:
+      - text: Acme Gateway 自定义
+      - button "编辑 Acme Gateway (acme-gateway)": 编辑
+      - button "删除 Acme Gateway (acme-gateway)": 删除
+      - text: https://gateway.acme.example/v1 1 个模型 acme-large
+  - button "添加模型提供商"

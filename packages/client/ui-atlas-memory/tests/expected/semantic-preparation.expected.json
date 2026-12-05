@@ -1,0 +1,190 @@
+[
+  {
+    "language": "en",
+    "state": "unprepared",
+    "text": [
+      "Prepare semantic search",
+      "No preparation in progress.",
+      "Preparation sends missing memories to the embedding service and may incur charges."
+    ],
+    "actions": [
+      {
+        "text": "Prepare this scope",
+        "disabled": false
+      },
+      {
+        "text": "Refresh",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "language": "en",
+    "state": "running-partial",
+    "text": [
+      "Prepare semantic search",
+      "Preparing this scope",
+      "This task: 2/10 prepared · 8 remaining · 0 failed",
+      "Semantic results cover prepared vectors; keyword search remains available for the remaining knowledge."
+    ],
+    "actions": [
+      {
+        "text": "Stop preparation",
+        "disabled": false
+      },
+      {
+        "text": "Refresh",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "language": "en",
+    "state": "cancelled-partial",
+    "text": [
+      "Prepare semantic search",
+      "Preparation stopped",
+      "This task: 2/10 prepared · 8 remaining · 0 failed",
+      "Semantic results cover prepared vectors; keyword search remains available for the remaining knowledge.",
+      "Preparation sends missing memories to the embedding service and may incur charges."
+    ],
+    "actions": [
+      {
+        "text": "Continue preparation",
+        "disabled": false
+      },
+      {
+        "text": "Refresh",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "language": "en",
+    "state": "completed",
+    "text": [
+      "Prepare semantic search",
+      "This preparation is complete",
+      "This task: 10/10 prepared · 0 remaining · 0 failed",
+      "Preparation sends missing memories to the embedding service and may incur charges."
+    ],
+    "actions": [
+      {
+        "text": "Prepare this scope",
+        "disabled": false
+      },
+      {
+        "text": "Refresh",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "language": "en",
+    "state": "disabled",
+    "text": [
+      "Prepare semantic search",
+      "Enable memory embeddings in model settings to prepare a scope."
+    ],
+    "actions": [
+      {
+        "text": "Open model settings",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "state": "unprepared",
+    "text": [
+      "准备语义检索",
+      "当前没有进行中的准备任务。",
+      "开始准备会将待编码的记忆发给向量服务，可能产生费用。"
+    ],
+    "actions": [
+      {
+        "text": "准备当前范围",
+        "disabled": false
+      },
+      {
+        "text": "刷新",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "state": "running-partial",
+    "text": [
+      "准备语义检索",
+      "正在准备当前范围",
+      "本次已准备 2/10 条 · 剩余 8 条 · 失败 0 条",
+      "语义结果覆盖已准备的向量，其余知识仍可通过关键词检索"
+    ],
+    "actions": [
+      {
+        "text": "停止准备",
+        "disabled": false
+      },
+      {
+        "text": "刷新",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "state": "cancelled-partial",
+    "text": [
+      "准备语义检索",
+      "准备已停止",
+      "本次已准备 2/10 条 · 剩余 8 条 · 失败 0 条",
+      "语义结果覆盖已准备的向量，其余知识仍可通过关键词检索",
+      "开始准备会将待编码的记忆发给向量服务，可能产生费用。"
+    ],
+    "actions": [
+      {
+        "text": "继续准备",
+        "disabled": false
+      },
+      {
+        "text": "刷新",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "state": "completed",
+    "text": [
+      "准备语义检索",
+      "本次准备已完成",
+      "本次已准备 10/10 条 · 剩余 0 条 · 失败 0 条",
+      "开始准备会将待编码的记忆发给向量服务，可能产生费用。"
+    ],
+    "actions": [
+      {
+        "text": "准备当前范围",
+        "disabled": false
+      },
+      {
+        "text": "刷新",
+        "disabled": false
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "state": "disabled",
+    "text": [
+      "准备语义检索",
+      "在模型设置中启用记忆向量，即可准备所选范围。"
+    ],
+    "actions": [
+      {
+        "text": "打开模型设置",
+        "disabled": false
+      }
+    ]
+  }
+]

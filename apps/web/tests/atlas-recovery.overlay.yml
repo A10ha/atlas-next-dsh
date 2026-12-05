@@ -1,0 +1,15 @@
+# 使用正式数据布局和本地计时，不访问安装目录。
+- id: ui-plugin-manager
+  config:
+    sidebarEntry: false
+    registryProbeEnabled: false
+- id: atlas-recovery
+  config:
+    home: !!js dshHomePath()
+    maxBackupBytes: 67108864
+    pollIntervalMs: 100
+    defaults:
+      directory: !!js dshHomePath('backups')
+      automatic: false
+      intervalHours: 24
+      keepCount: 7

@@ -1,0 +1,27 @@
+- dialog "设置":
+  - text: 设置
+  - navigation:
+    - button "通用设置"
+    - button "模型"
+    - button "内置插件"
+    - button "Agent 预设"
+  - button "打开配置文件"
+  - button "关闭"
+  - heading "模型" [level=2]
+  - paragraph: 管理对话模型的连接与凭据，记忆向量化可单独配置。
+  - searchbox "搜索供应商"
+  - button "刷新"
+  - list
+  - tablist "添加方式":
+    - tab "第三方模型提供商" [selected]
+    - tab "自定义模型 API"
+  - paragraph: 从内置目录中选择 OpenAI、Anthropic、Kimi 等提供商，填入其 API 密钥即可使用。
+  - tabpanel "第三方模型提供商":
+    - text: 提供商
+    - combobox "提供商": openai-codex
+    - text: API 地址
+    - textbox "API 地址":
+      - /placeholder: https://chatgpt.com/backend-api
+    - group: 模型与高级配置
+    - button "取消"
+    - button "保存"

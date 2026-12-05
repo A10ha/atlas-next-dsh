@@ -1,0 +1,31 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/atlas-takeover-inbox/README.md
+/:
+  en: e70eda3cb71482da
+  zh: bd75fb8380142192
+/deepseek-ai-dsh-experimental-atlas-takeover-inbox:
+  en: a7d7cfa64abf4829
+  zh: ac840c5dee8a2329
+/deepseek-ai-dsh-experimental-atlas-takeover-inbox/summary:
+  en: 813d3f2fd5800c45
+  zh: b0331cab25d527da
+/deepseek-ai-dsh-experimental-atlas-takeover-inbox/table-of-contents:
+  en: 2e89ddb1e73218cb
+  zh: f580927bd62d566e
+/deepseek-ai-dsh-experimental-atlas-takeover-inbox/use-this-package:
+  en: b528b3ac8258692d
+  zh: f97e1d281b7eb258
+/deepseek-ai-dsh-experimental-atlas-takeover-inbox/model-experience:
+  en: 6f37da314ee7eec2
+  zh: 6990439f88f84660
+/deepseek-ai-dsh-experimental-atlas-takeover-inbox/model-experience/kv-cache-effect:
+  en: 62a4b6b752c23e6e
+  zh: 6e91c69957040f5c
+/deepseek-ai-dsh-experimental-atlas-takeover-inbox/known-limitations-and-deferred-work:
+  en: ee3f2d429e01d53f
+  zh: 766dfe037b503560
+/deepseek-ai-dsh-experimental-atlas-takeover-inbox/known-limitations-and-deferred-work/dev-note:
+  en: afa75b7087fce726
+  zh: 4f9024b364cea2a4

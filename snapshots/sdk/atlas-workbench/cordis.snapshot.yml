@@ -1,0 +1,9 @@
+# 回放固定 Session；无需凭证或网络。
+- insert:
+    - id: atlas-workbench-replay
+      name: '@deepseek-ai/dsh-llm-replay'
+      config:
+        providers:
+          - id: atlas-controlled
+            models:
+              - id: atlas-test

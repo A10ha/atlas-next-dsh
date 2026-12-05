@@ -1,0 +1,15 @@
+# 两个 SDK 复用原生会话权限与用户命令，不接入线上模型。
+- id: sdk-app-startup
+  inject: [atlasPurge]
+- insert:
+    - id: purge-presets
+      name: '@deepseek-ai/dsh-agent-preset-registry'
+      config:
+        default: standard
+    - id: purge-standard
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: standard
+        plugins: []
+    - id: atlas-purge
+      name: '@deepseek-ai/dsh-atlas-agents/purge'

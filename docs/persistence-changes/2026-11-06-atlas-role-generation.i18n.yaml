@@ -1,0 +1,28 @@
+# Bilingual-pair consistency record for 2026-11-06-atlas-role-generation.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/persistence-changes/2026-11-06-atlas-role-generation.md
+/:
+  en: 3d5a424ae7d7e46b
+  zh: c22a8e4a62d8cc1a
+/2026-11-06-atlas-role-generation:
+  en: ffaa6e519e6d7a18
+  zh: d59bfc5ca6b65107
+/2026-11-06-atlas-role-generation/summary:
+  en: 1d9b4bb166694312
+  zh: a64090c9edb1bb92
+/2026-11-06-atlas-role-generation/table-of-contents:
+  en: 6cf314a069ceb451
+  zh: 9adff678e9ecab3b
+/2026-11-06-atlas-role-generation/declaration:
+  en: 6907136f28e48c90
+  zh: 02f8298485f3d8e7
+/2026-11-06-atlas-role-generation/compatibility:
+  en: 5f6fa6aded6f6d5a
+  zh: 3de507fbc9b3487a
+/2026-11-06-atlas-role-generation/verification:
+  en: 6109991dab58190e
+  zh: 1954688c6860a210
+/2026-11-06-atlas-role-generation/dev-note:
+  en: b75c8458928b72b9
+  zh: 003ba4e17b4b5269

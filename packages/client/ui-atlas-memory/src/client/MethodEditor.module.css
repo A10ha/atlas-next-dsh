@@ -1,0 +1,17 @@
+.editor { max-width: 840px; }
+.composer { display: grid; gap: 12px; }
+.composer > label, .toolbar > label { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.composer textarea, .planForm textarea { box-sizing: border-box; width: 100%; resize: vertical; color: inherit; background: var(--dsw-alias-bg-base); border: 0.5px solid var(--dsw-alias-border-l3); border-radius: var(--dsw-radius-md); padding: 10px 12px; font: inherit; }
+.composer p { margin: 0; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
+.toolbar > label { flex: 1; min-width: 180px; }
+.preview { margin-block-start: 24px; padding: clamp(14px, 3vw, 24px); background: var(--dsw-alias-bg-group); border-radius: var(--dsw-radius-lg); overflow-wrap: anywhere; }
+.previewHeader { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.preview h2 { font-size: 20px; font-weight: 500; margin: 0; }
+.preview h3 { font-size: 13px; font-weight: 500; color: var(--dsw-alias-label-secondary); margin: 20px 0 6px; }
+.preview p, .preview ol, .preview ul { margin-block: 6px; }
+.preview li + li { margin-block-start: 6px; }
+.preview pre, .pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+.preview pre { padding: 10px 12px; background: var(--dsw-alias-interactive-bg-hover); border-radius: var(--dsw-radius-md); }
+.result { margin-block: 20px; padding-block-start: 16px; border-block-start: 0.5px solid var(--dsw-alias-border-l3); }
+@media (pointer: coarse) { .composer textarea, .planForm textarea { font-size: 16px; } }

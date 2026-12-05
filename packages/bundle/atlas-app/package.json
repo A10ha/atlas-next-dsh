@@ -1,0 +1,72 @@
+{
+  "name": "@deepseek-ai/dsh-atlas-app",
+  "description": "Atlas personal agent product composition over the native DSH Web application",
+  "version": "0.2.2-alpha.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/bundle/atlas-app"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "cordis.patch.yml",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "prepare": "./lib/index.js"
+    }
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh-client-ui-atlas-brand": "workspace:*",
+    "@deepseek-ai/dsh-client-ui-atlas-remotes": "workspace:*",
+    "@deepseek-ai/dsh-atlas-memory": "workspace:*",
+    "@deepseek-ai/dsh-atlas-workbench": "workspace:*",
+    "@deepseek-ai/dsh-atlas-channels": "workspace:*",
+    "@deepseek-ai/dsh-client-ui-atlas-memory": "workspace:*",
+    "@deepseek-ai/dsh-client-ui-atlas-workbench": "workspace:*",
+    "@deepseek-ai/dsh-client-ui-atlas-channels": "workspace:*",
+    "@deepseek-ai/dsh-atlas-costs": "workspace:*",
+    "@deepseek-ai/dsh-atlas-recovery": "workspace:*",
+    "@deepseek-ai/dsh-client-ui-atlas-costs": "workspace:*",
+    "@deepseek-ai/dsh-client-ui-atlas-recovery": "workspace:*",
+    "@deepseek-ai/dsh-atlas-balances": "workspace:*",
+    "@deepseek-ai/dsh-atlas-decision": "workspace:*",
+    "@deepseek-ai/dsh-atlas-learning": "workspace:*",
+    "@deepseek-ai/dsh-atlas-approval": "workspace:*",
+    "@deepseek-ai/dsh-client-ui-atlas-decision": "workspace:*",
+    "@deepseek-ai/dsh-atlas-agents": "workspace:*",
+    "@deepseek-ai/dsh-client-ui-atlas-agents": "workspace:*",
+    "@deepseek-ai/dsh-client-ui-atlas-guide": "workspace:*",
+    "@deepseek-ai/dsh-atlas-dashboard": "workspace:*",
+    "@deepseek-ai/dsh-client-ui-atlas-dashboard": "workspace:*",
+    "@deepseek-ai/dsh-atlas-browser": "workspace:*",
+    "@deepseek-ai/dsh-browser-use": "workspace:*",
+    "@deepseek-ai/dsh-plugin-market": "workspace:*",
+    "@deepseek-ai/dsh-client-ui-plugin-market": "workspace:*"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "workspace:~"
+  }
+}

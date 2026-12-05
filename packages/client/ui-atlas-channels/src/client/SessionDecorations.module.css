@@ -1,0 +1,15 @@
+.messageSource {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+}
+
+.rowIcon {
+  display: inline-flex;
+}
+
+:global([data-session-group="atlas-bots"]) .rowIcon {
+  display: none;
+}

@@ -1,0 +1,43 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/atlas/atlas-learning/README.md
+/:
+  en: bc8dc7fda114c57e
+  zh: 4912c4dfb56b7f71
+/deepseek-ai-dsh-atlas-learning:
+  en: 7cb3418b9f9e9c64
+  zh: 493a3af3f0f74ebd
+/deepseek-ai-dsh-atlas-learning/summary:
+  en: 61e959ad408e1151
+  zh: e542b5a70ba8dd45
+/deepseek-ai-dsh-atlas-learning/table-of-contents:
+  en: 3460b3e585e0c020
+  zh: 85555dd6e2737989
+/deepseek-ai-dsh-atlas-learning/use-this-package:
+  en: 141cc79b1762f62c
+  zh: e732a87cbad7d508
+/deepseek-ai-dsh-atlas-learning/understand-the-implementation:
+  en: 53a1cd70eb80ce70
+  zh: 8e271cd87af3ea92
+/deepseek-ai-dsh-atlas-learning/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/deepseek-ai-dsh-atlas-learning/model-experience/background-extraction:
+  en: 5509ab4f2bfd1916
+  zh: 0d3445a14fedbac0
+/deepseek-ai-dsh-atlas-learning/model-experience/background-extraction/what-the-model-sees:
+  en: 3880ba28aeefbb6e
+  zh: 2ba10afc14c3751d
+/deepseek-ai-dsh-atlas-learning/model-experience/background-extraction/token-effect:
+  en: bb5f1a86a606e3ed
+  zh: e425b3511cc43e6b
+/deepseek-ai-dsh-atlas-learning/model-experience/background-extraction/kv-cache-effect:
+  en: c91d2c4133163cc1
+  zh: 824594a5909ac1c2
+/deepseek-ai-dsh-atlas-learning/known-limitations-and-deferred-work:
+  en: e239fdb2374f8824
+  zh: 05a825784077da76
+/deepseek-ai-dsh-atlas-learning/known-limitations-and-deferred-work/dev-note:
+  en: 0a1253c6f7b5e8b9
+  zh: 9f56528562c7c914

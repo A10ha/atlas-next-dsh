@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Modo de trabajo del navegador",
+    "description": "Controla un navegador aislado en las sesiones que seleccionen explícitamente el modo de navegador."
+  }
+}

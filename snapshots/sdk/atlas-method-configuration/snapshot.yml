@@ -1,0 +1,10 @@
+version: 1
+scenario: atlas-method-configuration
+profile: sdk
+composition: sdk-atlas-method-configuration
+recording: authored
+header:
+  class: sdk-atlas-method-configuration
+  pin: true
+  childSystemPrompts: [1, 2, 3]
+  childToolSchemas: [1, 2, 3]

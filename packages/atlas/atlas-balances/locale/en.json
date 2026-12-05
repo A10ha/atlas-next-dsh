@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Atlas balances",
+    "description": "Read provider balances without model calls or ledger changes."
+  }
+}

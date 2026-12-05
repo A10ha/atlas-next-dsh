@@ -1,0 +1,11 @@
+{
+  "tailSearch": "Catalog entity 90",
+  "sameNameTypes": [
+    "project",
+    "product"
+  ],
+  "mergeUndone": true,
+  "referencesChanged": true,
+  "removedEntityPreservesKnowledge": true,
+  "forgottenKnowledgeAbsentAfterReload": true
+}

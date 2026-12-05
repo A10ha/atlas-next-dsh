@@ -1,0 +1,43 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/atlas/atlas-costs/README.md
+/:
+  en: c887062d2f6fa9f7
+  zh: eb5a5f9e1996f5d7
+/deepseek-ai-dsh-atlas-costs:
+  en: 503eed717499abf2
+  zh: fee22d6c6c71d5bd
+/deepseek-ai-dsh-atlas-costs/summary:
+  en: 91d3790f77c14fb5
+  zh: 4acbc9cca3e7c617
+/deepseek-ai-dsh-atlas-costs/table-of-contents:
+  en: 3460b3e585e0c020
+  zh: f1b3ce1379ec0cb3
+/deepseek-ai-dsh-atlas-costs/use-this-package:
+  en: edab14518684c658
+  zh: e2d232ae4c8ff61b
+/deepseek-ai-dsh-atlas-costs/understand-the-implementation:
+  en: b3b2b1c4107829d5
+  zh: f6b026041dcb9a94
+/deepseek-ai-dsh-atlas-costs/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/deepseek-ai-dsh-atlas-costs/model-experience/native-usage-monitoring:
+  en: fa1f4715c5757fa8
+  zh: 76e5dec66752c516
+/deepseek-ai-dsh-atlas-costs/model-experience/native-usage-monitoring/what-the-model-sees:
+  en: fe1d797b0d09a2f6
+  zh: 6b498679f105dae7
+/deepseek-ai-dsh-atlas-costs/model-experience/native-usage-monitoring/token-effect:
+  en: efe87de31d8bdb78
+  zh: 7e21cdbd3575b5f9
+/deepseek-ai-dsh-atlas-costs/model-experience/native-usage-monitoring/kv-cache-effect:
+  en: 84f655218fea328c
+  zh: 761e745ca79d1c83
+/deepseek-ai-dsh-atlas-costs/known-limitations-and-deferred-work:
+  en: 806cc96ab2aa7829
+  zh: d7ee74fe8cadf86e
+/deepseek-ai-dsh-atlas-costs/known-limitations-and-deferred-work/dev-note:
+  en: 0a1253c6f7b5e8b9
+  zh: 9f56528562c7c914

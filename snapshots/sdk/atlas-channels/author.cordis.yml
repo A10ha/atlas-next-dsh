@@ -1,0 +1,4 @@
+# 仅首次编写 recording 时替换不确定的模型边界。
+- insert:
+    - id: atlas-channel-authored-model
+      name: './provider.mjs'

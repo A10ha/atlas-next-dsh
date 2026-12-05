@@ -1,0 +1,4 @@
+# 唯一首次录制源是固定的本机模型流。
+- insert:
+    - id: purge-controlled-provider
+      name: './provider.mjs'

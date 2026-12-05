@@ -1,0 +1,28 @@
+# Bilingual-pair consistency record for 2026-11-02-atlas-message-sources.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/persistence-changes/2026-11-02-atlas-message-sources.md
+/:
+  en: 3d5a424ae7d7e46b
+  zh: c22a8e4a62d8cc1a
+/2026-11-02-atlas-message-sources:
+  en: f245ac5d2d4ca79d
+  zh: 185d88d8ed5053cd
+/2026-11-02-atlas-message-sources/summary:
+  en: f2fbcd67822ae9fc
+  zh: 4ee493c5ba4c9a89
+/2026-11-02-atlas-message-sources/table-of-contents:
+  en: 6cf314a069ceb451
+  zh: 9adff678e9ecab3b
+/2026-11-02-atlas-message-sources/declaration:
+  en: 6907136f28e48c90
+  zh: 02f8298485f3d8e7
+/2026-11-02-atlas-message-sources/compatibility:
+  en: 7032d20b47f9a050
+  zh: 12f7ffc0206ffe8f
+/2026-11-02-atlas-message-sources/verification:
+  en: ff06018f51e66201
+  zh: 4f37f6d9920dd36d
+/2026-11-02-atlas-message-sources/dev-note:
+  en: b75c8458928b72b9
+  zh: 003ba4e17b4b5269

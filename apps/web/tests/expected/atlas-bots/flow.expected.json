@@ -1,0 +1,24 @@
+{
+  "title": "Bot",
+  "connectionSteps": [
+    "Saved",
+    "Authenticated",
+    "Received",
+    "Delivered"
+  ],
+  "states": [
+    "delivered",
+    "desktop",
+    "unknown",
+    "delivered"
+  ],
+  "replies": 4,
+  "nativeRequests": 3,
+  "retainedPausedInput": true,
+  "pausedStatus": "Replies paused",
+  "imageParts": 2,
+  "botSessionGroup": true,
+  "directUserMessage": true,
+  "compactDeliveries": true,
+  "officialIcons": true
+}

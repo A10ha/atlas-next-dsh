@@ -1,0 +1,52 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/atlas/atlas-recovery/README.md
+/:
+  en: fabf3c414d5f126f
+  zh: 40ec4aea8c251a10
+/deepseek-ai-dsh-atlas-recovery:
+  en: 8d0022cdbaa2b62e
+  zh: 59a226937cafa6cc
+/deepseek-ai-dsh-atlas-recovery/summary:
+  en: f466b4aca64c7bdd
+  zh: f615360e2949d0f1
+/deepseek-ai-dsh-atlas-recovery/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 5b6bd00fce5371c3
+/deepseek-ai-dsh-atlas-recovery/use-this-package:
+  en: f9aac1c4ee370129
+  zh: 374a98151d4b6e76
+/deepseek-ai-dsh-atlas-recovery/use-this-package/configuration-and-coverage:
+  en: 32883bfc7258bdbd
+  zh: 4a605518a140cc11
+/deepseek-ai-dsh-atlas-recovery/use-this-package/restore-and-failures:
+  en: 85257758a203adef
+  zh: 45f98540082a73c5
+/deepseek-ai-dsh-atlas-recovery/understand-the-implementation:
+  en: ef37d33f6afcc341
+  zh: 66efd5e25aeaae1a
+/deepseek-ai-dsh-atlas-recovery/further-exploration:
+  en: 609f8c5f30e9dfbe
+  zh: 40d62298ef2c756b
+/deepseek-ai-dsh-atlas-recovery/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/deepseek-ai-dsh-atlas-recovery/model-experience/data-recovery:
+  en: 7cbc8374648c8bc8
+  zh: ca92cf5d07df33ec
+/deepseek-ai-dsh-atlas-recovery/model-experience/data-recovery/what-the-model-sees:
+  en: 7828237aef1be8e3
+  zh: eea177e8efac75d1
+/deepseek-ai-dsh-atlas-recovery/model-experience/data-recovery/token-effect:
+  en: 173234e8815be462
+  zh: d8736c116a5b2a98
+/deepseek-ai-dsh-atlas-recovery/model-experience/data-recovery/kv-cache-effect:
+  en: 962ee8963906fa83
+  zh: 1921f3363d0fb4ac
+/deepseek-ai-dsh-atlas-recovery/known-limitations-and-deferred-work:
+  en: 36f8cc49150dd4d9
+  zh: 347643d90355502b
+/deepseek-ai-dsh-atlas-recovery/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: e88aeb617ffb74ea

@@ -1,0 +1,8 @@
+version: 1
+scenario: atlas-memory
+profile: sdk
+composition: sdk-atlas-memory
+recording: authored
+header:
+  class: sdk-atlas-memory
+  pin: true

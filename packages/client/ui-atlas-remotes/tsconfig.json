@@ -1,0 +1,51 @@
+{
+  "extends": "../../../tsconfig.base.client.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "lib/types"
+  },
+  "include": [
+    "src"
+  ],
+  "references": [
+    {
+      "path": "../../../vendor/cordis"
+    },
+    {
+      "path": "../../api/gateway/tsconfig.client.json"
+    },
+    {
+      "path": "../../atlas/atlas-agents"
+    },
+    {
+      "path": "../../atlas/atlas-approval"
+    },
+    {
+      "path": "../../atlas/atlas-balances"
+    },
+    {
+      "path": "../../atlas/atlas-channels"
+    },
+    {
+      "path": "../../atlas/atlas-costs"
+    },
+    {
+      "path": "../../atlas/atlas-dashboard"
+    },
+    {
+      "path": "../../atlas/atlas-decision"
+    },
+    {
+      "path": "../../atlas/atlas-learning"
+    },
+    {
+      "path": "../../atlas/atlas-memory"
+    },
+    {
+      "path": "../../atlas/atlas-recovery"
+    },
+    {
+      "path": "../../atlas/atlas-workbench"
+    }
+  ]
+}

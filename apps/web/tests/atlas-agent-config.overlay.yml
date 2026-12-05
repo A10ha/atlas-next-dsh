@@ -1,0 +1,5 @@
+# 保留 Atlas 的单一入口，同时禁止测试访问公网安装源。
+- id: ui-plugin-manager
+  config:
+    sidebarEntry: false
+    registryProbeEnabled: false

@@ -1,0 +1,43 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-atlas-decision/README.md
+/:
+  en: a74cd9ba2c60e09b
+  zh: ff195599f185c356
+/deepseek-ai-dsh-client-ui-atlas-decision:
+  en: 88c261389d3d1432
+  zh: 7452afe8857a9c1c
+/deepseek-ai-dsh-client-ui-atlas-decision/summary:
+  en: 4c39e902ec2ef044
+  zh: 4c410ab29398af57
+/deepseek-ai-dsh-client-ui-atlas-decision/table-of-contents:
+  en: 3460b3e585e0c020
+  zh: bb83d3d282b286d8
+/deepseek-ai-dsh-client-ui-atlas-decision/use-this-package:
+  en: 543baa093bbbe7d5
+  zh: 637244010a5cb556
+/deepseek-ai-dsh-client-ui-atlas-decision/understand-the-implementation:
+  en: 41ad6abbbbfb27e9
+  zh: 29226faecddedbdf
+/deepseek-ai-dsh-client-ui-atlas-decision/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/deepseek-ai-dsh-client-ui-atlas-decision/model-experience/connection-and-session-review:
+  en: 71c1cbca213057d3
+  zh: 68564cb55bc2757e
+/deepseek-ai-dsh-client-ui-atlas-decision/model-experience/connection-and-session-review/what-the-model-sees:
+  en: 9d3e982de4288a13
+  zh: 8973065ebb18f74c
+/deepseek-ai-dsh-client-ui-atlas-decision/model-experience/connection-and-session-review/token-effect:
+  en: f7e8caea760aa85d
+  zh: 9d6f88d54de6ba64
+/deepseek-ai-dsh-client-ui-atlas-decision/model-experience/connection-and-session-review/kv-cache-effect:
+  en: 374a87261d021e82
+  zh: de3d2f573ebc435d
+/deepseek-ai-dsh-client-ui-atlas-decision/known-limitations-and-deferred-work:
+  en: 03ac4a3f0b215269
+  zh: d489c526f6b3512e
+/deepseek-ai-dsh-client-ui-atlas-decision/known-limitations-and-deferred-work/dev-note:
+  en: 0a1253c6f7b5e8b9
+  zh: 9f56528562c7c914

@@ -1,0 +1,10 @@
+.mark {
+  display: block;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+.name {
+  color: inherit;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}

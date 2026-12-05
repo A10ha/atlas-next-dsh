@@ -1,0 +1,29 @@
+# 合成记忆测试；始终使用隔离 profile home。
+- id: skill-filesystem
+  name: '@deepseek-ai/dsh-skill-filesystem'
+  config:
+    includeDefaultRoots: false
+- id: llm-deepseek
+  disabled: true
+- id: session-log-deepseek
+  disabled: true
+- id: session-persistence-jsonl
+  config:
+    root: !!js dshHomePath('sessions')
+    compression: none
+- id: time-context
+  config:
+    timeZone: UTC
+- insert:
+    - id: atlas-memory-feedback
+      name: '@deepseek-ai/dsh-message-feedback'
+      config:
+        maxNoteBytes: 10000
+    - id: atlas-memory
+      name: '@deepseek-ai/dsh-atlas-memory'
+      config:
+        maxRecallEntries: 3
+        maxRecallChars: 4000
+        validationTimeoutMs: 10000
+    - id: atlas-memory-fixture
+      name: './runtime.mjs'

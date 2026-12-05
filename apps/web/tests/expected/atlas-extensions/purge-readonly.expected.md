@@ -1,0 +1,63 @@
+- navigation "工具与服务":
+  - button "Agent 角色"
+  - button "Skills"
+  - button "MCP 服务"
+  - button "工具与插件"
+- heading "Purge 工作模式" [level=1]
+- button "返回"
+- paragraph: 这是内置工作模式，请在会话中选择使用
+- region "基本信息":
+  - heading "基本信息" [level=2]
+  - text: 已启用
+  - switch "在会话选择器中提供此角色" [checked] [disabled]
+  - text: 名称
+  - textbox "名称" [disabled]: Purge 工作模式
+  - text: 用途
+  - textbox "用途" [disabled]: 明确选用后，当前会话使用完全权限与持续执行指令；空闲时用 /purge off 恢复原权限和提示词。
+  - heading "角色提示词" [level=3]
+  - button "AI 辅助配置" [disabled]
+  - textbox "角色提示词" [disabled]: 你是通用助理。处理日常资料、文件与任务。先理解用户目标，使用获准的工具完成任务；以清晰、可核查的结果回答。
+- region "能力":
+  - heading "能力" [level=2]
+  - button "工具调用继续使用会话的权限设置"
+  - checkbox "读取与搜索文件" [checked] [disabled]
+  - text: 读取与搜索文件
+  - checkbox "创建与修改文件" [checked] [disabled]
+  - text: 创建与修改文件
+  - checkbox "执行终端命令" [checked] [disabled]
+  - text: 执行终端命令
+  - checkbox "网页检索与读取" [checked] [disabled]
+  - text: 网页检索与读取
+  - checkbox "子 Agent 协作" [checked] [disabled]
+  - text: 子 Agent 协作
+  - checkbox "管理自动化任务" [checked] [disabled]
+  - text: 管理自动化任务
+  - heading "允许委派的专业角色" [level=3]
+  - paragraph: 未选择专业角色时，子 Agent 沿用当前角色
+  - checkbox "通用助理" [disabled]
+  - text: 通用助理
+  - checkbox "开发工程师" [disabled]
+  - text: 开发工程师
+  - checkbox "资料研究员" [disabled]
+  - text: 资料研究员
+  - checkbox "程序式助理" [disabled]
+  - text: 程序式助理
+  - checkbox "极简终端" [disabled]
+  - text: 极简终端
+  - checkbox "扩展开发" [disabled]
+  - text: 扩展开发
+  - checkbox "浏览器助理" [disabled]
+  - text: 浏览器助理
+- region "技能与服务":
+  - heading "技能与服务" [level=2]
+  - region "Skills":
+    - heading "Skills" [level=3]
+    - button "管理 Skills" [disabled]
+    - combobox "Skills" [disabled]: 全部可用资源
+  - region "MCP 服务":
+    - heading "MCP 服务" [level=3]
+    - button "管理 MCP" [disabled]
+    - combobox "MCP 服务" [disabled]: 关闭
+- group: 高级选项
+- button "检查配置"
+- button "试用角色"

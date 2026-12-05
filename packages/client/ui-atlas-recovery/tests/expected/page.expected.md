@@ -1,0 +1,19 @@
+- region "Backup and restore":
+  - heading "Backup and restore" [level=2]
+  - button "Backup coverage"
+  - button "Export plugin data"
+  - button "Back up now"
+  - region "Backup settings":
+    - heading "Backup settings" [level=3]
+    - text: Backup directory
+    - button "Use an absolute path on the computer running this app. Changing it does not move existing backups."
+    - textbox "Backup directory": <application-home>/backups
+    - text: Automatic backup
+    - switch "Automatic backup"
+    - button "Save settings" [disabled]
+    - text: "Automatic backup is off Last successful backup: No backups yet"
+  - region "Saved backups":
+    - heading "Saved backups" [level=3]
+    - button "Restore from file"
+    - button "Refresh"
+    - paragraph: No backups in this directory

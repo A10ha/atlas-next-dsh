@@ -1,0 +1,46 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/atlas/atlas-browser/README.md
+/:
+  en: d362a205c0f14001
+  zh: 1fe797fe9cfcdf7a
+/deepseek-ai-dsh-atlas-browser:
+  en: 8323dd1eb29dac9a
+  zh: 5f73b3f02eceed78
+/deepseek-ai-dsh-atlas-browser/summary:
+  en: 723fb9d42273f0e3
+  zh: 90cae346c88f0fc3
+/deepseek-ai-dsh-atlas-browser/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 97c8bce6f125b5b5
+/deepseek-ai-dsh-atlas-browser/use-this-package:
+  en: 3f1f1d5fbc2ae3d0
+  zh: 4bd3a87ec9504cce
+/deepseek-ai-dsh-atlas-browser/understand-the-implementation:
+  en: b263207bf07f7f56
+  zh: 363d4d9e40b1cc44
+/deepseek-ai-dsh-atlas-browser/further-exploration:
+  en: a8228cfb2e8c8f9f
+  zh: a458f85e632a5034
+/deepseek-ai-dsh-atlas-browser/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/deepseek-ai-dsh-atlas-browser/model-experience/browser-tools-and-screenshots:
+  en: 1adc972910db543b
+  zh: 7a06e0d265f19499
+/deepseek-ai-dsh-atlas-browser/model-experience/browser-tools-and-screenshots/what-the-model-sees:
+  en: 30de286270d05596
+  zh: 84d5ff8efffd3067
+/deepseek-ai-dsh-atlas-browser/model-experience/browser-tools-and-screenshots/token-effect:
+  en: 8c692cc1d83aca1d
+  zh: 7d7c78491b4b2275
+/deepseek-ai-dsh-atlas-browser/model-experience/browser-tools-and-screenshots/kv-cache-effect:
+  en: a9238ce95a184730
+  zh: ee9f6885e93c5086
+/deepseek-ai-dsh-atlas-browser/known-limitations-and-deferred-work:
+  en: da9dfe5245d5cf2a
+  zh: 9b8b19216a8556cb
+/deepseek-ai-dsh-atlas-browser/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: e88aeb617ffb74ea

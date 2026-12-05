@@ -1,0 +1,40 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/atlas/atlas-agents/README.md
+/:
+  en: 33b792d2d2f19fb4
+  zh: c0f41aa24d972c50
+/deepseek-ai-dsh-atlas-agents:
+  en: d8d24ca1f0b55d8a
+  zh: 92b17eca537ed550
+/deepseek-ai-dsh-atlas-agents/summary:
+  en: ee521ea0c194fe47
+  zh: 0aa6c9381b8b7aa5
+/deepseek-ai-dsh-atlas-agents/table-of-contents:
+  en: 4e53164159b5ce41
+  zh: ba2a4fa91d8f92fc
+/deepseek-ai-dsh-atlas-agents/use-this-package:
+  en: bab86b0d311ce6aa
+  zh: fca48b310ba6e8af
+/deepseek-ai-dsh-atlas-agents/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/deepseek-ai-dsh-atlas-agents/model-experience/role-configuration:
+  en: ab368c90283910f7
+  zh: 0cb8484ffdc79116
+/deepseek-ai-dsh-atlas-agents/model-experience/role-configuration/what-the-model-sees:
+  en: 3d91296f81a3428f
+  zh: 676c88a5fb8fcbee
+/deepseek-ai-dsh-atlas-agents/model-experience/role-configuration/token-effect:
+  en: 4ed741e03704e2fe
+  zh: 6ca5bb247ab391ba
+/deepseek-ai-dsh-atlas-agents/model-experience/role-configuration/kv-cache-effect:
+  en: a64d8ad6004d2d1f
+  zh: 263c4a9045cc783d
+/deepseek-ai-dsh-atlas-agents/known-limitations-and-deferred-work:
+  en: 92815c10c7c4f266
+  zh: f80c26299be19eea
+/deepseek-ai-dsh-atlas-agents/known-limitations-and-deferred-work/dev-note:
+  en: 0a1253c6f7b5e8b9
+  zh: 9f56528562c7c914

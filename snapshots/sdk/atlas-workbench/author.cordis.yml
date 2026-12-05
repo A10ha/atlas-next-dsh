@@ -1,0 +1,4 @@
+# 仅首次编写 recording 使用固定模型流，不请求线上模型。
+- insert:
+    - id: atlas-workbench-authored-model
+      name: './provider.mjs'

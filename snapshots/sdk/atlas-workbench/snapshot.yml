@@ -1,0 +1,8 @@
+version: 1
+scenario: atlas-workbench
+profile: sdk
+composition: sdk-atlas-workbench
+recording: authored
+header:
+  class: sdk-atlas-workbench
+  pin: true

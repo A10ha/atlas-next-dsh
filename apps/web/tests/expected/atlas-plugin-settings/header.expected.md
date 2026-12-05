@@ -1,0 +1,7 @@
+- heading "插件" [level=1]
+- button "插件说明"
+- button "刷新"
+- button "添加插件"
+- tablist "插件视图":
+  - tab "已安装" [selected]
+  - tab "发现"

@@ -1,0 +1,141 @@
+# Atlas 默认关闭官方账号、会话上传和产品遥测。
+- id: preset-standard
+  disabled: true
+- id: preset-ptc
+  disabled: true
+- id: preset-minimal
+  disabled: true
+- id: preset-cordis
+  disabled: true
+- id: session-telemetry-otel
+  disabled: true
+- id: session-log-deepseek
+  disabled: true
+- id: desktop-product-telemetry
+  disabled: true
+- id: product-analytics
+  disabled: true
+- id: deepseek-account
+  disabled: true
+- id: llm-deepseek-account
+  disabled: true
+- id: account-controller
+  disabled: true
+- id: ui-settings-account
+  disabled: true
+- id: ui-brand-official
+  disabled: false
+- id: agent-default-model
+  config:
+    provider: ''
+    model: ''
+- id: ui-settings-models
+  config:
+    credentialOnboarding: false
+    welcomeNotice: false
+    providerPresentation: neutral
+- id: ui-sidebar
+  config:
+    panelPlacement: after-workspaces
+- id: ui-settings-general
+  config:
+    hiddenSections: [agent-presets, extensions, plugins]
+- id: ui-plugin-manager
+  config:
+    sidebarEntry: false
+- id: session-query-sqlite
+  config:
+    path: !!js dshHomePath('session-search.db')
+    openAt: first-search
+- insert:
+    - id: ui-atlas-remotes
+      name: '@deepseek-ai/dsh-client-ui-atlas-remotes'
+    - id: atlas-agents
+      name: '@deepseek-ai/dsh-atlas-agents'
+      inject: [atlasPurge]
+      config:
+        managedSkillDirectory: !!js dshHomePath('managed-skills')
+    - id: atlas-purge
+      name: '@deepseek-ai/dsh-atlas-agents/purge'
+    - id: browser-use
+      name: '@deepseek-ai/dsh-browser-use'
+    - id: atlas-browser
+      name: '@deepseek-ai/dsh-atlas-browser'
+    - id: plugin-market
+      name: '@deepseek-ai/dsh-plugin-market'
+      config:
+        indexes:
+          - https://cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json
+    - id: ui-plugin-market
+      name: '@deepseek-ai/dsh-client-ui-plugin-market'
+    - id: ui-atlas-agents
+      name: '@deepseek-ai/dsh-client-ui-atlas-agents'
+    - id: ui-atlas-brand
+      name: '@deepseek-ai/dsh-client-ui-atlas-brand'
+      disabled: true
+    - id: atlas-memory
+      name: '@deepseek-ai/dsh-atlas-memory'
+      config:
+        maxRecallEntries: 64
+        maxRecallChars: 24000
+        validationTimeoutMs: 120000
+        indexPath: !!js dshHomePath('cache', 'atlas-memory.sqlite')
+    - id: atlas-dashboard
+      name: '@deepseek-ai/dsh-atlas-dashboard'
+    - id: ui-atlas-dashboard
+      name: '@deepseek-ai/dsh-client-ui-atlas-dashboard'
+    - id: ui-atlas-guide
+      name: '@deepseek-ai/dsh-client-ui-atlas-guide'
+    - id: ui-atlas-memory
+      name: '@deepseek-ai/dsh-client-ui-atlas-memory'
+    - id: atlas-decision
+      name: '@deepseek-ai/dsh-atlas-decision'
+    - id: atlas-learning
+      name: '@deepseek-ai/dsh-atlas-learning'
+    - id: atlas-approval
+      name: '@deepseek-ai/dsh-atlas-approval'
+    - id: ui-atlas-decision
+      name: '@deepseek-ai/dsh-client-ui-atlas-decision'
+    - id: atlas-workbench
+      name: '@deepseek-ai/dsh-atlas-workbench'
+    - id: ui-atlas-workbench
+      name: '@deepseek-ai/dsh-client-ui-atlas-workbench'
+    - id: atlas-channels
+      name: '@deepseek-ai/dsh-atlas-channels'
+      config:
+        pathPrefix: /atlas/channels
+        maxBodyBytes: 1048576
+        replayWindowMs: 300000
+        requestTimeoutMs: 60000
+        retryMinMs: 1000
+        retryMaxMs: 60000
+        heartbeatMs: 30000
+        maxHistory: 500
+        authorizationTimeoutMs: 180000
+        approvalTimeoutMs: 300000
+        authorizationPollIntervalMs: 1000
+        mediaCdnOrigin: https://novac2c.cdn.weixin.qq.com
+        mediaMaxBytes: 8388608
+    - id: ui-atlas-channels
+      name: '@deepseek-ai/dsh-client-ui-atlas-channels'
+    - id: atlas-costs
+      name: '@deepseek-ai/dsh-atlas-costs'
+      config:
+        mode: monitor
+    - id: atlas-balances
+      name: '@deepseek-ai/dsh-atlas-balances'
+    - id: ui-atlas-costs
+      name: '@deepseek-ai/dsh-client-ui-atlas-costs'
+    - id: atlas-recovery
+      name: '@deepseek-ai/dsh-atlas-recovery'
+      config:
+        home: !!js dshHomePath()
+        maxBackupBytes: 268435456
+        pollIntervalMs: 60000
+        defaults:
+          directory: !!js dshHomePath('backups')
+          automatic: false
+          intervalHours: 24
+          keepCount: 7
+    - id: ui-atlas-recovery
+      name: '@deepseek-ai/dsh-client-ui-atlas-recovery'

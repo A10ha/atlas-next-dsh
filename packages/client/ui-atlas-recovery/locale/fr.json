@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Sauvegarde et restauration",
+    "description": "Enregistrez des points de restauration de l’application, configurez les sauvegardes automatiques et restaurez les données après un redémarrage."
+  }
+}

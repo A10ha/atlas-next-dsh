@@ -1,0 +1,9 @@
+# 回放已持久化的父子请求，不访问线上模型。
+- insert:
+    - id: role-replay
+      name: '@deepseek-ai/dsh-llm-replay'
+      config:
+        providers:
+          - id: atlas-controlled
+            models:
+              - id: atlas-test

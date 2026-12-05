@@ -1,0 +1,112 @@
+- id: skill
+  name: '@deepseek-ai/dsh-skill'
+  disabled: true
+- id: tools
+  name: '@deepseek-ai/dsh-tools'
+  disabled: true
+- id: mcp-resources
+  name: '@deepseek-ai/dsh-mcp-resources'
+  disabled: true
+- id: ui-schedule
+  name: '@deepseek-ai/dsh-client-ui-schedule'
+  disabled: true
+- id: ui-workspace
+  name: '@deepseek-ai/dsh-client-ui-workspace'
+  disabled: true
+- id: ui-sidebar
+  name: '@deepseek-ai/dsh-client-ui-sidebar'
+  disabled: true
+- id: ui-layout
+  name: '@deepseek-ai/dsh-client-ui-layout'
+  disabled: true
+- id: ui-plugin-manager
+  name: '@deepseek-ai/dsh-client-ui-plugin-manager'
+  disabled: true
+- id: sandbox-policy
+  name: '@deepseek-ai/dsh-sandbox-policy'
+  disabled: true
+- id: approval
+  name: '@deepseek-ai/dsh-user-approval'
+  disabled: true
+- insert:
+    - id: atlas-plugin-registry-probe
+      name: '@atlas-next/dsh-atlas/plugin-manager-host'
+    - id: atlas-purge-sandbox
+      name: '@atlas-next/dsh-atlas/purge-sandbox'
+    - id: atlas-purge-approval
+      name: '@atlas-next/dsh-atlas/purge-approval'
+    - id: atlas-tools
+      name: '@atlas-next/dsh-atlas/tools'
+    - id: atlas-mcp-resources
+      name: '@atlas-next/dsh-atlas/mcp-resources'
+    - id: atlas-skill-registry
+      name: '@atlas-next/dsh-atlas/skills'
+    - id: atlas-workbench
+      name: '@atlas-next/dsh-atlas'
+    - id: atlas-memory-presets
+      name: '@atlas-next/dsh-atlas/memory-presets'
+    - id: atlas-memory
+      name: '@atlas-next/dsh-atlas/memory'
+      config:
+        maxRecallEntries: 64
+        maxRecallChars: 24000
+        validationTimeoutMs: 120000
+        indexPath: !!js dshHomePath('cache', 'atlas-memory.sqlite')
+    - id: atlas-decision
+      name: '@atlas-next/dsh-atlas/decision'
+    - id: atlas-approval
+      name: '@atlas-next/dsh-atlas/approval'
+    - id: atlas-purge
+      name: '@atlas-next/dsh-atlas/purge'
+    - id: atlas-learning
+      name: '@atlas-next/dsh-atlas/learning'
+    - id: atlas-agents
+      name: '@atlas-next/dsh-atlas/agents'
+      config:
+        managedSkillDirectory: !!js dshHomePath('managed-skills')
+    - id: atlas-browser
+      name: '@atlas-next/dsh-atlas/browser'
+      config:
+        headless: true
+    - id: atlas-channels
+      name: '@atlas-next/dsh-atlas/channels'
+      config:
+        pathPrefix: /atlas/channels
+        maxBodyBytes: 1048576
+        replayWindowMs: 300000
+        requestTimeoutMs: 60000
+        retryMinMs: 1000
+        retryMaxMs: 60000
+        heartbeatMs: 30000
+        maxHistory: 500
+        authorizationTimeoutMs: 180000
+        approvalTimeoutMs: 300000
+        authorizationPollIntervalMs: 1000
+        mediaCdnOrigin: https://novac2c.cdn.weixin.qq.com
+        mediaMaxBytes: 8388608
+    - id: atlas-costs
+      name: '@atlas-next/dsh-atlas/costs'
+      config:
+        mode: monitor
+    - id: atlas-takeover-inbox
+      name: '@atlas-next/dsh-atlas/takeover-inbox'
+    - id: atlas-balances
+      name: '@atlas-next/dsh-atlas/balances'
+    - id: atlas-dashboard
+      name: '@atlas-next/dsh-atlas/dashboard'
+    - id: atlas-history
+      name: '@atlas-next/dsh-atlas/history'
+      config:
+        path: !!js dshHomePath('cache', 'atlas-history.sqlite')
+        openAt: first-search
+    - id: atlas-recovery
+      name: '@atlas-next/dsh-atlas/recovery'
+      config:
+        home: !!js dshHomePath()
+        maxBackupBytes: 8388608
+        pollIntervalMs: 60000
+        defaults:
+          directory: !!js dshHomePath('atlas-backups')
+          automatic: false
+          intervalHours: 24
+          keepCount: 7

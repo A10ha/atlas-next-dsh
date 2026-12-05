@@ -1,0 +1,46 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-atlas-guide/README.md
+/:
+  en: 5f3aaab152c4fed8
+  zh: 2c64dde4534e3ce6
+/deepseek-ai-dsh-client-ui-atlas-guide:
+  en: 9c7fab213dd449b1
+  zh: 3cbdd4047437f31e
+/deepseek-ai-dsh-client-ui-atlas-guide/summary:
+  en: 596a825f9b186e0d
+  zh: de010fd85ef6636e
+/deepseek-ai-dsh-client-ui-atlas-guide/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 461420b8654a08f3
+/deepseek-ai-dsh-client-ui-atlas-guide/use-this-package:
+  en: b0dc491719f5b570
+  zh: ff90e266299259a5
+/deepseek-ai-dsh-client-ui-atlas-guide/understand-the-implementation:
+  en: 9261ea9e377ddc44
+  zh: 107e96df46a179e9
+/deepseek-ai-dsh-client-ui-atlas-guide/further-exploration:
+  en: c1e6632455b1899c
+  zh: 80a75c60e56672d2
+/deepseek-ai-dsh-client-ui-atlas-guide/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/deepseek-ai-dsh-client-ui-atlas-guide/model-experience/guide-navigation:
+  en: edae56281e94e5c4
+  zh: 6a11b9bda9d9cfd2
+/deepseek-ai-dsh-client-ui-atlas-guide/model-experience/guide-navigation/what-the-model-sees:
+  en: 7bc6059bfd52458e
+  zh: d40737edfeeb36d6
+/deepseek-ai-dsh-client-ui-atlas-guide/model-experience/guide-navigation/token-effect:
+  en: 5ccd5ed8996abf9f
+  zh: 78f5882b05a2d607
+/deepseek-ai-dsh-client-ui-atlas-guide/model-experience/guide-navigation/kv-cache-effect:
+  en: 3df9fb2a9aaf8a51
+  zh: 7161f725d1362ec2
+/deepseek-ai-dsh-client-ui-atlas-guide/known-limitations-and-deferred-work:
+  en: 80d1fc26da1cd14d
+  zh: 60f7a914134d9f84
+/deepseek-ai-dsh-client-ui-atlas-guide/known-limitations-and-deferred-work/dev-note:
+  en: 0a1253c6f7b5e8b9
+  zh: 9f56528562c7c914

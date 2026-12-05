@@ -1,0 +1,176 @@
+{
+  "patches": [
+    {
+      "at": 2,
+      "entry": {
+        "kind": "chunks",
+        "chunks": [
+          {
+            "type": "block-start",
+            "index": 0,
+            "blockType": "tool-call"
+          },
+          {
+            "type": "tool-call-delta",
+            "index": 0,
+            "id": "governance-tool-2",
+            "name": "atlas_memory",
+            "argumentsDelta": "{\"action\":\"read\",\"id\":\"{{fromRequest:\"id\":\"([0-9a-f-]{36})\"}}\"}"
+          },
+          {
+            "type": "block-end",
+            "index": 0,
+            "block": {
+              "type": "tool-call",
+              "id": "governance-tool-2",
+              "name": "atlas_memory",
+              "arguments": "{\"action\":\"read\",\"id\":\"{{fromRequest:\"id\":\"([0-9a-f-]{36})\"}}\"}"
+            }
+          },
+          {
+            "type": "usage",
+            "usage": {
+              "inputTokens": 12,
+              "outputTokens": 8
+            }
+          },
+          {
+            "type": "finish",
+            "reason": {
+              "kind": "tool-calls"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": 4,
+      "entry": {
+        "kind": "chunks",
+        "chunks": [
+          {
+            "type": "block-start",
+            "index": 0,
+            "blockType": "tool-call"
+          },
+          {
+            "type": "tool-call-delta",
+            "index": 0,
+            "id": "governance-tool-3",
+            "name": "atlas_memory",
+            "argumentsDelta": "{\"action\":\"forget\",\"id\":\"{{fromRequest:\"id\":\"([0-9a-f-]{36})\"}}\",\"ifVersion\":\"{{fromRequest:\"version\":\"([0-9a-f-]{36})\"}}\"}"
+          },
+          {
+            "type": "block-end",
+            "index": 0,
+            "block": {
+              "type": "tool-call",
+              "id": "governance-tool-3",
+              "name": "atlas_memory",
+              "arguments": "{\"action\":\"forget\",\"id\":\"{{fromRequest:\"id\":\"([0-9a-f-]{36})\"}}\",\"ifVersion\":\"{{fromRequest:\"version\":\"([0-9a-f-]{36})\"}}\"}"
+            }
+          },
+          {
+            "type": "usage",
+            "usage": {
+              "inputTokens": 12,
+              "outputTokens": 8
+            }
+          },
+          {
+            "type": "finish",
+            "reason": {
+              "kind": "tool-calls"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": 8,
+      "entry": {
+        "kind": "chunks",
+        "chunks": [
+          {
+            "type": "block-start",
+            "index": 0,
+            "blockType": "tool-call"
+          },
+          {
+            "type": "tool-call-delta",
+            "index": 0,
+            "id": "governance-tool-5",
+            "name": "atlas_memory",
+            "argumentsDelta": "{\"action\":\"correct\",\"id\":\"{{fromRequest:\"id\":\"([0-9a-f-]{36})\"}}\",\"ifVersion\":\"{{fromRequest:\"version\":\"([0-9a-f-]{36})\"}}\",\"text\":\"周报每周五提交\"}"
+          },
+          {
+            "type": "block-end",
+            "index": 0,
+            "block": {
+              "type": "tool-call",
+              "id": "governance-tool-5",
+              "name": "atlas_memory",
+              "arguments": "{\"action\":\"correct\",\"id\":\"{{fromRequest:\"id\":\"([0-9a-f-]{36})\"}}\",\"ifVersion\":\"{{fromRequest:\"version\":\"([0-9a-f-]{36})\"}}\",\"text\":\"周报每周五提交\"}"
+            }
+          },
+          {
+            "type": "usage",
+            "usage": {
+              "inputTokens": 12,
+              "outputTokens": 8
+            }
+          },
+          {
+            "type": "finish",
+            "reason": {
+              "kind": "tool-calls"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": 10,
+      "entry": {
+        "kind": "chunks",
+        "chunks": [
+          {
+            "type": "block-start",
+            "index": 0,
+            "blockType": "tool-call"
+          },
+          {
+            "type": "tool-call-delta",
+            "index": 0,
+            "id": "governance-tool-6",
+            "name": "atlas_memory",
+            "argumentsDelta": "{\"action\":\"forget\",\"id\":\"{{fromRequest:\"id\":\"([0-9a-f-]{36})\"}}\",\"ifVersion\":\"{{fromRequest:\"version\":\"([0-9a-f-]{36})\"}}\"}"
+          },
+          {
+            "type": "block-end",
+            "index": 0,
+            "block": {
+              "type": "tool-call",
+              "id": "governance-tool-6",
+              "name": "atlas_memory",
+              "arguments": "{\"action\":\"forget\",\"id\":\"{{fromRequest:\"id\":\"([0-9a-f-]{36})\"}}\",\"ifVersion\":\"{{fromRequest:\"version\":\"([0-9a-f-]{36})\"}}\"}"
+            }
+          },
+          {
+            "type": "usage",
+            "usage": {
+              "inputTokens": 12,
+              "outputTokens": 8
+            }
+          },
+          {
+            "type": "finish",
+            "reason": {
+              "kind": "tool-calls"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

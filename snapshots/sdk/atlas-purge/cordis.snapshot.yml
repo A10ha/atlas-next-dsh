@@ -1,0 +1,9 @@
+# 使用当前 Session 录制的模型响应，不发出网络请求。
+- insert:
+    - id: purge-replay
+      name: '@deepseek-ai/dsh-llm-replay'
+      config:
+        providers:
+          - id: atlas-controlled
+            models:
+              - id: atlas-test

@@ -1,0 +1,49 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/bundle/atlas-app/README.md
+/:
+  en: 40122a3d93c26ab7
+  zh: 3c45eb3bf3a162ee
+/deepseek-ai-dsh-atlas-app:
+  en: 7b07f240354bce7a
+  zh: 61ce770adef54bb4
+/deepseek-ai-dsh-atlas-app/summary:
+  en: 0fa9edae5e29adb4
+  zh: ac8a94433a9e67e5
+/deepseek-ai-dsh-atlas-app/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: ab42975cd55c9073
+/deepseek-ai-dsh-atlas-app/use-this-package:
+  en: 394729206db72014
+  zh: 14c2e082bf84e643
+/deepseek-ai-dsh-atlas-app/use-this-package/what-you-get:
+  en: 50cdf1ef40529835
+  zh: a122a291ad99c501
+/deepseek-ai-dsh-atlas-app/understand-the-implementation:
+  en: ed29c3b7ce4e9ee2
+  zh: 7048884ada9bc042
+/deepseek-ai-dsh-atlas-app/further-exploration:
+  en: fcd13c36c7243520
+  zh: 4090bef8cb7eb955
+/deepseek-ai-dsh-atlas-app/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/deepseek-ai-dsh-atlas-app/model-experience/composed-requests:
+  en: 109a75f2c6baf59c
+  zh: 7ab0d824b54b0834
+/deepseek-ai-dsh-atlas-app/model-experience/composed-requests/what-the-model-sees:
+  en: 7b0f04e18f66bd12
+  zh: 28504259c01604f6
+/deepseek-ai-dsh-atlas-app/model-experience/composed-requests/token-effect:
+  en: 38f7f14388c8f90b
+  zh: 820a6141ad84f9ea
+/deepseek-ai-dsh-atlas-app/model-experience/composed-requests/kv-cache-effect:
+  en: 57ea0f9b0e5a6253
+  zh: d9d5bb1dd035e839
+/deepseek-ai-dsh-atlas-app/known-limitations-and-deferred-work:
+  en: bf000e27d54c3ced
+  zh: 578647030b50154f
+/deepseek-ai-dsh-atlas-app/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: e88aeb617ffb74ea

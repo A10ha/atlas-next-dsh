@@ -1,0 +1,31 @@
+.card { border: 0.5px solid var(--dsw-alias-settings-card-stroke); border-radius: var(--dsw-radius-xl); background: var(--dsw-alias-settings-card-fill); padding: 12px 14px; font-size: 13px; color: var(--dsw-alias-label-primary); }
+.header { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.header h3 { margin: 0; font-size: 14px; font-weight: 500; }
+.hint { margin: 8px 0 0; color: var(--dsw-alias-label-secondary); font-size: 12px; line-height: 1.6; }
+.form { display: flex; flex-direction: column; gap: 12px; padding-top: 16px; }
+.toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; border: 0; margin: 0; padding: 0; min-width: 0; }
+.fields label { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.advanced { grid-column: 1 / -1; border-top: 0.5px solid var(--dsw-alias-settings-card-stroke); padding-top: 12px; }
+.advanced summary { color: var(--dsw-alias-label-secondary); cursor: pointer; margin-bottom: 10px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.diagnostics { display: flex; flex-wrap: wrap; gap: 6px 12px; color: var(--dsw-alias-label-secondary); font-size: 12px; }
+.error { margin: 0; font-size: 12px; line-height: 1.6; color: var(--dsw-alias-state-error-primary); overflow-wrap: anywhere; }
+@media (pointer: coarse) { .fields input { font-size: 16px; } }
+
+.fields input::placeholder { color: var(--dsw-alias-label-tertiary); }
+
+.configure { margin-left: auto; gap: 6px; }
+.configure[aria-expanded='true'] .chevron { transform: rotate(180deg); }
+.iconButton { width: 28px; padding: 0; flex: none; }
+.mode { border: 0; border-radius: var(--dsw-radius-sm); padding: 2px 6px; background: var(--dsw-alias-bg-module-platform); color: var(--dsw-alias-label-secondary); font: inherit; font-size: 12px; cursor: pointer; }
+.fullField { grid-column: 1 / -1; }
+.fields > .hint, .fields > .error { grid-column: 1 / -1; margin: 0; }
+@media (max-width: 540px) { .fields { grid-template-columns: minmax(0, 1fr); } }
+@media (pointer: coarse) {
+  .actions > button, .actions > span > button, .configure, .iconButton, .mode { min-height: 40px; }
+  .iconButton { width: 40px; }
+}
+
+.modelSummary { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; overflow-wrap: anywhere; }
+.modelSummary > :last-child { display: inline-flex; align-items: center; gap: 6px; color: var(--dsw-alias-label-secondary); font-size: 12px; }

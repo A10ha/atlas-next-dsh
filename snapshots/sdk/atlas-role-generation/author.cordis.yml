@@ -1,0 +1,4 @@
+# 固定模型流仅用于编写首次 recording。
+- insert:
+    - id: authored-role-model
+      name: './provider.mjs'

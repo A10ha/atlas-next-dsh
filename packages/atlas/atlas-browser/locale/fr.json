@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Mode de travail du navigateur",
+    "description": "Pilotez un navigateur isolé dans les sessions où le mode navigateur est explicitement sélectionné."
+  }
+}

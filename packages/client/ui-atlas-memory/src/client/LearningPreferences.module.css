@@ -1,0 +1,23 @@
+.strategy { display: flex; flex-direction: column; gap: 8px; }
+.strategyControls { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 12px; }
+.mode { display: flex; flex-direction: column; gap: 8px; min-width: 0; flex: 1; }
+.hint { margin: 0; color: var(--dsw-alias-label-secondary); font-size: 12px; overflow-wrap: anywhere; }
+.preferences { display: flex; flex-direction: column; gap: 14px; max-width: 720px; }
+.preferences h2, .sources h3 { margin: 0; font-weight: 500; }
+.preferences h2 { font-size: 18px; }
+.heading { display: flex; align-items: center; gap: 8px; }
+.sources h3 { font-size: 14px; }
+.sources { display: flex; flex-direction: column; gap: 8px; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.recall { padding-bottom: 14px; border-bottom: 0.5px solid var(--dsw-alias-border-l2); }
+.indexSection { display: flex; flex-direction: column; gap: 8px; padding-block: 12px; border-block: 0.5px solid var(--dsw-alias-border-l2); }
+.indexSection h3 { margin: 0; font-size: 14px; font-weight: 500; }
+.indexSection p { margin: 0; }
+.error { color: var(--dsw-alias-state-error-primary); overflow-wrap: anywhere; }
+.runtime { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.runtimeControls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.indexProgress { width: 100%; height: 6px; accent-color: var(--dsw-alias-label-primary); }
+.restrictions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.preferenceGroup { padding-top: 14px; border-top: 0.5px solid var(--dsw-alias-border-l2); }
+.preferenceGroup > summary { cursor: pointer; }
+.preferenceGroup > :not(summary) { margin-top: 14px; }

@@ -1,0 +1,21 @@
+- insert:
+    - id: atlas-memory
+      name: '@deepseek-ai/dsh-atlas-memory'
+      config:
+        maxRecallEntries: 64
+        maxRecallChars: 24000
+        validationTimeoutMs: 120000
+    - id: ui-atlas-remotes
+      name: '@deepseek-ai/dsh-client-ui-atlas-remotes'
+    - id: ui-atlas-memory
+      name: '@deepseek-ai/dsh-client-ui-atlas-memory'
+    - id: atlas-workbench
+      name: '@deepseek-ai/dsh-atlas-workbench'
+    - id: ui-atlas-workbench
+      name: '@deepseek-ai/dsh-client-ui-atlas-workbench'
+    - id: atlas-decision
+      name: '@deepseek-ai/dsh-atlas-decision'
+    - id: atlas-learning
+      name: '@deepseek-ai/dsh-atlas-learning'
+      config:
+        delayMs: 60000

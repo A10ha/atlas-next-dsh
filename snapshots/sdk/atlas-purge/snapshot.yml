@@ -1,0 +1,8 @@
+version: 1
+scenario: atlas-purge
+profile: sdk
+composition: sdk-atlas-purge
+recording: authored
+header:
+  class: sdk-atlas-purge
+  pin: true

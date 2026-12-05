@@ -1,0 +1,358 @@
+# Bilingual-pair consistency record for atlas.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/subsystems/atlas.md
+/atlas-personal-agent-domains:
+  en: c62f3a3d711a9d5e
+  zh: 66c62f733e8afca9
+/atlas-personal-agent-domains/summary:
+  en: 64a1d0e2c2ee6e7d
+  zh: 2213af4746f664df
+/atlas-personal-agent-domains/table-of-contents:
+  en: 21bfdcd194474773
+  zh: f741efe0be4bb985
+/atlas-personal-agent-domains/data-and-service-ownership:
+  en: 6a0ce3dad1773f29
+  zh: e3f91a76882b90a2
+/atlas-personal-agent-domains/resource-discovery:
+  en: ddf182570828f9e2
+  zh: 02ceba119eb5bc63
+/atlas-personal-agent-domains/resource-discovery/skilltrashid:
+  en: 922effa5aaeb9371
+  zh: 922effa5aaeb9371
+/atlas-personal-agent-domains/resource-discovery/trashedskill:
+  en: df48a7c0b5e11290
+  zh: df48a7c0b5e11290
+/atlas-personal-agent-domains/resource-discovery/mcpsourcescan:
+  en: 2b4467936ca2a049
+  zh: 2b4467936ca2a049
+/atlas-personal-agent-domains/resource-discovery/mcpsourceselection:
+  en: b70c5d7b563bc6d1
+  zh: b70c5d7b563bc6d1
+/atlas-personal-agent-domains/resource-discovery/catalogsourcestate:
+  en: c141934ae6cb4df6
+  zh: c141934ae6cb4df6
+/atlas-personal-agent-domains/resource-discovery/mcpcatalogitem:
+  en: e15d8f01ef1233bb
+  zh: e15d8f01ef1233bb
+/atlas-personal-agent-domains/resource-discovery/mcpcatalogpage:
+  en: bf6aa340b0b3bed9
+  zh: bf6aa340b0b3bed9
+/atlas-personal-agent-domains/resource-discovery/skillmarketid:
+  en: 350b1961364b1c9a
+  zh: 350b1961364b1c9a
+/atlas-personal-agent-domains/resource-discovery/skillmarketitem:
+  en: fc142a71ccf713df
+  zh: fc142a71ccf713df
+/atlas-personal-agent-domains/resource-discovery/skillmarketpage:
+  en: cd4197435ff1edee
+  zh: cd4197435ff1edee
+/atlas-personal-agent-domains/resource-discovery/skillmarketpreviewid:
+  en: e3fcded3b549e201
+  zh: e3fcded3b549e201
+/atlas-personal-agent-domains/resource-discovery/skillmarketpreview:
+  en: c8af8e39d414dea2
+  zh: c8af8e39d414dea2
+/atlas-personal-agent-domains/memory-and-methods:
+  en: f3901060198e44e0
+  zh: 4d360dfa7691b562
+/atlas-personal-agent-domains/memory-and-methods/atlasentityid:
+  en: 4930dc8377620fd0
+  zh: 4930dc8377620fd0
+/atlas-personal-agent-domains/memory-and-methods/atlasvalidationid:
+  en: 5172537a703e004b
+  zh: 5172537a703e004b
+/atlas-personal-agent-domains/memory-and-methods/atlaspreparationid:
+  en: 4b39264528888b64
+  zh: 4b39264528888b64
+/atlas-personal-agent-domains/memory-and-methods/memoryscope:
+  en: d2b5adef1ecd8222
+  zh: d2b5adef1ecd8222
+/atlas-personal-agent-domains/memory-and-methods/memoryrevision:
+  en: 9c54c23dbe8b4ce0
+  zh: 9c54c23dbe8b4ce0
+/atlas-personal-agent-domains/memory-and-methods/methodplan:
+  en: 514f6bb48976b7b7
+  zh: 514f6bb48976b7b7
+/atlas-personal-agent-domains/memory-and-methods/methodadoption:
+  en: cb35cbc3ff6d0848
+  zh: cb35cbc3ff6d0848
+/atlas-personal-agent-domains/memory-and-methods/methodvalidation:
+  en: bdcff80247d3e77b
+  zh: bdcff80247d3e77b
+/atlas-personal-agent-domains/memory-and-methods/memoryentry:
+  en: 6b8a0346ea2aef2e
+  zh: 6b8a0346ea2aef2e
+/atlas-personal-agent-domains/memory-and-methods/memoryentity:
+  en: b1f909727947478c
+  zh: b1f909727947478c
+/atlas-personal-agent-domains/memory-and-methods/memoryentitytype:
+  en: d46c251e5073980a
+  zh: d46c251e5073980a
+/atlas-personal-agent-domains/memory-and-methods/memoryentitycreaterequest:
+  en: 8bb6b5cfeba2933a
+  zh: 8bb6b5cfeba2933a
+/atlas-personal-agent-domains/memory-and-methods/entityclassificationrequest:
+  en: 7796d3495766754d
+  zh: 7796d3495766754d
+/atlas-personal-agent-domains/memory-and-methods/entityclassificationsuggestion:
+  en: 5e61a662bbeb22c6
+  zh: 5e61a662bbeb22c6
+/atlas-personal-agent-domains/memory-and-methods/atlasentityclassificationid:
+  en: 0a61176ccd66eb69
+  zh: 0a61176ccd66eb69
+/atlas-personal-agent-domains/memory-and-methods/entityclassificationstart:
+  en: 6d4971893abce5f4
+  zh: 6d4971893abce5f4
+/atlas-personal-agent-domains/memory-and-methods/entityclassificationcontrol:
+  en: 4712eee57bdf5b44
+  zh: 4712eee57bdf5b44
+/atlas-personal-agent-domains/memory-and-methods/entityclassificationstatus:
+  en: a4be3f66cfceb0df
+  zh: a4be3f66cfceb0df
+/atlas-personal-agent-domains/memory-and-methods/memoryentitycommand:
+  en: 636ed885b7322df0
+  zh: 636ed885b7322df0
+/atlas-personal-agent-domains/memory-and-methods/memoryentityquery:
+  en: f5f9fc198d294090
+  zh: f5f9fc198d294090
+/atlas-personal-agent-domains/memory-and-methods/memoryentitypageitem:
+  en: 4b76506b72498758
+  zh: 4b76506b72498758
+/atlas-personal-agent-domains/memory-and-methods/memoryentitypage:
+  en: 84648f64e3e48fa8
+  zh: 84648f64e3e48fa8
+/atlas-personal-agent-domains/memory-and-methods/memoryentitysuggestion:
+  en: d6c63b6a051476a9
+  zh: d6c63b6a051476a9
+/atlas-personal-agent-domains/memory-and-methods/memoryentityselection:
+  en: a1b41c4bad6f04fa
+  zh: a1b41c4bad6f04fa
+/atlas-personal-agent-domains/memory-and-methods/memoryentityimpact:
+  en: 08edc106f09e02e3
+  zh: 08edc106f09e02e3
+/atlas-personal-agent-domains/memory-and-methods/memoryretrievalstatus:
+  en: 26694901c218ac6d
+  zh: 26694901c218ac6d
+/atlas-personal-agent-domains/memory-and-methods/atlasembeddingindexid:
+  en: 5252f3cd220c8b7e
+  zh: 5252f3cd220c8b7e
+/atlas-personal-agent-domains/memory-and-methods/memoryembeddingindexrequest:
+  en: 53bef3d0e26fb002
+  zh: 53bef3d0e26fb002
+/atlas-personal-agent-domains/memory-and-methods/memoryembeddingbuildstatus:
+  en: 89c7043e047021a5
+  zh: 89c7043e047021a5
+/atlas-personal-agent-domains/memory-and-methods/memoryrelation:
+  en: d7ba1c0999889655
+  zh: d7ba1c0999889655
+/atlas-personal-agent-domains/memory-and-methods/memorycontrols:
+  en: 410d1dd0178da51d
+  zh: 410d1dd0178da51d
+/atlas-personal-agent-domains/memory-and-methods/answerfeedback:
+  en: a879f4f20ca59231
+  zh: a879f4f20ca59231
+/atlas-personal-agent-domains/memory-and-methods/answerfeedbackrequest:
+  en: cadf7475c36807ed
+  zh: cadf7475c36807ed
+/atlas-personal-agent-domains/memory-and-methods/memorysnapshot:
+  en: e4dc1d122d4136e2
+  zh: e4dc1d122d4136e2
+/atlas-personal-agent-domains/memory-and-methods/memorycreaterequest:
+  en: d70163c88a9edeca
+  zh: d70163c88a9edeca
+/atlas-personal-agent-domains/memory-and-methods/memoryeditrequest:
+  en: a1978485627c4e86
+  zh: a1978485627c4e86
+/atlas-personal-agent-domains/memory-and-methods/memoryresult:
+  en: 5346e83367a25063
+  zh: 5346e83367a25063
+/atlas-personal-agent-domains/memory-and-methods/methodcandidaterequest:
+  en: 70105516d64155cd
+  zh: 70105516d64155cd
+/atlas-personal-agent-domains/memory-and-methods/methodpreparerequest:
+  en: 4ab2d77d0723b6bd
+  zh: 4ab2d77d0723b6bd
+/atlas-personal-agent-domains/memory-and-methods/methodvalidaterequest:
+  en: befda0bc34951648
+  zh: befda0bc34951648
+/atlas-personal-agent-domains/memory-and-methods/scoped-entity-projection:
+  en: b482993385d61df4
+  zh: 3a8ff7e3fd96dec6
+/atlas-personal-agent-domains/memory-and-methods/memorygraphquery:
+  en: 35eac3f899815c23
+  zh: 35eac3f899815c23
+/atlas-personal-agent-domains/memory-and-methods/memorygraphsnapshot:
+  en: 9799c0b5188ac374
+  zh: 9799c0b5188ac374
+/atlas-personal-agent-domains/learning-and-decisions:
+  en: 1ae983739cfc5a3c
+  zh: 7791df080318f5eb
+/atlas-personal-agent-domains/materials-and-historical-records:
+  en: bbfe0339eaff5a99
+  zh: 35a970daa53a592e
+/atlas-personal-agent-domains/materials-and-historical-records/noteid:
+  en: 90d65d2c76802737
+  zh: 90d65d2c76802737
+/atlas-personal-agent-domains/materials-and-historical-records/flowid:
+  en: 878918d9fdb432da
+  zh: 878918d9fdb432da
+/atlas-personal-agent-domains/materials-and-historical-records/flowrunid:
+  en: 8a5d2edc361789d6
+  zh: 8a5d2edc361789d6
+/atlas-personal-agent-domains/materials-and-historical-records/materialsource:
+  en: 5fdb7e018ba45557
+  zh: 5fdb7e018ba45557
+/atlas-personal-agent-domains/materials-and-historical-records/atlasnote:
+  en: f84b75863d16049e
+  zh: f84b75863d16049e
+/atlas-personal-agent-domains/materials-and-historical-records/notewrite:
+  en: 9654b6c36c4d28a8
+  zh: 9654b6c36c4d28a8
+/atlas-personal-agent-domains/materials-and-historical-records/atlasflow:
+  en: b78637786215fd3a
+  zh: b78637786215fd3a
+/atlas-personal-agent-domains/materials-and-historical-records/atlasflowrun:
+  en: 22e22e35b487ac10
+  zh: 22e22e35b487ac10
+/atlas-personal-agent-domains/materials-and-historical-records/workbenchcatalog:
+  en: edccdc1ab17c469d
+  zh: edccdc1ab17c469d
+/atlas-personal-agent-domains/bots:
+  en: d58ca984f7739137
+  zh: f1ca1587a310d177
+/atlas-personal-agent-domains/bots/channelnodeid:
+  en: 593478894fc60f50
+  zh: 593478894fc60f50
+/atlas-personal-agent-domains/bots/channelrouteid:
+  en: d679bdbf738be931
+  zh: d679bdbf738be931
+/atlas-personal-agent-domains/bots/channeldeliveryid:
+  en: f940f7ab925380e5
+  zh: f940f7ab925380e5
+/atlas-personal-agent-domains/bots/channelnode:
+  en: b4496d9ecf3ceae6
+  zh: b4496d9ecf3ceae6
+/atlas-personal-agent-domains/bots/channelnodeput:
+  en: 1e6b64286d874c3d
+  zh: 1e6b64286d874c3d
+/atlas-personal-agent-domains/bots/channelroute:
+  en: 6ca8f25e7c7b5bfe
+  zh: 6ca8f25e7c7b5bfe
+/atlas-personal-agent-domains/bots/channelincoming:
+  en: a583f58c983c3d45
+  zh: a583f58c983c3d45
+/atlas-personal-agent-domains/bots/channelbinding:
+  en: 1f474636f901d31b
+  zh: 1f474636f901d31b
+/atlas-personal-agent-domains/bots/channeldelivery:
+  en: e4deb3a527c33a2d
+  zh: e4deb3a527c33a2d
+/atlas-personal-agent-domains/bots/channelreplypart:
+  en: c0878df07e61c294
+  zh: c0878df07e61c294
+/atlas-personal-agent-domains/bots/channelnodestatus:
+  en: 92df5867e5bddae7
+  zh: 92df5867e5bddae7
+/atlas-personal-agent-domains/bots/channelauthorization:
+  en: c8d50410b5fca638
+  zh: c8d50410b5fca638
+/atlas-personal-agent-domains/bots/channelcatalog:
+  en: e65ead4f3da74927
+  zh: e65ead4f3da74927
+/atlas-personal-agent-domains/bots/channelcredentialsput:
+  en: 9b66c27948fb056e
+  zh: 9b66c27948fb056e
+/atlas-personal-agent-domains/bots/channelmutationresult:
+  en: 68792ee25c48a07d
+  zh: 68792ee25c48a07d
+/atlas-personal-agent-domains/usage-monitoring-and-historical-costs:
+  en: ed00d8a34389fe3a
+  zh: b843de533dc84bed
+/atlas-personal-agent-domains/usage-monitoring-and-historical-costs/costattemptid:
+  en: ee2589abd2ed2760
+  zh: ee2589abd2ed2760
+/atlas-personal-agent-domains/usage-monitoring-and-historical-costs/pricewrite:
+  en: 5cf8881678c586c2
+  zh: 5cf8881678c586c2
+/atlas-personal-agent-domains/usage-monitoring-and-historical-costs/priceversion:
+  en: 59bec053c5ed3d1e
+  zh: 59bec053c5ed3d1e
+/atlas-personal-agent-domains/usage-monitoring-and-historical-costs/pricingbinding:
+  en: 4f464d9eb792bb9a
+  zh: 4f464d9eb792bb9a
+/atlas-personal-agent-domains/usage-monitoring-and-historical-costs/pricingview:
+  en: 7f16e330fc7f2ee8
+  zh: 7f16e330fc7f2ee8
+/atlas-personal-agent-domains/usage-monitoring-and-historical-costs/catalogprice:
+  en: 5d31b5a0ab5d6403
+  zh: 5d31b5a0ab5d6403
+/atlas-personal-agent-domains/usage-monitoring-and-historical-costs/budgetwrite:
+  en: de64dde1a8100d2d
+  zh: de64dde1a8100d2d
+/atlas-personal-agent-domains/usage-monitoring-and-historical-costs/costbudget:
+  en: 53dd0edf27b74bbf
+  zh: 53dd0edf27b74bbf
+/atlas-personal-agent-domains/usage-monitoring-and-historical-costs/costattempt:
+  en: ca7b3e8d4358fae3
+  zh: ca7b3e8d4358fae3
+/atlas-personal-agent-domains/usage-monitoring-and-historical-costs/costscatalog:
+  en: 928cfc6ba8460982
+  zh: 928cfc6ba8460982
+/atlas-personal-agent-domains/provider-balances:
+  en: 182571ab4e2200b8
+  zh: 0bdc320e11f4490d
+/atlas-personal-agent-domains/provider-balances/balanceadapter:
+  en: b51d8e22c8147086
+  zh: b51d8e22c8147086
+/atlas-personal-agent-domains/provider-balances/balancequery:
+  en: daac7063470c25d1
+  zh: daac7063470c25d1
+/atlas-personal-agent-domains/provider-balances/balancevalue:
+  en: 95db3c30f056c1b5
+  zh: 95db3c30f056c1b5
+/atlas-personal-agent-domains/provider-balances/balancefailurecode:
+  en: d778d839f18efd0e
+  zh: d778d839f18efd0e
+/atlas-personal-agent-domains/provider-balances/providerbalanceview:
+  en: c06fa439c34d7fbe
+  zh: c06fa439c34d7fbe
+/atlas-personal-agent-domains/provider-balances/balancecatalog:
+  en: 442f3cf660de6308
+  zh: 442f3cf660de6308
+/atlas-personal-agent-domains/provider-balances/balanceconfigurerequest:
+  en: ed59d8f5313b140f
+  zh: ed59d8f5313b140f
+/atlas-personal-agent-domains/current-application-recovery:
+  en: 322d7b55629cbe4b
+  zh: d880e4ae09820240
+/atlas-personal-agent-domains/current-application-recovery/backuppreview:
+  en: 47e82333f25a433d
+  zh: 47e82333f25a433d
+/atlas-personal-agent-domains/current-application-recovery/restoreresult:
+  en: b99ff558dfad9d6b
+  zh: b99ff558dfad9d6b
+/atlas-personal-agent-domains/current-application-recovery/backuppreferences:
+  en: 97689c756cf873d0
+  zh: 97689c756cf873d0
+/atlas-personal-agent-domains/current-application-recovery/backuprecord:
+  en: 9f254c24bb2639f8
+  zh: 9f254c24bb2639f8
+/atlas-personal-agent-domains/current-application-recovery/recoverystatus:
+  en: 7448967e1c828002
+  zh: 7448967e1c828002
+/atlas-personal-agent-domains/live-dashboard:
+  en: 4bc1215fee1eea3d
+  zh: b9d5bcb241cce077
+/atlas-personal-agent-domains/live-dashboard/dashboardfact:
+  en: 15fc00b13892b6b4
+  zh: 15fc00b13892b6b4
+/atlas-personal-agent-domains/live-dashboard/dashboardsnapshot:
+  en: ba3241676d646196
+  zh: ba3241676d646196
+/atlas-personal-agent-domains/cordis-api/atlas-workbench-events/atlas-workbench-note-changed-emit:
+  en: 67ce200d49f5caaa
+  zh: 67ce200d49f5caaa
+/atlas-personal-agent-domains/dev-note:
+  en: 5de1d6304e00c58f
+  zh: e81ad1eda0d324a4

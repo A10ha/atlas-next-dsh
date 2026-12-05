@@ -1,0 +1,20 @@
+{
+  "layout": "cards",
+  "icons": [
+    "dsw-icon-sticky-note-outline-regular",
+    "dsw-icon-pin-fill-regular",
+    "dsw-icon-badge-check-outline-regular"
+  ],
+  "items": [
+    "MaterialShared materialSaved material",
+    "MemoryShared memoryAvailableSaved factFact · Personal"
+  ],
+  "preview": {
+    "title": "Shared material",
+    "actions": [
+      "Edit",
+      "Remember an excerpt"
+    ],
+    "disclosures": []
+  }
+}

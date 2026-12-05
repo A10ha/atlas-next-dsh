@@ -1,0 +1,6 @@
+- region "models.dev pricing sync":
+  - strong: models.dev pricing sync
+  - text: Automatic sync off
+  - switch "Sync prices automatically"
+  - button "Sync now"
+  - text: "Last successful sync: Not synced"

@@ -1,0 +1,17 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": { "rootDir": "src", "outDir": "lib/types" },
+  "include": ["src"],
+  "references": [
+    { "path": "../../../vendor/cordis" },
+    { "path": "../../../vendor/schemastery" },
+    { "path": "../../experimental/browser-use-playwright-mcp" },
+    { "path": "../../preset/agent-preset-registry" },
+    { "path": "../atlas-agents" },
+    { "path": "../../core/agent" },
+    { "path": "../../core/tools" },
+    { "path": "../../core/system-prompt" },
+    { "path": "../../browser-use/browser-use" },
+    { "path": "../../session/working-directory" }
+  ]
+}

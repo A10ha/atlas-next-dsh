@@ -1,0 +1,4 @@
+# 仅首次编写 recording 时使用的受控模型，不访问网络。
+- insert:
+    - id: atlas-memory-authored-model
+      name: './provider.mjs'

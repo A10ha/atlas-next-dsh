@@ -1,0 +1,54 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "lib/types"
+  },
+  "include": [
+    "src"
+  ],
+  "references": [
+    {
+      "path": "../../../vendor/cordis"
+    },
+    {
+      "path": "../../typert/protocol"
+    },
+    {
+      "path": "../atlas-memory"
+    },
+    {
+      "path": "../atlas-learning"
+    },
+    {
+      "path": "../atlas-decision"
+    },
+    {
+      "path": "../atlas-agents"
+    },
+    {
+      "path": "../atlas-channels"
+    },
+    {
+      "path": "../atlas-recovery"
+    },
+    {
+      "path": "../../core/agent"
+    },
+    {
+      "path": "../../credentials/credentials"
+    },
+    {
+      "path": "../../util/launch-environment"
+    },
+    {
+      "path": "../../core/session"
+    },
+    {
+      "path": "../../settings/settings"
+    },
+    {
+      "path": "../../api/remote-access/tsconfig.host.json"
+    }
+  ]
+}

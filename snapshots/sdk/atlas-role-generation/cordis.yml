@@ -1,0 +1,34 @@
+# SDK 服务必须等待配置领域完成，避免把未激活插件当作验收成功。
+- id: sdk-app-startup
+  inject: [atlasRoles]
+- id: schedule
+  inject: []
+# 隔离 SDK profile 中调用真实的角色生成与持久配置。
+- id: llm-deepseek
+  disabled: true
+- id: session-log-deepseek
+  disabled: true
+- id: skill-filesystem
+  config:
+    includeDefaultRoots: false
+- id: session-persistence-jsonl
+  config:
+    root: !!js dshHomePath('sessions')
+    compression: none
+- id: time-context
+  config:
+    timeZone: UTC
+- insert:
+    - id: role-presets
+      name: '@deepseek-ai/dsh-agent-preset-registry'
+      config:
+        default: standard
+    # 角色服务会验证内置模式，使用与 Atlas 应用相同的模式提供方。
+    - id: role-purge-mode
+      name: '@deepseek-ai/dsh-atlas-agents/purge'
+    - id: atlas-agents
+      name: '@deepseek-ai/dsh-atlas-agents'
+      config:
+        managedSkillDirectory: !!js dshHomePath('managed-skills')
+    - id: role-fixture
+      name: './runtime.mjs'

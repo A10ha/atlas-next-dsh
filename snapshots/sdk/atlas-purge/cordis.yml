@@ -1,0 +1,19 @@
+# 录制和回放不读取个人 Skill 根或真实模型凭据。
+- id: skill-filesystem
+  config:
+    includeDefaultRoots: false
+- id: llm-deepseek
+  disabled: true
+- id: session-log-deepseek
+  disabled: true
+- id: session-persistence-jsonl
+  config:
+    root: !!js dshHomePath('sessions')
+    compression: none
+- id: time-context
+  disabled: true
+- insert:
+    - id: purge-request-capture
+      name: '../manual-compact/capture-requests.mjs'
+      config:
+        path: !!js dshHomePath('purge-requests.jsonl')

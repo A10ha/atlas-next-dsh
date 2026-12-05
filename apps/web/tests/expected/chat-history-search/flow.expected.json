@@ -1,0 +1,27 @@
+{
+  "chineseSubstring": true,
+  "messagePagination": [
+    20,
+    40
+  ],
+  "preciseOldMessageFocus": true,
+  "currentScope": true,
+  "botScope": true,
+  "compactPreview": "回复 摘要优化已完成，图片可以正常打开。 路径：wild-boars-original.jpg … 查看设计文件，图片",
+  "originalDetailsPreserved": true,
+  "memorySpecificEmpty": true,
+  "memoryRelationIcon": true,
+  "botHiddenFromWorkspaces": true,
+  "brandName": "DeepSeek Harness",
+  "botPagination": [
+    20,
+    5
+  ],
+  "imageFilter": true,
+  "senderFilter": true,
+  "fileFilter": true,
+  "linkFilter": true,
+  "dateFilter": true,
+  "historyTurns": 220,
+  "noHorizontalOverflow": true
+}

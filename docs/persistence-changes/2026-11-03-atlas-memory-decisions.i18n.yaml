@@ -1,0 +1,28 @@
+# Bilingual-pair consistency record for 2026-11-03-atlas-memory-decisions.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/persistence-changes/2026-11-03-atlas-memory-decisions.md
+/:
+  en: 3d5a424ae7d7e46b
+  zh: c22a8e4a62d8cc1a
+/2026-11-03-atlas-memory-decisions:
+  en: 720e64b6dcd56fbc
+  zh: 7b858cc2b52e95ab
+/2026-11-03-atlas-memory-decisions/summary:
+  en: ff86940590a010f3
+  zh: 0667cb8d81ace56d
+/2026-11-03-atlas-memory-decisions/table-of-contents:
+  en: 6cf314a069ceb451
+  zh: 9adff678e9ecab3b
+/2026-11-03-atlas-memory-decisions/declaration:
+  en: 6907136f28e48c90
+  zh: 02f8298485f3d8e7
+/2026-11-03-atlas-memory-decisions/compatibility:
+  en: 19c5a6b1c260f1f7
+  zh: f17fb15a0a9863d1
+/2026-11-03-atlas-memory-decisions/verification:
+  en: 447cd9fbc0af8a7b
+  zh: c8232544346d9a62
+/2026-11-03-atlas-memory-decisions/dev-note:
+  en: b75c8458928b72b9
+  zh: 003ba4e17b4b5269

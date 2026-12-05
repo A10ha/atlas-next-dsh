@@ -1,0 +1,43 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-atlas-channels/README.md
+/:
+  en: ddd18be0c9e37c8f
+  zh: 48afaa77d0149166
+/deepseek-ai-dsh-client-ui-atlas-channels:
+  en: 9fdea209bf16c821
+  zh: dfb64aba1a5d2225
+/deepseek-ai-dsh-client-ui-atlas-channels/summary:
+  en: efa733fa37c44ec6
+  zh: 129af00bb79ed42a
+/deepseek-ai-dsh-client-ui-atlas-channels/table-of-contents:
+  en: 76368b6b1da79c80
+  zh: 52384aee991ac542
+/deepseek-ai-dsh-client-ui-atlas-channels/use-this-package:
+  en: 5641d902395c0b71
+  zh: e44be3a00763f555
+/deepseek-ai-dsh-client-ui-atlas-channels/understand-the-implementation:
+  en: 81a304ec93432cdd
+  zh: c07890b28f8211b7
+/deepseek-ai-dsh-client-ui-atlas-channels/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/deepseek-ai-dsh-client-ui-atlas-channels/model-experience/bot-manager:
+  en: a5ea236874ee1e76
+  zh: 879711b47cf13508
+/deepseek-ai-dsh-client-ui-atlas-channels/model-experience/bot-manager/what-the-model-sees:
+  en: b99321726f1184e2
+  zh: 5dbb8c78e19a7c51
+/deepseek-ai-dsh-client-ui-atlas-channels/model-experience/bot-manager/token-effect:
+  en: 2486ec4d61b4f04e
+  zh: 29a4af322db1dd49
+/deepseek-ai-dsh-client-ui-atlas-channels/model-experience/bot-manager/kv-cache-effect:
+  en: 48743edba3598045
+  zh: b81242943de75503
+/deepseek-ai-dsh-client-ui-atlas-channels/known-limitations-and-deferred-work:
+  en: add4c6a88eb86ea7
+  zh: 8d27749175c1e8cc
+/deepseek-ai-dsh-client-ui-atlas-channels/known-limitations-and-deferred-work/dev-note:
+  en: 0a1253c6f7b5e8b9
+  zh: 9f56528562c7c914

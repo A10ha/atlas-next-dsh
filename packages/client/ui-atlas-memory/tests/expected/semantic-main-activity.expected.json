@@ -1,0 +1,42 @@
+[
+  {
+    "language": "en",
+    "state": "completed",
+    "notice": "Memory search preparation completed"
+  },
+  {
+    "language": "en",
+    "state": "cancelled",
+    "notice": "Memory search preparation stopped"
+  },
+  {
+    "language": "en",
+    "state": "interrupted",
+    "notice": "Memory search preparation interrupted"
+  },
+  {
+    "language": "en",
+    "state": "failed",
+    "notice": "Memory search preparation failed"
+  },
+  {
+    "language": "zh",
+    "state": "completed",
+    "notice": "记忆检索准备已完成"
+  },
+  {
+    "language": "zh",
+    "state": "cancelled",
+    "notice": "记忆检索准备已停止"
+  },
+  {
+    "language": "zh",
+    "state": "interrupted",
+    "notice": "记忆检索准备已中断"
+  },
+  {
+    "language": "zh",
+    "state": "failed",
+    "notice": "记忆检索准备失败"
+  }
+]

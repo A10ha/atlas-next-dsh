@@ -1,0 +1,66 @@
+.dialog {
+  width: min(540px, 100%);
+  max-height: 100%;
+  gap: 0;
+  padding: 0;
+  border-radius: var(--dsw-radius-lg);
+}
+
+.dialogHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l3);
+}
+
+.dialogHeader h2 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.dialogHeader .close {
+  flex: none;
+  width: 28px;
+  padding: 0;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.body {
+  min-height: 0;
+  padding: 12px 16px;
+  overflow-y: auto;
+  scroll-padding-block: 8px;
+  font-size: var(--dsh-content-font-size-secondary, 13px);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.references { margin: 0; padding: 0; list-style: none; }
+.reference + .reference { margin-block-start: 8px; padding-block-start: 10px; border-block-start: 0.5px solid var(--dsw-alias-border-l3); }
+.referenceHeader { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 4px 12px; }
+.referenceHeader h3 { flex: 1 1 12em; min-width: 0; margin: 0; font-size: inherit; font-weight: 500; }
+.tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; max-width: 100%; margin-inline-start: auto; }
+.tags span + span::before { content: '·'; margin-inline: 2px 6px; }
+.tags, .meta, .hint { font-size: 12px; color: var(--dsw-alias-label-secondary); }
+.text { margin: 4px 0 0; white-space: pre-wrap; }
+.actions, .referenceControls { display: flex; flex-wrap: wrap; gap: 2px 4px; }
+.actions { justify-content: space-between; margin: 4px -6px 0; }
+.referenceControls { margin-inline-start: auto; }
+.actions button { padding-inline: 6px; }
+.source { margin-block-start: 6px; padding: 8px 12px; background: var(--dsw-alias-interactive-bg-hover); border-radius: var(--dsw-radius-sm); }
+.source blockquote, .meta { margin: 0; }
+.source .meta { margin-block-end: 4px; }
+.hint, .error { margin: 8px 0 0; }
+.hint { padding-block-start: 8px; border-block-start: 0.5px solid var(--dsw-alias-border-l3); }
+.error { color: var(--dsw-alias-state-error-primary); }
+
+@media (pointer: coarse) {
+  .dialogHeader .close { min-width: 40px; min-height: 40px; }
+  .actions button { min-height: 40px; }
+}

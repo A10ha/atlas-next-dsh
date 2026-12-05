@@ -1,0 +1,225 @@
+- dialog "Settings":
+  - text: Settings
+  - navigation:
+    - button "General"
+    - button "Models and providers"
+    - button "Usage statistics"
+    - button "Memory preferences"
+    - button "Backup and restore"
+    - button "Usage guide"
+  - button "Open configuration file"
+  - button "Close"
+  - region "Usage statistics":
+    - heading "Usage statistics" [level=2]
+    - button "About usage data"
+    - combobox "Usage period": Last 7 days
+    - button "Refresh"
+    - tablist "Usage category":
+      - tab "All usage" [selected]
+      - tab "Learning usage"
+    - tabpanel "All usage":
+      - text: "Period estimate Unpriced Unpriced calls: 14 Tokens"
+      - strong: 116.8K
+      - text: Calls
+      - strong: "14"
+      - text: Sessions
+      - strong: "2"
+      - text: Cache hit
+      - strong: 19%
+      - region "Token heatmap":
+        - heading "Token heatmap" [level=3]
+        - text: Daily LowHigh
+        - table "Token heatmap":
+          - rowgroup:
+            - row "Model 01-09 01-10 01-11 01-12 01-13 01-14 01-15":
+              - columnheader "Model"
+              - columnheader "01-09"
+              - columnheader "01-10"
+              - columnheader "01-11"
+              - columnheader "01-12"
+              - columnheader "01-13"
+              - columnheader "01-14"
+              - columnheader "01-15"
+          - rowgroup:
+            - row "chat-archive archive archive / chat-archive · 2026-01-09 · 0 tokens archive / chat-archive · 2026-01-10 · 6,000 tokens archive / chat-archive · 2026-01-11 · 8,350 tokens archive / chat-archive · 2026-01-12 · 10,700 tokens archive / chat-archive · 2026-01-13 · 13,050 tokens archive / chat-archive · 2026-01-14 · 15,400 tokens archive / chat-archive · 2026-01-15 · 17,750 tokens":
+              - rowheader "chat-archive archive":
+                - strong: chat-archive
+                - text: archive
+              - cell "archive / chat-archive · 2026-01-09 · 0 tokens":
+                - button "archive / chat-archive · 2026-01-09 · 0 tokens"
+              - cell "archive / chat-archive · 2026-01-10 · 6,000 tokens":
+                - button "archive / chat-archive · 2026-01-10 · 6,000 tokens"
+              - cell "archive / chat-archive · 2026-01-11 · 8,350 tokens":
+                - button "archive / chat-archive · 2026-01-11 · 8,350 tokens"
+              - cell "archive / chat-archive · 2026-01-12 · 10,700 tokens":
+                - button "archive / chat-archive · 2026-01-12 · 10,700 tokens"
+              - cell "archive / chat-archive · 2026-01-13 · 13,050 tokens":
+                - button "archive / chat-archive · 2026-01-13 · 13,050 tokens"
+              - cell "archive / chat-archive · 2026-01-14 · 15,400 tokens":
+                - button "archive / chat-archive · 2026-01-14 · 15,400 tokens"
+              - cell "archive / chat-archive · 2026-01-15 · 17,750 tokens":
+                - button "archive / chat-archive · 2026-01-15 · 17,750 tokens"
+            - row "chat-synthetic synthetic synthetic / chat-synthetic · 2026-01-09 · 2,450 tokens synthetic / chat-synthetic · 2026-01-10 · 3,800 tokens synthetic / chat-synthetic · 2026-01-11 · 5,150 tokens synthetic / chat-synthetic · 2026-01-12 · 6,500 tokens synthetic / chat-synthetic · 2026-01-13 · 7,850 tokens synthetic / chat-synthetic · 2026-01-14 · 9,200 tokens synthetic / chat-synthetic · 2026-01-15 · 10,550 tokens":
+              - rowheader "chat-synthetic synthetic":
+                - strong: chat-synthetic
+                - text: synthetic
+              - cell "synthetic / chat-synthetic · 2026-01-09 · 2,450 tokens":
+                - button "synthetic / chat-synthetic · 2026-01-09 · 2,450 tokens"
+              - cell "synthetic / chat-synthetic · 2026-01-10 · 3,800 tokens":
+                - button "synthetic / chat-synthetic · 2026-01-10 · 3,800 tokens"
+              - cell "synthetic / chat-synthetic · 2026-01-11 · 5,150 tokens":
+                - button "synthetic / chat-synthetic · 2026-01-11 · 5,150 tokens"
+              - cell "synthetic / chat-synthetic · 2026-01-12 · 6,500 tokens":
+                - button "synthetic / chat-synthetic · 2026-01-12 · 6,500 tokens"
+              - cell "synthetic / chat-synthetic · 2026-01-13 · 7,850 tokens":
+                - button "synthetic / chat-synthetic · 2026-01-13 · 7,850 tokens"
+              - cell "synthetic / chat-synthetic · 2026-01-14 · 9,200 tokens":
+                - button "synthetic / chat-synthetic · 2026-01-14 · 9,200 tokens"
+              - cell "synthetic / chat-synthetic · 2026-01-15 · 10,550 tokens":
+                - button "synthetic / chat-synthetic · 2026-01-15 · 10,550 tokens"
+      - region "Detailed records":
+        - tablist "Detailed records":
+          - tab "Request logs" [selected]
+          - tab "Providers"
+          - tab "Models"
+          - tab "Pricing"
+        - tabpanel "Request logs":
+          - searchbox "Search providers or models"
+          - combobox "Status": All statuses
+          - region "Request logs":
+            - table:
+              - rowgroup:
+                - row "Time Model Tokens Estimated cost Status":
+                  - columnheader "Time"
+                  - columnheader "Model"
+                  - columnheader "Tokens"
+                  - columnheader "Estimated cost"
+                  - columnheader "Status"
+              - rowgroup:
+                - row "Open session · 1/15/2026, {{clock}} chat-synthetic synthetic Unpriced Interrupted":
+                  - cell "Open session · 1/15/2026, {{clock}}":
+                    - button "Open session · 1/15/2026, {{clock}}":
+                      - time: {{clock}} 1/15/2026
+                  - cell "chat-synthetic synthetic"
+                  - cell:
+                    - group: 10,550
+                  - cell "Unpriced"
+                  - cell "Interrupted"
+                - row "Open session · 1/15/2026, {{clock}} chat-archive archive Unpriced Interrupted":
+                  - cell "Open session · 1/15/2026, {{clock}}":
+                    - button "Open session · 1/15/2026, {{clock}}":
+                      - time: {{clock}} 1/15/2026
+                  - cell "chat-archive archive"
+                  - cell:
+                    - group: 17,750
+                  - cell "Unpriced"
+                  - cell "Interrupted"
+                - row "Open session · 1/14/2026, {{clock}} chat-synthetic synthetic Unpriced Interrupted":
+                  - cell "Open session · 1/14/2026, {{clock}}":
+                    - button "Open session · 1/14/2026, {{clock}}":
+                      - time: {{clock}} 1/14/2026
+                  - cell "chat-synthetic synthetic"
+                  - cell:
+                    - group: 9,200
+                  - cell "Unpriced"
+                  - cell "Interrupted"
+                - row "Open session · 1/14/2026, {{clock}} chat-archive archive Unpriced Interrupted":
+                  - cell "Open session · 1/14/2026, {{clock}}":
+                    - button "Open session · 1/14/2026, {{clock}}":
+                      - time: {{clock}} 1/14/2026
+                  - cell "chat-archive archive"
+                  - cell:
+                    - group: 15,400
+                  - cell "Unpriced"
+                  - cell "Interrupted"
+                - row "Open session · 1/13/2026, {{clock}} chat-synthetic synthetic Unpriced Interrupted":
+                  - cell "Open session · 1/13/2026, {{clock}}":
+                    - button "Open session · 1/13/2026, {{clock}}":
+                      - time: {{clock}} 1/13/2026
+                  - cell "chat-synthetic synthetic"
+                  - cell:
+                    - group: 7,850
+                  - cell "Unpriced"
+                  - cell "Interrupted"
+                - row "Open session · 1/13/2026, {{clock}} chat-archive archive Unpriced Interrupted":
+                  - cell "Open session · 1/13/2026, {{clock}}":
+                    - button "Open session · 1/13/2026, {{clock}}":
+                      - time: {{clock}} 1/13/2026
+                  - cell "chat-archive archive"
+                  - cell:
+                    - group: 13,050
+                  - cell "Unpriced"
+                  - cell "Interrupted"
+                - row "Open session · 1/12/2026, {{clock}} chat-synthetic synthetic Unpriced Interrupted":
+                  - cell "Open session · 1/12/2026, {{clock}}":
+                    - button "Open session · 1/12/2026, {{clock}}":
+                      - time: {{clock}} 1/12/2026
+                  - cell "chat-synthetic synthetic"
+                  - cell:
+                    - group: 6,500
+                  - cell "Unpriced"
+                  - cell "Interrupted"
+                - row "Open session · 1/12/2026, {{clock}} chat-archive archive Unpriced Interrupted":
+                  - cell "Open session · 1/12/2026, {{clock}}":
+                    - button "Open session · 1/12/2026, {{clock}}":
+                      - time: {{clock}} 1/12/2026
+                  - cell "chat-archive archive"
+                  - cell:
+                    - group: 10,700
+                  - cell "Unpriced"
+                  - cell "Interrupted"
+                - row "Open session · 1/11/2026, {{clock}} chat-synthetic synthetic Unpriced Interrupted":
+                  - cell "Open session · 1/11/2026, {{clock}}":
+                    - button "Open session · 1/11/2026, {{clock}}":
+                      - time: {{clock}} 1/11/2026
+                  - cell "chat-synthetic synthetic"
+                  - cell:
+                    - group: 5,150
+                  - cell "Unpriced"
+                  - cell "Interrupted"
+                - row "Open session · 1/11/2026, {{clock}} chat-archive archive Unpriced Interrupted":
+                  - cell "Open session · 1/11/2026, {{clock}}":
+                    - button "Open session · 1/11/2026, {{clock}}":
+                      - time: {{clock}} 1/11/2026
+                  - cell "chat-archive archive"
+                  - cell:
+                    - group: 8,350
+                  - cell "Unpriced"
+                  - cell "Interrupted"
+                - row "Open session · 1/10/2026, {{clock}} chat-synthetic synthetic Unpriced Interrupted":
+                  - cell "Open session · 1/10/2026, {{clock}}":
+                    - button "Open session · 1/10/2026, {{clock}}":
+                      - time: {{clock}} 1/10/2026
+                  - cell "chat-synthetic synthetic"
+                  - cell:
+                    - group: 3,800
+                  - cell "Unpriced"
+                  - cell "Interrupted"
+                - row "Open session · 1/10/2026, {{clock}} chat-archive archive Unpriced Interrupted":
+                  - cell "Open session · 1/10/2026, {{clock}}":
+                    - button "Open session · 1/10/2026, {{clock}}":
+                      - time: {{clock}} 1/10/2026
+                  - cell "chat-archive archive"
+                  - cell:
+                    - group: 6,000
+                  - cell "Unpriced"
+                  - cell "Interrupted"
+                - row "Open session · 1/9/2026, {{clock}} chat-synthetic synthetic Unpriced Interrupted":
+                  - cell "Open session · 1/9/2026, {{clock}}":
+                    - button "Open session · 1/9/2026, {{clock}}":
+                      - time: {{clock}} 1/9/2026
+                  - cell "chat-synthetic synthetic"
+                  - cell:
+                    - group: 2,450
+                  - cell "Unpriced"
+                  - cell "Interrupted"
+                - row "Open session · 1/9/2026, {{clock}} chat-archive archive Unpriced Interrupted":
+                  - cell "Open session · 1/9/2026, {{clock}}":
+                    - button "Open session · 1/9/2026, {{clock}}":
+                      - time: {{clock}} 1/9/2026
+                  - cell "chat-archive archive"
+                  - cell:
+                    - group: "0"
+                  - cell "Unpriced"
+                  - cell "Interrupted"
+          - text: 14 records

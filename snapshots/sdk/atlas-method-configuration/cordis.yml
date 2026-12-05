@@ -1,0 +1,29 @@
+# 隔离方法生成与检查，不访问真实账号。
+- id: skill-filesystem
+  name: '@deepseek-ai/dsh-skill-filesystem'
+  config:
+    includeDefaultRoots: false
+- id: llm-deepseek
+  disabled: true
+- id: session-log-deepseek
+  disabled: true
+- id: session-persistence-jsonl
+  config:
+    root: !!js dshHomePath('sessions')
+    compression: none
+- id: time-context
+  config:
+    timeZone: UTC
+- insert:
+    - id: atlas-method-feedback
+      name: '@deepseek-ai/dsh-message-feedback'
+      config:
+        maxNoteBytes: 10000
+    - id: atlas-memory
+      name: '@deepseek-ai/dsh-atlas-memory'
+      config:
+        maxRecallEntries: 8
+        maxRecallChars: 24000
+        validationTimeoutMs: 10000
+    - id: atlas-method-runtime
+      name: './runtime.mjs'

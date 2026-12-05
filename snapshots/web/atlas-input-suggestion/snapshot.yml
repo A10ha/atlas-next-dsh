@@ -1,0 +1,9 @@
+version: 1
+scenario: atlas-input-suggestion
+profile: web
+composition: web-default
+recording: authored
+header:
+  class: web-default
+session:
+  source: ../deepseek-messages-chat/session.v4.jsonl

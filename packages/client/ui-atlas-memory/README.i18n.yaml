@@ -1,0 +1,43 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-atlas-memory/README.md
+/:
+  en: 701ea24f9bc15ca3
+  zh: 5116c43661604dc9
+/deepseek-ai-dsh-client-ui-atlas-memory:
+  en: 722baefb6e56c885
+  zh: a8563e1f895fcc84
+/deepseek-ai-dsh-client-ui-atlas-memory/summary:
+  en: ecbd059ea75f7aa4
+  zh: ac070e0f9c505f6e
+/deepseek-ai-dsh-client-ui-atlas-memory/table-of-contents:
+  en: 76368b6b1da79c80
+  zh: 93532fc9e3f7e611
+/deepseek-ai-dsh-client-ui-atlas-memory/use-this-package:
+  en: e6b4eda9bcf86564
+  zh: ce641e5087e16c45
+/deepseek-ai-dsh-client-ui-atlas-memory/understand-the-implementation:
+  en: 9429cc09be0e7acb
+  zh: ef86c0f850fc14c8
+/deepseek-ai-dsh-client-ui-atlas-memory/model-experience:
+  en: 215e7ba838619b7b
+  zh: 215e7ba838619b7b
+/deepseek-ai-dsh-client-ui-atlas-memory/model-experience/workbench-actions:
+  en: 2d86ce4dc8436605
+  zh: b260e09170758ce2
+/deepseek-ai-dsh-client-ui-atlas-memory/model-experience/workbench-actions/what-the-model-sees:
+  en: 37494610b6c65664
+  zh: 9d6dc6bdad0ae85d
+/deepseek-ai-dsh-client-ui-atlas-memory/model-experience/workbench-actions/token-effect:
+  en: ea0812af5e428a4d
+  zh: 2fa03d7cd4c61ac1
+/deepseek-ai-dsh-client-ui-atlas-memory/model-experience/workbench-actions/kv-cache-effect:
+  en: dce7e2f0d9f0a7ec
+  zh: 7f4db7dfc2600ddc
+/deepseek-ai-dsh-client-ui-atlas-memory/known-limitations-and-deferred-work:
+  en: 2cd3ae511d73a085
+  zh: 8f08015c88f3dc4f
+/deepseek-ai-dsh-client-ui-atlas-memory/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 25e979141fbe5501

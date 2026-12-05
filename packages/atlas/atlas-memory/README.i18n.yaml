@@ -1,0 +1,70 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/atlas/atlas-memory/README.md
+/:
+  en: 2c190d55a1aef65d
+  zh: 23e25f5402d46a03
+/deepseek-ai-dsh-atlas-memory:
+  en: 32f9cb08773ab270
+  zh: a4d1905dcefa2cb7
+/deepseek-ai-dsh-atlas-memory/summary:
+  en: 72f6a39e9f597679
+  zh: cf67e22b0abcf568
+/deepseek-ai-dsh-atlas-memory/table-of-contents:
+  en: 76368b6b1da79c80
+  zh: 93532fc9e3f7e611
+/deepseek-ai-dsh-atlas-memory/use-this-package:
+  en: 074eaac7f6a4d4e9
+  zh: d563786988056740
+/deepseek-ai-dsh-atlas-memory/understand-the-implementation:
+  en: 20cc91d0cbbac04a
+  zh: 578955cfa4455f3c
+/deepseek-ai-dsh-atlas-memory/model-experience:
+  en: 215e7ba838619b7b
+  zh: 215e7ba838619b7b
+/deepseek-ai-dsh-atlas-memory/model-experience/confirmed-memory-snapshots:
+  en: 2eaeb4c4bb7be9e9
+  zh: eb45eef1fa1614a2
+/deepseek-ai-dsh-atlas-memory/model-experience/confirmed-memory-snapshots/what-the-model-sees:
+  en: 995c36dac07f8332
+  zh: dab61d98ff7132eb
+/deepseek-ai-dsh-atlas-memory/model-experience/confirmed-memory-snapshots/what-the-model-sees/snapshot-framing:
+  en: 5430ea40f998f34c
+  zh: ffbb4f6b9a5f830f
+/deepseek-ai-dsh-atlas-memory/model-experience/confirmed-memory-snapshots/token-effect:
+  en: d982632789f718b8
+  zh: a74cd4cfa89feb78
+/deepseek-ai-dsh-atlas-memory/model-experience/confirmed-memory-snapshots/kv-cache-effect:
+  en: 0dd7cccafc91975c
+  zh: f61d77911f174ac5
+/deepseek-ai-dsh-atlas-memory/model-experience/memory-tool:
+  en: e8968206f2eb9ee1
+  zh: 337cb883c2dc3d7d
+/deepseek-ai-dsh-atlas-memory/model-experience/memory-tool/what-the-model-sees:
+  en: f7f56a4974c9a807
+  zh: 2f84532a93e3b38c
+/deepseek-ai-dsh-atlas-memory/model-experience/memory-tool/token-effect:
+  en: 8e0af0011b883a99
+  zh: 5d3fbdf97b54c907
+/deepseek-ai-dsh-atlas-memory/model-experience/memory-tool/kv-cache-effect:
+  en: 70234361e1640cc2
+  zh: defdaa0662a6f4a4
+/deepseek-ai-dsh-atlas-memory/model-experience/independent-method-probes:
+  en: a810fbde07aed9f0
+  zh: 2cd08b43e15f6fdf
+/deepseek-ai-dsh-atlas-memory/model-experience/independent-method-probes/what-the-model-sees:
+  en: dbc57ba75b8eaa95
+  zh: ffd9f7c181fa87fe
+/deepseek-ai-dsh-atlas-memory/model-experience/independent-method-probes/token-effect:
+  en: 988dd8d61544df29
+  zh: d82b204261d793d3
+/deepseek-ai-dsh-atlas-memory/model-experience/independent-method-probes/kv-cache-effect:
+  en: 5acd8c899559ef0f
+  zh: fd33fcd49d570819
+/deepseek-ai-dsh-atlas-memory/known-limitations-and-deferred-work:
+  en: 47812544a3d9c021
+  zh: 71099b95aef10212
+/deepseek-ai-dsh-atlas-memory/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 25e979141fbe5501

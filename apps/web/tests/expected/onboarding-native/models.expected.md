@@ -1,0 +1,28 @@
+- dialog "设置":
+  - text: 设置
+  - navigation:
+    - button "通用设置"
+    - button "模型"
+    - button "内置插件"
+    - button "Agent 预设"
+  - button "打开配置文件"
+  - button "关闭"
+  - heading "模型" [level=2]
+  - paragraph: 管理对话模型的连接与凭据，记忆向量化可单独配置。
+  - searchbox "搜索供应商"
+  - button "刷新"
+  - list:
+    - listitem:
+      - text: DeepSeek deepseek-official API 密钥
+      - button "认证说明": "?"
+      - textbox "API 密钥":
+        - /placeholder: 留空使用环境认证（DEEPSEEK_API_KEY）
+      - paragraph: 未检测到环境变量。请填写 API 密钥，或设置环境变量 DEEPSEEK_API_KEY。
+      - text: API 地址
+      - textbox "API 地址":
+        - /placeholder: https://api.deepseek.com/anthropic（默认使用环境 DEEPSEEK_BASE_URL）
+      - text: 请填写兼容 Anthropic Messages 协议的 API 地址。
+      - group: 模型与高级配置
+      - button "取消"
+      - button "保存"
+  - button "添加模型提供商"

@@ -1,0 +1,46 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/atlas/atlas-dashboard/README.md
+/:
+  en: 6ed7c0bba70e9ae8
+  zh: b42ca3b5e9d69461
+/deepseek-ai-dsh-atlas-dashboard:
+  en: fbf6706c4610c465
+  zh: bd63999013b4b09a
+/deepseek-ai-dsh-atlas-dashboard/summary:
+  en: abac81a62f1003f5
+  zh: 822ac46c25b13137
+/deepseek-ai-dsh-atlas-dashboard/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 461420b8654a08f3
+/deepseek-ai-dsh-atlas-dashboard/use-this-package:
+  en: cef1d0ba4a56d3f5
+  zh: 38829563d209966c
+/deepseek-ai-dsh-atlas-dashboard/understand-the-implementation:
+  en: fb4e16b31e2b457c
+  zh: 393462bc131c6b19
+/deepseek-ai-dsh-atlas-dashboard/further-exploration:
+  en: 6554ca863a2b9478
+  zh: bb75506b7b626f92
+/deepseek-ai-dsh-atlas-dashboard/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/deepseek-ai-dsh-atlas-dashboard/model-experience/live-status-reading:
+  en: 7a256adcd375c18c
+  zh: 58fe39b94b685628
+/deepseek-ai-dsh-atlas-dashboard/model-experience/live-status-reading/what-the-model-sees:
+  en: 0c99fb9f3cec53c8
+  zh: 2f2a84c9cec13f03
+/deepseek-ai-dsh-atlas-dashboard/model-experience/live-status-reading/token-effect:
+  en: 19f9aedd24b6bb69
+  zh: cbd882ecde27256e
+/deepseek-ai-dsh-atlas-dashboard/model-experience/live-status-reading/kv-cache-effect:
+  en: f2508c8e6d7e3106
+  zh: a7b8878a228c66b0
+/deepseek-ai-dsh-atlas-dashboard/known-limitations-and-deferred-work:
+  en: b2d5232df92dfdd1
+  zh: 5f0127aa1ad4afc4
+/deepseek-ai-dsh-atlas-dashboard/known-limitations-and-deferred-work/dev-note:
+  en: 0a1253c6f7b5e8b9
+  zh: 9f56528562c7c914

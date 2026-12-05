@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.2-alpha.2/atlas-backup-recovery/guide.md
+/:
+  en: d07ebcf7fb1d0844
+  zh: 48cc666679b5cb78
+/current-application-recovery-points:
+  en: ffbff63e29f04939
+  zh: 16bcc34424586512
+/current-application-recovery-points/change:
+  en: bc62b05af7b4ad0b
+  zh: d990afe2b41e0d1f
+/current-application-recovery-points/migration:
+  en: 9e630eac709cbfc6
+  zh: 7dde9711bad5e795

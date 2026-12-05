@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.2-alpha.2/atlas-role-configuration/guide.md
+/:
+  en: e469690e5583572a
+  zh: 9dc3ad1150622e53
+/atlas-role-and-resource-configuration:
+  en: 59e238eb068b8fca
+  zh: 8e6d09f0dded6537
+/atlas-role-and-resource-configuration/change:
+  en: ed50a83cdf13682a
+  zh: e7a893a7a29c246c
+/atlas-role-and-resource-configuration/migration:
+  en: 126776f46d1b7f9b
+  zh: 79529ff34de4760f

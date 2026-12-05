@@ -1,0 +1,27 @@
+.settings { min-width: 0; }
+.content { display: flex; flex-direction: column; gap: 24px; max-width: 880px; min-width: 0; margin: 0 auto; color: var(--dsw-alias-label-primary); font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
+.content h2, .content h3, .content h4, .content p { margin: 0; }
+.content h2 { font-size: 16px; font-weight: 500; }
+.content h3 { font-size: 15px; font-weight: 500; }
+.content h4 { font-size: 13px; font-weight: 500; }
+.header { display: flex; flex-direction: column; gap: 8px; }
+.header p, .hint, .path { color: var(--dsw-alias-label-secondary); }
+.start { display: flex; flex-direction: column; gap: 12px; padding: 18px; border: 0.5px solid var(--dsw-alias-settings-card-stroke); border-radius: var(--dsw-radius-xl); background: var(--dsw-alias-settings-card-fill); }
+.start ol { display: flex; flex-direction: column; gap: 12px; margin: 0; padding-inline-start: 20px; }
+.start li { padding-inline-start: 4px; }
+.start p { color: var(--dsw-alias-label-secondary); }
+.requirements { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.topic { border-bottom: 0.5px solid var(--dsw-alias-border-l3); padding: 12px 0; min-width: 0; }
+.topic summary { cursor: pointer; }
+.topic[open] > summary { color: var(--dsw-alias-accent-label); }
+.topic summary:focus-visible { outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary)); outline-offset: 4px; border-radius: var(--dsw-radius-sm); }
+.summary { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; max-width: calc(100% - 24px); font-size: 14px; font-weight: 500; }
+.badge { color: var(--dsw-alias-label-secondary); font-size: 12px; font-weight: 400; }
+.path { display: block; margin-top: 4px; font-size: 12px; }
+.body { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px 0 8px; }
+.verification { display: flex; flex-direction: column; gap: 4px; }
+.verification p { color: var(--dsw-alias-label-secondary); }
+.privacy { display: flex; flex-direction: column; gap: 8px; }
+.privacy p { color: var(--dsw-alias-label-secondary); }
+@media (max-width: 600px) { .content { gap: 20px; } .start { padding: 16px; } }
+@media (pointer: coarse) { .topic summary { min-height: 40px; } .body > button { min-height: 40px; } }

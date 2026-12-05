@@ -1,0 +1,4 @@
+# 仅首次编写 recording 使用受控模型。
+- insert:
+    - id: atlas-governance-authored-model
+      name: './provider.mjs'

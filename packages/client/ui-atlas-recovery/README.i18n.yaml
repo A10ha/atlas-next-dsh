@@ -1,0 +1,52 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-atlas-recovery/README.md
+/:
+  en: 0c85bb48b7561498
+  zh: e048b69ca7589be4
+/deepseek-ai-dsh-client-ui-atlas-recovery:
+  en: 9ca2ae72084d65aa
+  zh: b14a9709f478bab4
+/deepseek-ai-dsh-client-ui-atlas-recovery/summary:
+  en: 4a39f3c2cf46a573
+  zh: d8242d67fd96b7f2
+/deepseek-ai-dsh-client-ui-atlas-recovery/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 5b6bd00fce5371c3
+/deepseek-ai-dsh-client-ui-atlas-recovery/use-this-package:
+  en: ff7dd0f729a8d15e
+  zh: 06bf98f097427899
+/deepseek-ai-dsh-client-ui-atlas-recovery/use-this-package/settings-and-saved-backups:
+  en: f7cd41b6a2e8bbec
+  zh: 13552ffd1586eec9
+/deepseek-ai-dsh-client-ui-atlas-recovery/use-this-package/restore-confirmation:
+  en: 8580f2eb5ec9b5aa
+  zh: ec72ab93c4fdb29d
+/deepseek-ai-dsh-client-ui-atlas-recovery/understand-the-implementation:
+  en: c45b97658ea90611
+  zh: a040a7ee23f95708
+/deepseek-ai-dsh-client-ui-atlas-recovery/further-exploration:
+  en: d2b5063c5698c513
+  zh: 5159ec6049daa824
+/deepseek-ai-dsh-client-ui-atlas-recovery/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/deepseek-ai-dsh-client-ui-atlas-recovery/model-experience/data-recovery:
+  en: 7cbc8374648c8bc8
+  zh: ca92cf5d07df33ec
+/deepseek-ai-dsh-client-ui-atlas-recovery/model-experience/data-recovery/what-the-model-sees:
+  en: 81bb354aa8f746de
+  zh: 1df6da31e1c8b6f6
+/deepseek-ai-dsh-client-ui-atlas-recovery/model-experience/data-recovery/token-effect:
+  en: da4b754c8b0c1568
+  zh: 6b7951756067a06a
+/deepseek-ai-dsh-client-ui-atlas-recovery/model-experience/data-recovery/kv-cache-effect:
+  en: 6aa4880fa3d20c12
+  zh: 348180915ab2f44d
+/deepseek-ai-dsh-client-ui-atlas-recovery/known-limitations-and-deferred-work:
+  en: 8f6be6b29e6d91ac
+  zh: 86fe288df87bde15
+/deepseek-ai-dsh-client-ui-atlas-recovery/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: e88aeb617ffb74ea

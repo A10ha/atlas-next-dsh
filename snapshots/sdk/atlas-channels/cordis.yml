@@ -1,0 +1,51 @@
+# 渠道 recording 始终运行于隔离 profile home，不访问真实账号。
+- id: skill-filesystem
+  name: '@deepseek-ai/dsh-skill-filesystem'
+  config:
+    includeDefaultRoots: false
+- id: llm-deepseek
+  disabled: true
+- id: session-log-deepseek
+  disabled: true
+- id: session-persistence-jsonl
+  config:
+    root: !!js dshHomePath('sessions')
+    compression: none
+- id: time-context
+  config:
+    timeZone: UTC
+- insert:
+    - id: atlas-channel-webserver
+      name: '@deepseek-ai/dsh-host-webserver'
+      config:
+        host: '127.0.0.1'
+        port: 0
+    - id: atlas-channel-presets
+      name: '@deepseek-ai/dsh-agent-preset-registry'
+      config:
+        default: atlas-snapshot-standard
+    - id: atlas-channel-standard
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: atlas-snapshot-standard
+        plugins: []
+    - id: atlas-channels
+      name: '@deepseek-ai/dsh-atlas-channels'
+      config:
+        pathPrefix: /atlas/channels
+        maxBodyBytes: 1048576
+        replayWindowMs: 300000
+        requestTimeoutMs: 10000
+        retryMinMs: 100
+        retryMaxMs: 1000
+        heartbeatMs: 1000
+        maxHistory: 100
+        authorizationTimeoutMs: 180000
+        approvalTimeoutMs: 300000
+        authorizationPollIntervalMs: 1000
+        mediaCdnOrigin: https://novac2c.cdn.weixin.qq.com
+        mediaMaxBytes: 8388608
+    - id: atlas-channel-fixture
+      name: './runtime.mjs'
+      config:
+        evidencePath: !!js dshHomePath('channels-evidence.json')

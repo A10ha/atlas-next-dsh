@@ -1,0 +1,55 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/atlas/atlas-channels/README.md
+/:
+  en: afe10249356d474e
+  zh: 8728c3d8c7056e33
+/deepseek-ai-dsh-atlas-channels:
+  en: 2b67f5ee117ff81f
+  zh: 25d8cff146c30ecc
+/deepseek-ai-dsh-atlas-channels/summary:
+  en: 32796106d33df81a
+  zh: d48420f86a913e78
+/deepseek-ai-dsh-atlas-channels/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: f14f34fce35a8d90
+/deepseek-ai-dsh-atlas-channels/use-this-package:
+  en: d7860ed1cb8f4c58
+  zh: e2ac1f683173d577
+/deepseek-ai-dsh-atlas-channels/use-this-package/configuration:
+  en: d60a878616977aba
+  zh: be060ffd1c5e8591
+/deepseek-ai-dsh-atlas-channels/understand-the-implementation:
+  en: 42b15ac6321706aa
+  zh: 4ed0861911abaf5d
+/deepseek-ai-dsh-atlas-channels/understand-the-implementation/platform-and-abp-behavior:
+  en: 891064ee3dbcd571
+  zh: d010c48878a0fb12
+/deepseek-ai-dsh-atlas-channels/understand-the-implementation/persistence-and-failures:
+  en: 84dc1bbe79c0e672
+  zh: 56de5ec02a621bf9
+/deepseek-ai-dsh-atlas-channels/further-exploration:
+  en: 96cdc25274911457
+  zh: 39a774ca55f16ebc
+/deepseek-ai-dsh-atlas-channels/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/deepseek-ai-dsh-atlas-channels/model-experience/authenticated-channel-input:
+  en: ffd8abfa2729c7bb
+  zh: d09f5d612ecf2dc1
+/deepseek-ai-dsh-atlas-channels/model-experience/authenticated-channel-input/what-the-model-sees:
+  en: 654ff419e4b9b9de
+  zh: 5266c1e917f3a9ba
+/deepseek-ai-dsh-atlas-channels/model-experience/authenticated-channel-input/token-effect:
+  en: 09dc48a2061d769e
+  zh: f6d070ea9422e06a
+/deepseek-ai-dsh-atlas-channels/model-experience/authenticated-channel-input/kv-cache-effect:
+  en: 3072891876e90477
+  zh: f773efd3c99f2345
+/deepseek-ai-dsh-atlas-channels/known-limitations-and-deferred-work:
+  en: edff510702616a2b
+  zh: 695a3f7757cf25e1
+/deepseek-ai-dsh-atlas-channels/known-limitations-and-deferred-work/dev-note:
+  en: 0a1253c6f7b5e8b9
+  zh: 9f56528562c7c914

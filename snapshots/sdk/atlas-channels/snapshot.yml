@@ -1,0 +1,10 @@
+version: 1
+scenario: atlas-channels
+profile: sdk
+composition: sdk-atlas-channels
+recording: authored
+header:
+  class: sdk-atlas-channels
+  pin: true
+  changes: 1
+  promptChanges: 1

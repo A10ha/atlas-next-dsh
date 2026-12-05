@@ -1,0 +1,51 @@
+# 图片 recording 使用隔离数据目录与本机协议服务。
+- id: skill-filesystem
+  name: '@deepseek-ai/dsh-skill-filesystem'
+  config:
+    includeDefaultRoots: false
+- id: llm-deepseek
+  disabled: true
+- id: session-log-deepseek
+  disabled: true
+- id: session-persistence-jsonl
+  config:
+    root: !!js dshHomePath('sessions')
+    compression: none
+- id: time-context
+  config:
+    timeZone: UTC
+- insert:
+    - id: atlas-image-webserver
+      name: '@deepseek-ai/dsh-host-webserver'
+      config:
+        host: '127.0.0.1'
+        port: 0
+    - id: atlas-image-presets
+      name: '@deepseek-ai/dsh-agent-preset-registry'
+      config:
+        default: atlas-image-standard
+    - id: atlas-image-standard
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: atlas-image-standard
+        plugins: []
+    - id: atlas-channels
+      name: '@deepseek-ai/dsh-atlas-channels'
+      config:
+        pathPrefix: /atlas/channels
+        maxBodyBytes: 1048576
+        replayWindowMs: 300000
+        requestTimeoutMs: 10000
+        retryMinMs: 100
+        retryMaxMs: 1000
+        heartbeatMs: 1000
+        maxHistory: 100
+        authorizationTimeoutMs: 180000
+        approvalTimeoutMs: 300000
+        authorizationPollIntervalMs: 1000
+        mediaCdnOrigin: !!js process.env.DSH_ATLAS_IMAGE_ORIGIN
+        mediaMaxBytes: 8388608
+    - id: atlas-image-fixture
+      name: './runtime.mjs'
+      config:
+        evidencePath: !!js dshHomePath('image-evidence.json')

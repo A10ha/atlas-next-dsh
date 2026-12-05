@@ -1,0 +1,31 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/atlas-decision-audit/README.md
+/:
+  en: 4d2f932fde3a5690
+  zh: a091998236cdab67
+/deepseek-ai-dsh-experimental-atlas-decision-audit:
+  en: 70fcae609339cf67
+  zh: ca553a066c9af8b5
+/deepseek-ai-dsh-experimental-atlas-decision-audit/summary:
+  en: 1078c67dc43d872b
+  zh: 0fce582819a2742c
+/deepseek-ai-dsh-experimental-atlas-decision-audit/table-of-contents:
+  en: 2e89ddb1e73218cb
+  zh: 0cd809ced2654bc9
+/deepseek-ai-dsh-experimental-atlas-decision-audit/use-this-package:
+  en: 70d963471ade9096
+  zh: 10bf793e2db751d7
+/deepseek-ai-dsh-experimental-atlas-decision-audit/model-experience:
+  en: 4d6384b2441a09ab
+  zh: 800ba64b5c8d436d
+/deepseek-ai-dsh-experimental-atlas-decision-audit/model-experience/kv-cache-effect:
+  en: 8f3e5ecab1b57007
+  zh: 7e44cb39e4157c8c
+/deepseek-ai-dsh-experimental-atlas-decision-audit/known-limitations-and-deferred-work:
+  en: f97e684e7f0168ce
+  zh: d681ba2dbf7054de
+/deepseek-ai-dsh-experimental-atlas-decision-audit/known-limitations-and-deferred-work/dev-note:
+  en: a4f7d58f51b1197d
+  zh: 7cf3ff6bbaad78d5

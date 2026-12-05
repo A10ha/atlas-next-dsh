@@ -1,0 +1,43 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/atlas/atlas-decision/README.md
+/:
+  en: f05c338573c049d9
+  zh: ea4c9bf004c2b739
+/deepseek-ai-dsh-atlas-decision:
+  en: 419765070d8dab76
+  zh: e2336e3c94cf50df
+/deepseek-ai-dsh-atlas-decision/summary:
+  en: 8461cdc865aace81
+  zh: 631038951a51ee5d
+/deepseek-ai-dsh-atlas-decision/table-of-contents:
+  en: 3460b3e585e0c020
+  zh: 34b44cf0b3638966
+/deepseek-ai-dsh-atlas-decision/use-this-package:
+  en: 56103b72c4a11790
+  zh: d563b190d540ca05
+/deepseek-ai-dsh-atlas-decision/understand-the-implementation:
+  en: fb75bb9612a9c10a
+  zh: e1d45544a7f24c90
+/deepseek-ai-dsh-atlas-decision/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/deepseek-ai-dsh-atlas-decision/model-experience/structured-decisions:
+  en: f439d5fabb31189a
+  zh: 7964ebef94772379
+/deepseek-ai-dsh-atlas-decision/model-experience/structured-decisions/what-the-model-sees:
+  en: e3bf2136eb8ceddf
+  zh: 57332478fd7f7bff
+/deepseek-ai-dsh-atlas-decision/model-experience/structured-decisions/token-effect:
+  en: b894d55d700d2d87
+  zh: dbc37337a7e7427c
+/deepseek-ai-dsh-atlas-decision/model-experience/structured-decisions/kv-cache-effect:
+  en: b92e682d2d06e85f
+  zh: 2370069ec7b4b279
+/deepseek-ai-dsh-atlas-decision/known-limitations-and-deferred-work:
+  en: ac4be36afe043e8f
+  zh: 736c910625f12070
+/deepseek-ai-dsh-atlas-decision/known-limitations-and-deferred-work/dev-note:
+  en: 0a1253c6f7b5e8b9
+  zh: 9f56528562c7c914

@@ -1,0 +1,16 @@
+[
+  {
+    "language": "en",
+    "details": [
+      "Back up and move Atlas dataEnable as neededSettings → Atlas backupBack up Atlas data to a writable directory. To move it to another DSH profile, download the archive and choose Import from file on the destination. Keep the archive private. Session history and credentials stay in their original stores.How to verifyCreate and download a backup, then review the archive. Import requires confirmation. A conflict preserves existing data. For an interrupted import, choose Review unfinished import.",
+      "Jev knowledge and file reviewEnable as neededModels → Jev decisionsSet a compatible /v1/systemone endpoint, a supported model ID and its credentials. Enable knowledge and file review separately. Automatic knowledge admission and automatic file review each require calibrated deployment thresholds.How to verifyRun the fixed-example connection test. To check file review, open Additional tool review in the conversation header and observe an enabled write or edit operation. Native permissions and approvals still apply."
+    ]
+  },
+  {
+    "language": "zh",
+    "details": [
+      "备份与迁移 Atlas 数据按需启用设置 → Atlas 备份将 Atlas 数据备份到可写目录。迁移到另一套 DSH 配置档时，下载归档并在目标端选择「从文件导入」。请妥善保管归档。原生会话和凭据保存在各自的原位置。如何确认可用创建并下载备份，核对归档预览。导入需要明确确认。数据冲突时保留现有数据。导入中断后可选择「查看未完成的导入」。",
+      "Jev 知识与文件审核按需启用模型 → Jev 快速判断配置兼容 /v1/systemone 的判断接口、受支持的模型版本和凭据。知识审核与文件审核分别启用。知识自动采纳与文件自动审核各自需要经过校准的部署阈值。如何确认可用运行固定样例连接测试。验证文件审核时，在会话标题栏打开「附加工具审核」，观察一次已启用的写入或编辑操作。原生权限和审批继续生效。"
+    ]
+  }
+]

@@ -1,0 +1,31 @@
+- group "入口与可见性":
+  - text: 入口与可见性 上下文面板入口
+  - button "全部"
+  - text: 上下文洞察
+  - button "显示"
+  - text: 编队标签页
+  - button "显示"
+- group "视图默认值":
+  - text: 视图默认值 上下文洞察 · 默认时间范围
+  - button "近 30 天"
+  - text: 趋势图 · 粒度
+  - button "步骤"
+  - text: 趋势图 · 展示方式
+  - button "全量"
+  - text: 趋势图 · 耗时曲线
+  - button "显示"
+  - text: 趋势图 · 自动总览
+  - button "100 步"
+  - text: 上下文浏览器 · 对比基线
+  - button "比前步"
+  - text: 工具定义 · 排序
+  - button "按次数"
+  - text: 文件活动 · 排序
+  - button "按行数"
+- group "系统提示词":
+  - text: 系统提示词
+  - paragraph: 拼接在所有会话系统提示词的最前/最后，对所有代理（含子代理）生效；修改从下一轮对话开始应用
+  - text: 前缀
+  - textbox "留空则不启用"
+  - text: 后缀
+  - textbox "留空则不启用"

@@ -1,0 +1,29 @@
+# 工作台 authored 场景只使用隔离 SDK home 和原生组件。
+- id: skill-filesystem
+  name: '@deepseek-ai/dsh-skill-filesystem'
+  config:
+    includeDefaultRoots: false
+- id: llm-deepseek
+  disabled: true
+- id: session-log-deepseek
+  disabled: true
+- id: workflow-ptc
+  disabled: true
+- id: tool-workflow
+  disabled: true
+- id: session-persistence-jsonl
+  config:
+    root: !!js dshHomePath('sessions')
+    compression: none
+- id: time-context
+  config:
+    timeZone: UTC
+- insert:
+    - id: atlas-workbench-presets
+      name: '@deepseek-ai/dsh-agent-preset-registry'
+      config:
+        default: atlas-workbench-fixture
+    - id: atlas-workbench
+      name: '@deepseek-ai/dsh-atlas-workbench'
+    - id: atlas-workbench-fixture
+      name: './runtime.mjs'

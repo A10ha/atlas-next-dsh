@@ -1,0 +1,9 @@
+# 无密钥重放选定 Session 的模型流。
+- insert:
+    - id: atlas-memory-replay
+      name: '@deepseek-ai/dsh-llm-replay'
+      config:
+        providers:
+          - id: atlas-controlled
+            models:
+              - id: atlas-test

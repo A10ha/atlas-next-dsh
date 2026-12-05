@@ -1,0 +1,9 @@
+# 模型流由真实 Session recording 无密钥回放。
+- insert:
+    - id: atlas-channel-replay
+      name: '@deepseek-ai/dsh-llm-replay'
+      config:
+        providers:
+          - id: atlas-controlled
+            models:
+              - id: atlas-test

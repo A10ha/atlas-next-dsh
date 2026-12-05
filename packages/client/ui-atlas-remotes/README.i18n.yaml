@@ -1,0 +1,43 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-atlas-remotes/README.md
+/:
+  en: cc370a9d04b02927
+  zh: 4514ba60c7911b18
+/deepseek-ai-dsh-client-ui-atlas-remotes:
+  en: 8d007962b95a4a98
+  zh: 5fb692c2b9e2d9ac
+/deepseek-ai-dsh-client-ui-atlas-remotes/summary:
+  en: e2c73aa60eab3d21
+  zh: afd68b4a5a4ecc87
+/deepseek-ai-dsh-client-ui-atlas-remotes/table-of-contents:
+  en: cbfefcaa49737493
+  zh: ba23b8990d3065a5
+/deepseek-ai-dsh-client-ui-atlas-remotes/use-this-package:
+  en: aca8afef110b5dd7
+  zh: 1ad797569ac9c981
+/deepseek-ai-dsh-client-ui-atlas-remotes/understand-the-implementation:
+  en: 4a44dde84137e385
+  zh: 6e227d06b4085e6e
+/deepseek-ai-dsh-client-ui-atlas-remotes/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/deepseek-ai-dsh-client-ui-atlas-remotes/model-experience/remote-registration:
+  en: bebaf95b76cc773d
+  zh: 71efbbb6112b56de
+/deepseek-ai-dsh-client-ui-atlas-remotes/model-experience/remote-registration/what-the-model-sees:
+  en: 42bdcf5f31cbba69
+  zh: e171fc57cca5d039
+/deepseek-ai-dsh-client-ui-atlas-remotes/model-experience/remote-registration/token-effect:
+  en: b10982660d887c24
+  zh: 33df43487f0781c5
+/deepseek-ai-dsh-client-ui-atlas-remotes/model-experience/remote-registration/kv-cache-effect:
+  en: 59ef23e5fe938291
+  zh: bee5a95d8968db5a
+/deepseek-ai-dsh-client-ui-atlas-remotes/known-limitations-and-deferred-work:
+  en: a3c5da7d50492364
+  zh: e33d04c2c3d236fc
+/deepseek-ai-dsh-client-ui-atlas-remotes/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: e88aeb617ffb74ea

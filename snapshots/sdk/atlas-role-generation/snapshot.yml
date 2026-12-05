@@ -1,0 +1,10 @@
+version: 1
+scenario: atlas-role-generation
+profile: sdk
+composition: sdk-atlas-role-generation
+recording: authored
+header:
+  class: sdk-atlas-role-generation
+  pin: true
+  childSystemPrompts: [1]
+  childToolSchemas: [1]

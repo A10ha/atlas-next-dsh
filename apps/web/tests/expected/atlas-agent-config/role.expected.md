@@ -1,0 +1,52 @@
+- navigation "Tools and services":
+  - button "Agent roles"
+  - button "Skills"
+  - button "MCP services"
+  - button "Tools and plugins"
+- heading "Evidence researcher" [level=1]
+- button "Back"
+- region "Basic information":
+  - heading "Basic information" [level=2]
+  - text: Enabled
+  - switch "Offer this role in conversation pickers" [checked]
+  - text: Name
+  - textbox "Name": Evidence researcher
+  - text: Purpose
+  - textbox "Purpose": Review evidence and sources without modifying files
+  - heading "Role instructions" [level=3]
+  - button "Assist with AI"
+  - textbox "Role instructions": Compare the evidence, cite the sources, and never change files.
+- region "Capabilities":
+  - heading "Capabilities" [level=2]
+  - button "Tool calls continue to use the conversation’s permission settings."
+  - checkbox "Read and search files" [checked]
+  - text: Read and search files
+  - checkbox "Create and edit files"
+  - text: Create and edit files
+  - checkbox "Run terminal commands"
+  - text: Run terminal commands
+  - checkbox "Search and read the web" [checked]
+  - text: Search and read the web
+  - checkbox "Delegate to agents"
+  - text: Delegate to agents
+  - checkbox "Manage automation"
+  - text: Manage automation
+- region "Skills and services":
+  - heading "Skills and services" [level=2]
+  - region "Skills":
+    - heading "Skills" [level=3]
+    - button "Manage Skills"
+    - combobox "Skills": Selected only
+    - checkbox "evidence-review" [checked]
+    - text: evidence-review
+  - region "MCP services":
+    - heading "MCP services" [level=3]
+    - button "Manage MCP"
+    - combobox "MCP services": Selected only
+    - checkbox "Local evidence MCP" [checked]
+    - text: Local evidence MCP
+- group: Advanced
+- button "Delete"
+- button "Check configuration"
+- button "Save"
+- button "Save and try"

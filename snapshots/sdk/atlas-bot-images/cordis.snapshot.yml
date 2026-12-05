@@ -1,0 +1,10 @@
+# 图片输入与响应都由真实 Session recording 回放。
+- insert:
+    - id: atlas-image-replay
+      name: '@deepseek-ai/dsh-llm-replay'
+      config:
+        providers:
+          - id: atlas-images-controlled
+            models:
+              - id: atlas-image-test
+                inputModalities: [text, image]

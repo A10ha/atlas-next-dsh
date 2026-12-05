@@ -1,0 +1,20 @@
+.hint { color: var(--dsw-alias-label-secondary); font-size: 12px; }
+.sessionCost { flex: none; max-width: 45%; min-width: 0; padding: 1px 4px; border: 0; border-radius: var(--dsw-radius-sm); background: transparent; color: var(--dsw-alias-label-secondary); font: inherit; font-size: calc(var(--dsh-content-font-size-secondary, 13px) - 1px); font-variant-numeric: tabular-nums; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.sessionCost:hover, .sessionCost:focus-visible { background: var(--dsw-alias-interactive-bg-hover); }
+.actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-block: 12px; }
+.balanceSummary { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--dsw-alias-label-secondary); margin: 0; }
+.balanceOverview { border: 0.5px solid var(--dsw-alias-settings-card-stroke); border-radius: var(--dsw-radius-xl); background: var(--dsw-alias-settings-card-fill); padding: 12px 14px; font: var(--dsw-font-xs-13); color: var(--dsw-alias-label-primary); }
+.balanceOverview > summary { cursor: pointer; }
+.balanceOverview[open] > summary { margin-block-end: 12px; }
+.balanceOverview .balancePanel { margin-block-start: 12px; }
+.balancePanel { padding-top: 16px; border-top: 0.5px solid var(--dsw-alias-settings-card-stroke); color: var(--dsw-alias-label-primary); font-size: 13px; }
+.balancePanel header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.balanceReading { display: flex; flex-direction: column; gap: 8px; padding-block: 12px; }
+.balanceReading strong { font-size: 20px; font-weight: 500; }
+.balanceReading p { margin-block: 6px; overflow-wrap: anywhere; }
+.queryConfig { border-top: 0.5px solid var(--dsw-alias-border-l3); padding-top: 14px; margin-top: 12px; }
+.queryConfig summary { cursor: pointer; }
+.queryFields { display: flex; flex-direction: column; gap: 12px; border: 0; padding: 0; margin: 16px 0; min-width: 0; }
+.queryFields label { display: flex; flex-direction: column; gap: 6px; }
+.queryFields select { font: inherit; color: inherit; background: var(--dsw-alias-bg-base); border: 0.5px solid var(--dsw-alias-border-l3); border-radius: var(--dsw-radius-md); padding: 8px; }
+@media (max-width: 767px) { .balancePanel { padding: 12px; } .balancePanel header { align-items: flex-start; flex-wrap: wrap; } }

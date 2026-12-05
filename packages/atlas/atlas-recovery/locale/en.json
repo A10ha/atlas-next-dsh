@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Backup and restore",
+    "description": "Save current application recovery points, configure automatic backups and restore after restart."
+  }
+}

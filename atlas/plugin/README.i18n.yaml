@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write atlas/plugin/README.md
+/atlas-next-for-deepseek-harness:
+  en: 6cdfcaabbbbfaac9
+  zh: 3f3b6f0cc4c73c0b
+/atlas-next-for-deepseek-harness/build-and-install:
+  en: f8c73fca763f4e0f
+  zh: 06de171d99d6a997
+/atlas-next-for-deepseek-harness/typescript-integration:
+  en: 24d6410513cd18ea
+  zh: dd7b7ad7c281717e
+/atlas-next-for-deepseek-harness/use-and-remove:
+  en: 80b798294e27537d
+  zh: f51a74341d2228d4
+/atlas-next-for-deepseek-harness/license:
+  en: e146240f80edd8d0
+  zh: da9e103cea93fb81

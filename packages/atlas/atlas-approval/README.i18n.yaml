@@ -1,0 +1,43 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/atlas/atlas-approval/README.md
+/:
+  en: af94876bf059da7e
+  zh: 177367a000c334cc
+/deepseek-ai-dsh-atlas-approval:
+  en: 66409e63a4879cf1
+  zh: 0e8ef60d0f628a75
+/deepseek-ai-dsh-atlas-approval/summary:
+  en: d21c6085b1484c66
+  zh: 81ab1e3c8170de4b
+/deepseek-ai-dsh-atlas-approval/table-of-contents:
+  en: 3460b3e585e0c020
+  zh: 85555dd6e2737989
+/deepseek-ai-dsh-atlas-approval/use-this-package:
+  en: 7941dfbbe4d17ab4
+  zh: 1217a7bca2b63232
+/deepseek-ai-dsh-atlas-approval/understand-the-implementation:
+  en: 3199880d79d7ab6e
+  zh: bd1e2a61bb8bb4ff
+/deepseek-ai-dsh-atlas-approval/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/deepseek-ai-dsh-atlas-approval/model-experience/file-review:
+  en: 00dd0b1acf330c27
+  zh: e135d4a30f085570
+/deepseek-ai-dsh-atlas-approval/model-experience/file-review/what-the-model-sees:
+  en: d16f4b20d990654e
+  zh: 776445452911b328
+/deepseek-ai-dsh-atlas-approval/model-experience/file-review/token-effect:
+  en: 5207faff56f56a51
+  zh: d238c6cbde04137c
+/deepseek-ai-dsh-atlas-approval/model-experience/file-review/kv-cache-effect:
+  en: e2defd56a9b54531
+  zh: 8503e1246e1f7550
+/deepseek-ai-dsh-atlas-approval/known-limitations-and-deferred-work:
+  en: ac65165ae5919e6c
+  zh: c902b856c8381c17
+/deepseek-ai-dsh-atlas-approval/known-limitations-and-deferred-work/dev-note:
+  en: 0a1253c6f7b5e8b9
+  zh: 9f56528562c7c914

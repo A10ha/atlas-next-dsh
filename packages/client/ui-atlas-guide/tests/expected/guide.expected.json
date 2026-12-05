@@ -1,0 +1,58 @@
+[
+  {
+    "language": "en",
+    "headings": [
+      "Usage guide",
+      "Start here",
+      "Configuration by feature",
+      "Your sources and data"
+    ],
+    "steps": [
+      "Add a model connectionIn Models and providers, choose the protocol, service URL and model, and supply credentials when required. Select this model for your conversation.",
+      "Choose a workspaceOpen a working directory, choose a role and keep appropriate tool permissions. Send a short message to confirm the model can reply.",
+      "Teach one useful factSave a sourced, confirmed memory in the correct scope. Ask a related question in a conversation that can access that scope, then inspect the memory receipt."
+    ],
+    "topics": [
+      "Conversations and file tasksNeeded for chatSettings → Models and providers; then choose a workspaceConfigure a reachable provider, the matching API protocol, service URL, model ID and any required API key. Local services may not need a key. Select the model in the composer, choose a workspace and role, and approve tools as needed. A saved connection alone does not select a conversation model.How to verifySend a short message and receive a reply. For file work, ask to read a known file in the selected workspace and inspect its tool result.Open page",
+      "Memory, materials and entitiesNo extra serviceMemory library → Content or Entities; sidebar → Quick noteManual notes, material editing and memory/entity management need no additional model account. A recallable memory needs source text, the correct personal/project/session scope, confirmation and enabled recall. Candidates, disabled or withdrawn records are excluded. Material is saved separately from confirmed memory.How to verifySave and confirm a small fact, ask a related question from an accessible scope, and inspect the recalled source. Check an entity’s type and linked evidence in Entities.Open page",
+      "Semantic memory searchEnable as neededModels and providers → Memory embeddings; Memory preferences → Prepare semantic searchConfigure a complete embeddings endpoint such as /v1/embeddings, an embedding model and the required credential. A chat model connection does not supply this configuration. Save, test with the fixed sample and enable it, then explicitly prepare each scope you need. Initial encoding may take time and may incur provider charges; main-window progress remains visible while you work.How to verifyPreparation reaches the scope’s total with no failed records. Stop retains completed vectors; Continue prepares the missing records. Restart does not resume uploads automatically. The local text index can be ready while semantic coverage is incomplete.Open page",
+      "Background memory learningEnable as neededSettings → Memory preferencesChoose a learning model or reuse the current chat model, select review or automatic mode, and separately authorize future conversations and materials. Start with review mode and inspect proposed sources. Automatic admission additionally needs Jev’s knowledge purpose and a deployment-calibrated admission threshold; missing calibration leaves proposals pending. Key changes and entity suggestions still require review.How to verifyAfter permission is saved, submit a new useful owner message or save a new note. Inspect the learning task and proposal, then accept or reject it. Permission does not scan old conversations or arbitrary files.Open page",
+      "Generate and adopt a methodEnable as neededMemory library → MethodsUse a configured chat model to generate a method candidate from a short instruction. Review its purpose, steps and limits, run its independent JSON example check, and explicitly adopt it. This uses the chat model and does not require an embedding or Jev service.How to verifyThe candidate has an independent successful check and is explicitly adopted. The check evaluates a text/JSON example; it does not execute commands or prove all future outcomes.Open page",
+      "Jev decisions and automatic file reviewEnable as neededModels and providers → Jev decisions; conversation permission menu → File reviewConfigure a compatible /v1/systemone decision endpoint, a fixed supported model ID and its credentials. Ordinary chat and embeddings endpoints cannot replace it. Enable knowledge and tool purposes separately. Automatic knowledge admission and automatic file review need separately calibrated deployment thresholds; a connection test supplies no calibration. For file review, explicitly choose the conversation review mode; native permissions still apply.How to verifySave and run the fixed-example connection test, then enable only the intended purposes. Observe review results before automatic use. Unsupported operations or unavailable decisions use the native human approval flow.Open page",
+      "Roles, Skills, MCP and pluginsEnable as neededAgents and tools → Agent roles, Skills, MCP services or Tools and pluginsA built-in role can start basic conversations. Add instructions and tool permissions when needed. Import or choose Skills, configure MCP commands or HTTP URLs with their required environment variables and credentials, test the connection, and select resources for the role. Install application plugins only when you need their capabilities. Save and start a new Agent to use role changes.How to verifyRun the role check and open a trial conversation. An MCP test confirms handshake and tool discovery; verify a harmless real operation separately. Explicitly selected missing or disabled resources prevent startup.Open page",
+      "Messaging BotsEnable as neededBot → Configuration and connectionChoose a workspace, chat model, role and permissions first. Supply the selected platform’s credentials or QR login, then explicitly start the connection. Webhook platforms also need a reachable callback URL. Keep the application running to receive messages; pausing replies and stopping the connection have different effects.How to verifyConfirm the connection state, send a test message from your account, and inspect the native conversation and delivery receipt. A saved Bot configuration alone does not start a connection.Open page",
+      "Scheduled workEnable as neededAutomation tasksCreate a task with a workspace, role, model, instruction and schedule. Check resources and tool permissions, then enable the task. The application must remain running when the task is due.How to verifyInspect the next scheduled time, then check the actual native conversation and execution result after a controlled run.Open page",
+      "Usage, pricing and account balancesNo extra serviceSettings → Usage statistics; Models and providers → provider balance settingsToken usage is recorded from native conversations without a separate service. Monetary estimates need model prices and currency information; add prices or explicitly sync them. Optional balance lookup needs a supported provider format and its own credential; OpenRouter balance queries require a management key. Balance lookup credentials are independent of the chat connection.How to verifyAfter a conversation, inspect the model’s token records. Missing prices stay unpriced. Refresh a configured balance explicitly and check its time; a failed request must not be interpreted as zero.Open page",
+      "Backup and recoveryEnable as neededSettings → Backup and restoreChoose a writable backup directory. Create a manual recovery point first, then optionally enable automatic backup with a frequency and retention count. Backups include current application data, not credentials or external workspace files; keep those separately. Restoring requires preview, explicit confirmation and an application restart.How to verifyCreate and download a recovery point, then inspect its preview. Check automatic-backup status when enabled. A preview alone does not restore data.Open page"
+    ],
+    "privacy": "Temporary conversations turn off long-term memory reading and learning. Future-source permission does not import history. Saved material becomes recallable knowledge only after it is organized and confirmed. Use feature status and source receipts to check what was actually used."
+  },
+  {
+    "language": "zh",
+    "headings": [
+      "使用指引",
+      "从这里开始",
+      "各功能需要哪些配置",
+      "来源与数据"
+    ],
+    "steps": [
+      "添加模型连接在模型与供应商中选择协议、服务地址和模型，按服务要求填写凭据，并为当前对话选择该模型。",
+      "选择工作目录打开工作目录，选择角色并设置适当的工具权限，先发送一句简单消息，确认能正常回复。",
+      "教会一条有用的事实保存一条带来源、范围正确的已确认记忆，在可访问该范围的对话中提问，并查看实际召回的来源。"
+    ],
+    "topics": [
+      "对话与文件任务对话必需设置 → 模型与供应商；随后选择工作目录配置可连接的供应商、匹配的 API 协议、服务地址、模型 ID，以及服务要求的 API 密钥；本地服务可能无需密钥。在输入框选择模型、工作目录和角色，并按需批准工具操作。保存供应商连接后，还需要为对话选择模型。如何确认可用发送简单消息并收到回复；使用文件功能时，请求读取所选目录中的一个已知文件，再查看工具结果。前往对应页面",
+      "记忆、素材与实体管理无需额外服务记忆库 → 内容库或实体图谱；侧栏 → 随手记手工便签、素材编辑和记忆／实体管理无需额外模型账号。可召回的记忆需要来源原文、正确的个人／项目／会话范围、明确确认，并开启记忆召回；候选、停用和撤回记录不会参与召回。素材与已确认记忆分别保存。如何确认可用保存并确认一条小事实，在可访问该范围的对话中询问相关问题，查看召回来源；在实体图谱中检查类型和关联依据。前往对应页面",
+      "记忆语义检索按需启用模型与供应商 → 记忆向量化；记忆偏好 → 准备语义检索单独配置完整的 embeddings 接口（例如 /v1/embeddings）、向量模型和所需凭据；对话模型连接不会自动提供这项配置。先保存、用固定文本测试并启用，再明确准备所需范围。首次完整编码可能耗时并产生服务费用，期间主界面仍显示真实进度，可继续正常操作。如何确认可用进度达到该范围总数且失败数为零。停止保留已完成向量，继续时只补齐缺口；重启不会自动继续上传。本地文字索引就绪时，语义覆盖仍可能尚未完整。前往对应页面",
+      "后台记忆学习按需启用设置 → 记忆偏好选择学习模型或复用当前对话模型，选择待审核或自动学习模式，并分别授权未来对话与素材来源。可以先用待审核模式检查候选依据。自动采纳还需要启用 Jev 的知识用途，以及部署侧经过校准的准入阈值；未校准时提案仍待确认，关键变更和实体建议仍需审核。如何确认可用保存授权后，再发送新的有用消息或保存新便签，查看学习任务及提案，再接受或忽略。授权不会扫描旧对话或任意文件。前往对应页面",
+      "生成与采纳方法按需启用记忆库 → 方法库使用已配置的对话模型，通过一句话生成方法候选。检查用途、步骤和限制，运行独立 JSON 样例检查，通过后明确采纳。方法生成复用对话模型，无需另外配置向量或 Jev 服务。如何确认可用候选已有独立检查通过的结果，并完成明确采纳。当前检查验证文本／JSON 样例，不执行命令，也不代表后续所有任务必然成功。前往对应页面",
+      "Jev 判断与自动文件审核按需启用模型与供应商 → Jev 快速判断；对话权限菜单 → 文件审核配置兼容 /v1/systemone 的判断接口、受支持的固定模型版本与凭据，普通对话和向量接口不能替代。分别启用知识和工具用途。知识自动采纳与文件自动审核还需要各自经校准的部署阈值，连接测试不会提供校准值；文件审核还需在当前对话明确选择模式，原生权限继续生效。如何确认可用保存后运行固定样例连接测试，再启用所需用途；先观察审核结果，再考虑自动使用。不支持的操作或不可用的判断仍走原生人工审批。前往对应页面",
+      "角色、Skill、MCP 与插件按需启用Agent 与工具 → Agent 角色、Skills、MCP 服务或工具与插件内置角色可以进行基础对话。按需补充角色指令和工具权限，导入或选择 Skill；填写 MCP 命令或 HTTP 地址及所需环境变量、凭据，测试连接，并将资源选给角色。需要额外能力时再安装应用插件。保存角色后，新启动的 Agent 使用新配置。如何确认可用检查角色并打开试用对话。MCP 测试确认握手和工具发现，业务效果需另外进行一次无副作用的实际操作；明确选中的资源缺失或停用时，会阻止启动。前往对应页面",
+      "消息 Bot按需启用Bot → 配置与连接先选择工作区、对话模型、角色与权限，再按平台填写凭据或扫码登录，并明确启动连接。使用 Webhook 的平台还需要可访问的回调地址。接收消息时应用需要保持运行；暂停回复与停止连接的作用不同。如何确认可用确认连接状态，从自己的账号发送一条测试消息，核对原生会话和投递回执。只保存 Bot 配置不会启动连接。前往对应页面",
+      "自动化任务按需启用自动化任务创建任务，选择工作区、角色、模型，填写执行指令和时间计划；检查资源及工具权限后启用。任务到期时，应用需要保持运行。如何确认可用检查下一次执行时间，安排一次受控执行后，核对实际生成的原生会话和执行结果。前往对应页面",
+      "用量、价格与账户余额无需额外服务设置 → 用量统计；模型与供应商 → 对应供应商的余额设置Token 用量直接来自原生会话，无需额外服务。估算金额需要模型价格和币种信息，可手工填写或明确同步。余额查询是可选功能，需要支持的接口格式及独立凭据；OpenRouter 余额查询需要管理密钥。余额查询凭据与对话连接分别管理。如何确认可用对话完成后查看对应模型的 Token 记录；缺少价格会显示未定价。明确刷新已配置的余额并检查时间，失败不能理解为余额为零。前往对应页面",
+      "备份与恢复按需启用设置 → 备份与恢复选择可写的备份目录，先创建一次手动恢复点，再按需启用自动备份并设置频率、保留份数。备份包含当前应用数据，不包含密钥凭据和外部工作区文件，这些内容需要分别保管。恢复需要预览、明确确认，并在应用重启时执行。如何确认可用创建并下载恢复点，检查预览内容；启用自动备份后检查实际状态。只查看预览不会恢复数据。前往对应页面"
+    ],
+    "privacy": "临时对话会同时关闭长期记忆读取和学习。授权未来来源不会导入历史。保存素材后，需要整理并确认才能成为可召回记忆。请通过功能状态和来源回执核实实际使用了哪些内容。"
+  }
+]

@@ -1,0 +1,59 @@
+- dialog "设置":
+  - text: 设置
+  - navigation:
+    - button "通用设置"
+    - button "模型"
+    - button "内置插件"
+    - button "Agent 预设"
+  - button "打开配置文件"
+  - button "关闭"
+  - heading "模型" [level=2]
+  - paragraph: 管理对话模型的连接与凭据，记忆向量化可单独配置。
+  - searchbox "搜索供应商"
+  - button "刷新"
+  - list:
+    - listitem:
+      - text: DeepSeek
+      - img "API 密钥已配置"
+      - text: API 密钥已配置
+      - button "编辑 DeepSeek (deepseek-official)": 编辑
+      - text: 供应商默认地址 2 个模型 deepseek-flash · deepseek-v4-pro DeepSeek deepseek-official API 密钥
+      - button "认证说明": "?"
+      - textbox "API 密钥":
+        - /placeholder: 留空使用已保存凭据
+      - text: API 地址
+      - textbox "API 地址":
+        - /placeholder: https://api.deepseek.com/anthropic（默认使用环境 DEEPSEEK_BASE_URL）
+      - text: 请填写兼容 Anthropic Messages 协议的 API 地址。
+      - group:
+        - text: 模型与高级配置
+        - region "模型目录":
+          - text: 模型目录 已自定义模型目录
+          - button "恢复默认模型"
+          - button "调整模型顺序 1"
+          - textbox "模型 ID 1":
+            - /placeholder: 模型 ID
+            - text: private-preview
+          - button "模型选项 1" [expanded]
+          - button "删除模型 1"
+          - textbox "显示名称 1":
+            - /placeholder: 显示名称
+            - text: Private Preview
+          - text: 上下文窗口
+          - textbox "上下文窗口 1":
+            - /placeholder: 1M
+            - text: "131072"
+          - text: 最大输出 token 数
+          - textbox "最大输出 token 数 1":
+            - /placeholder: 256K
+            - text: 64K
+          - group "输入类型 1":
+            - text: 输入类型
+            - checkbox "文本" [checked]
+            - text: 文本
+            - checkbox "图片" [checked]
+            - text: 图片
+          - button "添加模型"
+      - button "取消"
+      - button "保存"
+  - button "添加模型提供商"

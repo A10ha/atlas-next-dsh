@@ -1,0 +1,25 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/atlas/README.md
+/:
+  en: e39ea635c54a70cc
+  zh: 70a142c6d02a0b46
+/atlas-personal-agent-domains:
+  en: 737b171a1663ac43
+  zh: 38cc8c7229203ad8
+/atlas-personal-agent-domains/summary:
+  en: 6d2a4f1135386089
+  zh: 82616fade091ddcd
+/atlas-personal-agent-domains/table-of-contents:
+  en: 1eb35b015a6c423f
+  zh: a8a3dceee2c9e943
+/atlas-personal-agent-domains/packages:
+  en: 9b2df77694f48cd4
+  zh: 54d43e86c1064434
+/atlas-personal-agent-domains/related-documentation:
+  en: 4f1b591f2e036815
+  zh: ec31e222498a9d87
+/atlas-personal-agent-domains/dev-note:
+  en: b75c8458928b72b9
+  zh: 003ba4e17b4b5269

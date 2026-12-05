@@ -1,0 +1,32 @@
+- article:
+  - text: archive
+  - heading "chat-archive" [level=4]
+  - text: Period estimate CNY 0.43092
+  - paragraph: CNY per million tokens
+  - term: Input
+  - definition: "14"
+  - term: Output
+  - definition: "42"
+  - term: Cache read
+  - definition: "1.4"
+  - term: Cache write
+  - definition: "7"
+  - text: models.dev · archive / chat-archive
+  - button "Choose price source"
+  - button "Edit pricing"
+- article:
+  - text: synthetic
+  - heading "chat-synthetic" [level=4]
+  - text: Period estimate CNY 0.15631
+  - paragraph: CNY per million tokens
+  - term: Input
+  - definition: "7"
+  - term: Output
+  - definition: "28"
+  - term: Cache read
+  - definition: "0.7"
+  - term: Cache write
+  - definition: "14"
+  - text: models.dev · public / chat-public
+  - button "Choose price source"
+  - button "Edit pricing"

@@ -1,0 +1,83 @@
+.page { height: 100%; overflow: auto; padding: 28px clamp(20px, 4vw, 48px); box-sizing: border-box; color: var(--dsw-alias-label-primary); background: var(--dsw-alias-bg-base); position: relative; font-size: 13px; line-height: 1.6; }
+.header { display: flex; align-items: center; margin-bottom: 16px; justify-content: space-between; gap: 20px; }
+.header h1 { margin: 0; font-size: 24px; font-weight: 500; }
+.header p { color: var(--dsw-alias-label-secondary); max-width: 720px; }
+.actions, .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-block: 12px; }
+.actions:empty { display: none; }
+.controls { padding-block: 12px; border-block: 0.5px solid var(--dsw-alias-border-l3); }
+.controls > :first-child { max-width: 360px; }
+.probe { border-top: 0.5px solid var(--dsw-alias-border-l3); padding-block: 14px; }
+
+.graphFilters { display: flex; align-items: end; flex-wrap: wrap; gap: 16px; margin: 20px 0; }
+.graphFilters label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.graphFilters .check { flex-direction: row; align-items: center; min-height: 32px; }
+:global([data-platform='darwin']) .page { padding-top: calc(var(--dsh-frame-top-clearance, 0px) + 20px); }
+@media (max-width: 767px) { .page { padding-inline: 20px; } }
+
+
+@media (pointer: coarse) { .page input, .page textarea, .page select { font-size: 16px; } }
+
+.heading, .sectionTitle { display: flex; align-items: center; gap: 8px; }
+.header .actions { margin: 0; flex-wrap: nowrap; gap: 6px; }
+.header button[aria-label] { width: 36px; padding-inline: 0; }
+.tabs { display: flex; overflow-x: auto; gap: 8px; border-bottom: 0.5px solid var(--dsw-alias-border-l3); margin-bottom: 18px; }
+.tabs > button { flex: none; position: relative; height: 40px; border-radius: var(--dsw-radius-md) var(--dsw-radius-md) 0 0; padding: 8px 12px 12px; color: var(--dsw-alias-label-secondary); box-shadow: none; }
+.tabs > button[aria-pressed='true'] { color: var(--dsw-alias-accent-label); }
+.tabs > button[aria-pressed='true']::after { content: ''; position: absolute; inset-inline: 12px; bottom: 0; height: 2px; background: currentColor; border-radius: var(--dsw-radius-sm); }
+.browse { position: relative; }
+.inspectorHeader, .sectionTitle { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.inspector h2 { font-size: 18px; font-weight: 500; margin: 16px 0 6px; overflow-wrap: anywhere; }
+.inspector h3 { font-size: 14px; font-weight: 500; margin: 0; }
+.meta { color: var(--dsw-alias-label-secondary); font-size: 12px; overflow-wrap: anywhere; }
+.bodyText, .inspector blockquote, .inspector pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+.bodyText { margin-block: 20px; }
+.inspector blockquote { margin: 10px 0; padding-inline-start: 14px; border-inline-start: 2px solid var(--dsw-alias-label-tertiary); }
+.detailSection { padding-block: 14px; border-top: 0.5px solid var(--dsw-alias-border-l3); }
+.detailSection summary { color: var(--dsw-alias-label-secondary); }
+.badge { display: inline-flex; width: fit-content; padding: 2px 8px; border-radius: var(--dsw-radius-sm); background: var(--dsw-alias-interactive-bg-hover); font-size: 12px; }
+.editor { max-width: 1120px; margin-inline: auto; }
+.editorOptions > summary { cursor: pointer; color: var(--dsw-alias-label-secondary); }
+.editorHeader { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding-bottom: 20px; margin-bottom: 24px; border-bottom: 0.5px solid var(--dsw-alias-border-l3); }
+.editorHeader h1 { margin: 0; font-size: 22px; font-weight: 500; }
+.editorHeader p { margin: 4px 0 0; color: var(--dsw-alias-label-secondary); }
+.recordEditor { max-width: 720px; margin-inline: 0; }
+.recordEditor .editorHeader { padding: 0; margin-bottom: 16px; border: 0; }
+.fields, .scopeField { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.fields label, .scopeField label { display: flex; flex-direction: column; align-items: stretch; gap: 7px; min-width: 0; }
+.fields textarea { box-sizing: border-box; width: 100%; padding: 9px 10px; color: inherit; background: var(--dsw-alias-bg-base); border: 0.5px solid var(--dsw-alias-border-l3); border-radius: var(--dsw-radius-md); font: inherit; }
+.fields textarea { resize: vertical; min-height: 100px; }
+.fields details { padding-top: 14px; border-top: 0.5px solid var(--dsw-alias-border-l3); }
+.fields details summary { color: var(--dsw-alias-label-secondary); }
+.fields details label { margin-top: 14px; }
+.recordFields { gap: 12px; }
+.recordFields details { border: 0; padding-top: 0; }
+.recordFields details label { margin-top: 0; }
+.recordFields details > .fields { margin-top: 12px; }
+.recordFields summary { cursor: pointer; }
+.editorScope { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.recordFields > p { margin: 0; }
+.metadata { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; margin: 0; }
+.metadata dt { color: var(--dsw-alias-label-secondary); }
+.metadata dd { margin: 0; overflow-wrap: anywhere; }
+.metadata code { display: block; font: inherit; color: var(--dsw-alias-label-secondary); }
+.editorFooter { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 16px; padding-block: 12px; border-top: 0.5px solid var(--dsw-alias-border-l3); position: sticky; bottom: 0; background: var(--dsw-alias-bg-base); }
+.error { color: var(--dsw-alias-state-error-primary); overflow-wrap: anywhere; }
+.inlineField { display: flex; align-items: flex-end; gap: 8px; }
+.inlineField > :first-child { flex: 1; min-width: 0; }
+.steps { display: flex; flex-wrap: wrap; gap: 12px; color: var(--dsw-alias-label-secondary); margin-block: 16px 24px; }
+.steps strong { color: var(--dsw-alias-label-primary); font-weight: 500; }
+@media (max-width: 600px) {
+  .header { gap: 8px; flex-wrap: wrap; }
+  .header .actions { margin-inline-start: auto; }
+  .heading { gap: 2px; }
+  .tabs { gap: 2px; }
+  .tabs > button svg { display: none; }
+  .tabs > button { flex: 0 1 auto; min-width: 0; height: auto; min-height: 40px; padding-inline: 6px; font-size: 13px; }
+}
+@media (pointer: coarse) { .fields textarea { font-size: 16px; } }
+.scopeField[data-compact="true"] { flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.scopeField[data-compact="true"] label { flex-direction: row; align-items: center; gap: 8px; }
+.scopeField[data-compact="true"] label > span { max-width: 240px; }
+.fields:where(fieldset) { border: 0; padding: 0; margin: 0; }
+
+.scopeField[data-compact='true'] .fieldLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

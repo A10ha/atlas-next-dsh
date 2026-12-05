@@ -1,0 +1,12 @@
+.tone { --entity-color: var(--dsw-alias-label-tertiary); }
+.tone[data-entity-type="person"] { --entity-color: var(--dsw-alias-state-business-primary); }
+.tone[data-entity-type="organization"] { --entity-color: color-mix(in srgb, var(--dsw-alias-state-success-primary) 80%, var(--dsw-alias-label-primary)); }
+.tone[data-entity-type="project"] { --entity-color: var(--dsw-alias-state-done-primary); }
+.tone[data-entity-type="product"] { --entity-color: color-mix(in srgb, var(--dsw-alias-state-business-primary) 50%, var(--dsw-alias-state-success-primary)); }
+.tone[data-entity-type="tool"] { --entity-color: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 80%, var(--dsw-alias-label-primary)); }
+.tone[data-entity-type="resource"] { --entity-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 50%, var(--dsw-alias-state-warn-primary)); }
+.tone[data-entity-type="concept"] { --entity-color: color-mix(in srgb, var(--dsw-alias-state-done-primary) 50%, var(--dsw-alias-state-error-primary)); }
+.sample { color: var(--entity-color); }
+.swatch { flex: none; display: inline-block; width: 10px; height: 10px; border-radius: 50%; corner-shape: round; background: var(--entity-color); }
+.chip { color: color-mix(in srgb, var(--entity-color) 46%, var(--dsw-alias-label-primary)); background: color-mix(in srgb, var(--entity-color) 6%, transparent); border-radius: var(--dsw-radius-sm); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--entity-color) 24%, transparent); }
+.typeName { padding: 1px 5px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
