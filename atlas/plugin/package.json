@@ -1,6 +1,6 @@
 {
   "name": "@atlas-next/dsh-atlas",
-  "version": "0.1.0-alpha.62",
+  "version": "0.1.0-alpha.63",
   "private": true,
   "description": "为 DeepSeek Harness 提供可信记忆、素材、Agent 与 Bot 管理。",
   "homepage": "https://github.com/A10ha/atlas-next-dsh",

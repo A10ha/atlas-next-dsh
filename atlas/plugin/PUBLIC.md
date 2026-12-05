@@ -12,12 +12,12 @@
 
 ## 安装
 
-首个公开预发布包 `0.1.0-alpha.62` 匹配原版 DSH `0.2.2-rc.5`，在 Intel macOS 上验收。先用 `dsh --version` 确认宿主版本，再从 Releases 下载 `atlas-next-dsh-atlas-0.1.0-alpha.62.tgz`。 [下载预发布包与 SHA-256 校验文件](https://github.com/A10ha/atlas-next-dsh/releases/tag/v0.1.0-alpha.62)
+预发布版 `0.1.0-alpha.63` 匹配原版 DSH `0.2.2-rc.5`，在 Intel macOS 上验收。先用 `dsh --version` 确认宿主版本，再下载安装包。 [下载安装包](https://github.com/A10ha/atlas-next-dsh/releases/download/v0.1.0-alpha.63/atlas-next-dsh-atlas-0.1.0-alpha.63.tgz) · [SHA-256 校验文件](https://github.com/A10ha/atlas-next-dsh/releases/download/v0.1.0-alpha.63/SHA256SUMS)
 
 在原版 DSH 按「插件 → 添加插件」安装下载的文件，随后选择「立即启用」。也可以使用 CLI 安装到 Web 配置档。
 
 ```sh
-dsh plugin --profile web add ./atlas-next-dsh-atlas-0.1.0-alpha.62.tgz
+dsh plugin --profile web add ./atlas-next-dsh-atlas-0.1.0-alpha.63.tgz
 dsh --profile web
 ```
 
