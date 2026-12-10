@@ -188,4 +188,4 @@ Docs accompany every code change: update affected README and JSDoc contracts tog
 
 ## Atlas
 
-插件开发以 [README](README.md) 和 [随包说明](atlas/plugin/README.zh.md) 为入口。保持 DSH 插件入口与支持宿主版本相匹配，发布前在隔离配置档验证安装、冷启动和卸载。新增代码注释使用中文。
+插件开发见[目录和 Git 工作流](atlas/DEVELOPMENT.md)，安装及宿主版本见[随包说明](atlas/plugin/README.zh.md)。保持 DSH 插件入口与支持宿主版本相匹配，发布前在隔离配置档验证安装、冷启动和卸载。新增代码注释使用中文。

@@ -35,7 +35,7 @@ pnpm run build
 node atlas/plugin/build.mjs
 ```
 
-构建脚本输出可安装的预构建 tarball 路径。问题反馈和版本下载位于本仓库。 [Issues](https://github.com/A10ha/atlas-next-dsh/issues) · [Releases](https://github.com/A10ha/atlas-next-dsh/releases)
+构建脚本输出可安装的预构建 tarball 路径。目录职责、分支和测试入口见[插件开发说明](atlas/DEVELOPMENT.md)。 [Issues](https://github.com/A10ha/atlas-next-dsh/issues) · [Releases](https://github.com/A10ha/atlas-next-dsh/releases)
 
 ## 许可证
 
