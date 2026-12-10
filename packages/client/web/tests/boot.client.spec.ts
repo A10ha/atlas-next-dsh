@@ -269,6 +269,115 @@ describe('plugin activation', () => {
   })
 })
 
+describe('client startup holds', () => {
+  /** 首帧持有插件和渲染器从同一应用批次加载。 */
+  function holdEntry(events: string[], blocker: Promise<undefined>) {
+    const container = document.createElement('div')
+    document.body.append(container)
+    const target = installFacade()
+    const entries: WebBootEntry[] = [
+      { id: 'holder', url: '/holder.js', rev: '1' },
+      { id: 'renderer', url: '/renderer.js', rev: '1' },
+    ]
+    win.__DSH_BOOT__ = {
+      rev: 'graph',
+      entries,
+      batches: [{ phase: 'application', url: '/application.js', rev: 'batch', entries: entries.map(row => row.id) }],
+    }
+    const registrations: ClientBundleRegistration[] = [
+      {
+        id: 'holder',
+        factory: () => ({
+          apply: (ctx: Context) => {
+            const release = ctx.bootGate.hold('fixture: startup state')
+            ctx.effect(() => release)
+            events.push('held')
+            void blocker.then(() => { release(); events.push('released') })
+          },
+        }),
+      },
+      {
+        id: 'renderer',
+        factory: () => ({
+          apply: (ctx: Context) => {
+            ctx.reflect.provide('uiRenderer', {
+              mount: (element: HTMLElement) => {
+                events.push('mount')
+                element.textContent = 'mounted'
+                return () => {}
+              },
+            })
+          },
+        }),
+      },
+    ]
+    return {
+      container,
+      entry: new AppWebEntry(container, {
+        loadBundle: async (url) => {
+          if (url !== '/application.js') throw new Error(`missing fixture batch ${url}`)
+          for (const registration of registrations) target.load(registration)
+        },
+      }),
+    }
+  }
+
+  /** 等待 Loader 和插件激活结算，保留虚拟定时器的时间。 */
+  async function activate(events: string[]): Promise<void> {
+    for (let turn = 0; turn < 100 && !events.includes('held'); turn++) await Promise.resolve()
+    // 等待启动内核开始计时。
+    for (let turn = 0; turn < 100; turn++) await Promise.resolve()
+  }
+
+  it('keeps the boot page in front of the application until the hold releases', async () => {
+    const events: string[] = []
+    const blocker = Promise.withResolvers<undefined>()
+    const { container, entry } = holdEntry(events, blocker.promise)
+    const boot = container.querySelector('[data-dsh-boot]')
+    const run = entry.run()
+    await activate(events)
+    expect(events).toEqual(['held'])
+    expect(container.querySelector('[data-dsh-boot]')).toBe(boot)
+    expect(container.textContent).toContain('Loading plugins…')
+    blocker.resolve(undefined)
+    await run
+    expect(events).toEqual(['held', 'released', 'mount'])
+    expect(container.textContent).toBe('mounted')
+    await entry.dispose()
+  })
+
+  it('leaves the application unmounted when disposed during a startup hold', async () => {
+    const events: string[] = []
+    const blocker = Promise.withResolvers<undefined>()
+    const { container, entry } = holdEntry(events, blocker.promise)
+    const run = entry.run()
+    await activate(events)
+    expect(events).toEqual(['held'])
+    await entry.dispose()
+    await run
+    expect(events).toEqual(['held'])
+    expect(container.querySelector('[data-dsh-boot]')).toBeNull()
+  })
+
+  it('mounts after the hold expires and names the holder', async () => {
+    vi.useFakeTimers()
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const events: string[] = []
+    const blocker = Promise.withResolvers<undefined>()
+    const { container, entry } = holdEntry(events, blocker.promise)
+    const run = entry.run()
+    await activate(events)
+    expect(events).toEqual(['held'])
+    await vi.advanceTimersByTimeAsync(4000)
+    await run
+    expect(events).toEqual(['held', 'mount'])
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('fixture: startup state'))
+    expect(container.textContent).toBe('mounted')
+    blocker.resolve(undefined)
+    await entry.dispose()
+  })
+})
+
 it('draws the shared boot page before Host injections and resumes without replacing the document', async () => {
   const gate = Promise.withResolvers<undefined>()
   vi.stubGlobal('__DSH_BOOT_READY__', gate)

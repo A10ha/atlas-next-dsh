@@ -29,6 +29,7 @@ import { AccountQuotaNotice, type AccountQuotaNoticeInjected } from './AccountQu
 import { DESKTOP_ONBOARDING_NAMESPACE, type OnboardingSettings } from '../onboarding-settings.ts'
 import { DesktopOnboardingController } from './onboarding-state.ts'
 import { DesktopOnboardingEntry, type DesktopOnboardingInjected } from './DesktopOnboardingEntry.tsx'
+import { holdFirstPaint } from './onboarding-first-paint.ts'
 import { readOnboardingApiKeyPresence } from './onboarding-credentials.ts'
 import { refreshAfterReturn } from './account-refresh.ts'
 import { AccountAvatarLoader } from './account-avatar.ts'
@@ -285,6 +286,7 @@ export function apply(ctx: Context): void {
       ctx.configForms.describe(),
     )
     ctx.effect(() => () => { controller.dispose() }, 'account: desktop onboarding lifetime')
+    ctx.effect(() => holdFirstPaint(ctx.get('bootGate'), controller.state), 'account: desktop onboarding first paint')
     ctx.effect(() => {
       const refreshCredentials = () => { controller.invalidateCredentials() }
       const disposers = [

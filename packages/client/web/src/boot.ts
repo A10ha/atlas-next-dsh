@@ -11,6 +11,7 @@ import type {
 } from '@deepseek-ai/dsh-client-modules/client'
 import { bootClient } from './boot-client.ts'
 import { BootPage } from './boot-page.ts'
+import { createBootGate, type BootGate } from './boot-gate.ts'
 import { mountClient } from './mount.ts'
 import { getStaticModules } from './seed.ts'
 import { installWindowDragRecall } from './window-drag/recall.ts'
@@ -19,11 +20,15 @@ import './base.css'
 /** Module transport hook replaced by jsdom tests. */
 export type BootSeams = Pick<ClientModuleCreateOptions, 'loadBundle' | 'resolveAsset'>
 
+/** 首屏状态读取超时后仍挂载应用。 */
+const FIRST_PAINT_HOLD_TIMEOUT_MS = 4000
+
 /** Browser boot entry consumed by `apps/web`. */
 export class AppWebEntry {
   private readonly container: HTMLElement
   private readonly seams: BootSeams | undefined
   private readonly page: BootPage
+  private readonly gate: BootGate
   private ctx: Context | undefined
   private stopDragRecall: (() => void) | undefined
   private modules!: ClientModuleSystem
@@ -38,11 +43,13 @@ export class AppWebEntry {
     this.container = container
     this.seams = seams
     this.page = new BootPage(container)
+    this.gate = createBootGate()
   }
 
   /**
-   * Load and activate every client entry, then hand the mount point to the
-   * UI renderer. Plugin failures remain visible on the boot page.
+   * Load and activate every client entry, wait for client startup holds, then
+   * hand the mount point to the UI renderer. Plugin failures remain visible on
+   * the boot page.
    * @param onFailure - Optional carrier-owned fatal presentation; keeps the boot page visible.
    * @returns Resolves after application mount or failure reporting.
    */
@@ -80,6 +87,7 @@ export class AppWebEntry {
       const prefetching = this.prefetchImmediateTier()
       const ctx = new Context()
       this.ctx = ctx
+      ctx.provide('bootGate', this.gate)
       this.page.setTotal(this.manifest.plugins.length)
       await prefetching
       await bootClient({
@@ -90,6 +98,11 @@ export class AppWebEntry {
           if (onFailure === undefined || state !== 'failed') this.page.setState(name, state)
         },
       })
+      const holding = await this.gate.wait(FIRST_PAINT_HOLD_TIMEOUT_MS)
+      if (this.ctx !== ctx) return
+      if (holding.length > 0) {
+        console.warn(`web boot: mounted while ${holding.join(', ')} still held the first paint`)
+      }
       // The shell owns the one watcher that keeps Electron's window drag rects in
       // step with the rows that own them (electron#32341), so no chrome row has to
       // know that trap. It installs before the first mount, so the surface the

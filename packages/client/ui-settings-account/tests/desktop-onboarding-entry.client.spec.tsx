@@ -159,11 +159,11 @@ it('cancels pending completion teardown when the entry unmounts', () => {
   expect(appRoot.style.opacity).toBe('')
 })
 
-it.each([false, true])('covers the workspace until initial onboarding eligibility resolves (completed=%s)', (done) => {
+it.each([false, true])('leaves first paint to the boot page until onboarding eligibility resolves (completed=%s)', (done) => {
   const view = mount(done, true)
-  expect(appRoot.inert).toBe(true)
-  expect(appRoot.style.opacity).toBe('0')
-  expect(screen.getByRole('status').textContent).toBe(zh.onboardingLoading)
+  expect(appRoot.inert).toBe(false)
+  expect(appRoot.style.opacity).toBe('')
+  expect(screen.queryByRole('status')).toBeNull()
   view.resolve()
   expect(screen.queryByRole('status')).toBeNull()
   expect(appRoot.inert).toBe(!done)

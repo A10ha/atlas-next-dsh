@@ -14,7 +14,7 @@ The default build uses the npm release tag `alpha`. The `.dsh23` build uses `alp
 
 On DSH `0.2.3-alpha.3`, Atlas inherits the stock workspace's configured recent-view retention limit by default. Atlas can have its own override, and the stock workspace uses its own preference after uninstalling Atlas.
 
-Enable the official Custom plugin indexes bundle in the desktop profile to add and browse indexes in Agents and tools → Tools and plugins → Discover. The separate Quick note window on Intel macOS requires the desktop window bridge. Build the Atlas workspace artifacts, run `node atlas/plugin/prepare-stock-desktop.mjs <DSH_SOURCE>` on a separate DSH `0.2.2-rc.5` source tree, then use that tree's desktop packaging command.
+Enable the official Custom plugin indexes bundle in the desktop profile to add and browse indexes in Agents and tools → Tools and plugins → Discover. The separate Quick note window on Intel macOS requires the desktop window bridge. Build the Atlas workspace artifacts, run `node atlas/plugin/prepare-stock-desktop.mjs <DSH_SOURCE>` on a separate DSH `0.2.2-rc.5` source tree, then use that tree's desktop packaging command. The patched host also keeps its boot page visible while checking first-run settings.
 
 ## TypeScript integration
 

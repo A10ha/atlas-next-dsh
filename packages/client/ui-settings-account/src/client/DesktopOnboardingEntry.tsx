@@ -4,12 +4,14 @@ import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@dee
 import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
 import type { AccountSnapshot } from './AccountSection.tsx'
 import type { DesktopOnboardingProps, DesktopOnboardingState } from './onboarding-contract.ts'
-import { OnboardingSurface } from './OnboardingSurface.tsx'
 import { DesktopOnboarding } from './DesktopOnboarding.tsx'
 
 /** Observable sources and actions supplied by the account plugin's apply closure. */
 export interface DesktopOnboardingInjected extends Omit<DesktopOnboardingProps, 'state' | 'account' | 't' | 'exiting' | 'locale'> {
-  /** Publish whether onboarding covers the workspace. @param visible - includes loading, saving, and exit animation. */
+  /**
+   * 通知账户组件暂缓显示赠金通知。
+   * @param visible 是否正在读取引导状态、显示引导、保存或退出。
+   */
   setVisible: (visible: boolean) => void
   hooks: {
     onboarding: HostObservable<DesktopOnboardingState>
@@ -19,6 +21,7 @@ export interface DesktopOnboardingInjected extends Omit<DesktopOnboardingProps, 
 
 /**
  * Read shared state through framework hooks; sessions do not control activation.
+ * 首次读取资格期间由启动页负责显示加载状态。
  * @param props - shell overlay bindings and account-owned actions.
  * @returns the unfinished flow, retained briefly after successful completion unless motion is reduced.
  */
@@ -55,10 +58,10 @@ export function DesktopOnboardingEntry({ useOnboarding, useAccount, setVisible, 
   }, [exiting])
 
   const displayed = state.visible ? state : exiting || pendingCompletion ? lastVisible : null
+  // 引导资格确定前，赠金通知继续等待。
   const visible = displayed !== null || state.status === 'loading'
   useLayoutEffect(() => { setVisible(visible) }, [setVisible, visible])
-  if (displayed === null) return state.status === 'loading'
-    ? <OnboardingSurface><div role="status">{props.t('onboardingLoading')}</div></OnboardingSurface> : null
+  if (displayed === null) return null
   return <DesktopOnboarding {...props} locale={locale} state={pendingCompletion ? { ...displayed, status: 'saving' } : displayed}
     account={account} exiting={exiting} />
 }

@@ -14,7 +14,7 @@
 
 在 DSH `0.2.3-alpha.3` 中，Atlas 默认沿用原版工作区已设置的最近查看保留数。Atlas 可单独设置覆盖值，卸载后原版继续使用自己的设置。
 
-在原版 DSH 的桌面配置档启用官方「自定义插件索引」后，可以从「Agent 与工具 → 工具与插件 → 发现」添加和浏览索引。Intel macOS 独立随手记依赖宿主窗口接口。在 Atlas 工作区构建产物后，对单独的 DSH `0.2.2-rc.5` 源码目录运行 `node atlas/plugin/prepare-stock-desktop.mjs <DSH 源码目录>`，再用该目录的桌面打包命令构建含便签窗口的宿主。
+在原版 DSH 的桌面配置档启用官方「自定义插件索引」后，可以从「Agent 与工具 → 工具与插件 → 发现」添加和浏览索引。Intel macOS 独立随手记依赖宿主窗口接口。在 Atlas 工作区构建产物后，对单独的 DSH `0.2.2-rc.5` 源码目录运行 `node atlas/plugin/prepare-stock-desktop.mjs <DSH 源码目录>`，再用该目录的桌面打包命令构建宿主。此补丁同时让宿主在读取首启设置时继续显示原启动页。
 
 ## TypeScript 接入
 
