@@ -33,6 +33,90 @@ class MethodProvider extends LlmAdapter {
   }
 }
 
+class LearningRuleProvider extends MethodProvider {
+  invalidPreview = false
+  override async *stream(request: GenerateOptions): AsyncIterable<StreamChunk> {
+    const input = request.messages.find(message => message.source?.kind === 'atlas-memory-learning')
+    if (input === undefined) { yield* super.stream(request); return }
+    this.requests.push(request)
+    const serialized = input.content.flatMap(block => block.type === 'text' ? [block.text] : []).join('')
+    const parsed = JSON.parse(serialized.split('Authorized frozen input:\n')[1]!) as { sources: { ref: { id: string }; spans: string[] }[] }
+    const source = parsed.sources[0]!
+    const draft = serialized.includes('Prefer release decisions.')
+    const text = this.invalidPreview ? '{"proposals":[{"title":"Missing evidence"}]}' : JSON.stringify({
+      proposals: [{ change: 'create', kind: 'fact', factType: 'conclusion',
+        title: draft ? 'Draft release decision' : 'Current release decision', text: source.spans[0],
+        citations: [{ sourceId: source.ref.id, span: 0 }], reason: 'Release criteria.' }] })
+    yield { type: 'block-start', index: 0, blockType: 'text' }
+    yield { type: 'text-delta', index: 0, text }
+    yield { type: 'block-end', index: 0, block: { type: 'text', text } }
+    yield { type: 'usage', usage: { inputTokens: 12, outputTokens: 8 } }
+    yield { type: 'finish', reason: { kind: 'stop' } }
+  }
+}
+
+it('compares and publishes learning rules and traces a typed relationship at narrow width', async () => {
+  const scaffold = await launchWebScaffold({ profile: { packages: [
+    { dir: fileURLToPath(new URL('../../../packages/bundle/atlas-app/', import.meta.url)), enabled: true },
+  ] } })
+  const provider = new LearningRuleProvider()
+  const registration = scaffold.ctx.llm.registerAdapter(['rule-fixture'], provider)
+  try {
+    const memory = scaffold.ctx.atlasMemory
+    const policy = memory.catalog().governance
+    expect((await memory.learningSettings({ ifPolicyRevision: policy.policyRevision, value: { ...policy.learning,
+      model: { kind: 'specific', provider: 'rule-fixture', model: 'method-test' } } })).ok).toBe(true)
+    const browser = await chromium.launch()
+    try {
+      const page = await newEnglishPage(browser)
+      const console = watchConsole(page)
+      await page.goto(scaffold.authenticatedUrl)
+      await page.getByRole('button', { name: 'Memory library', exact: true }).click()
+      await page.getByRole('button', { name: 'Memory preferences', exact: true }).click()
+      const settings = page.getByRole('dialog', { name: 'Settings', exact: true })
+      await settings.getByText('Learning rules', { exact: true }).click()
+      await settings.getByRole('textbox', { name: 'Custom extraction rules' }).fill('Prefer release decisions.')
+      await settings.getByText('Compare rules on a sample', { exact: true }).click()
+      await settings.getByRole('textbox', { name: 'Sample text' }).fill('The release checklist requires a manifest review. For this week only, review at the spare desk.')
+      await settings.getByRole('button', { name: 'Compare current rules and draft', exact: true }).click()
+      await settings.getByText('One-off excerpts skipped before extraction: 1', { exact: true }).waitFor()
+      await settings.getByText('Current release decision', { exact: false }).waitFor()
+      await settings.getByText('Draft release decision', { exact: false }).waitFor()
+      expect(provider.requests).toHaveLength(2)
+      provider.invalidPreview = true
+      await settings.getByRole('textbox', { name: 'Sample text' }).fill('The regular parts shelf is Green.')
+      await settings.getByRole('button', { name: 'Compare current rules and draft', exact: true }).click()
+      await settings.getByText('Candidates retained from explicit wording: 1', { exact: true }).waitFor()
+      await settings.getByText('The regular parts shelf is Green · Fact', { exact: true }).waitFor()
+      expect(memory.catalog().entries).toEqual([])
+      expect(memory.catalog().governance.batches).toEqual([])
+      await settings.getByRole('button', { name: 'Publish rules', exact: true }).click()
+      await expect.poll(() => memory.learningGuidance()).toBe('Prefer release decisions.')
+      await settings.getByText('Rules version 1', { exact: false }).first().waitFor()
+      await page.setViewportSize({ width: 390, height: 844 })
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
+      await settings.getByRole('button', { name: 'Close', exact: true }).click()
+      await page.setViewportSize({ width: 1280, height: 844 })
+      const scope = { kind: 'personal' } as const
+      const project = await memory.entity({ name: 'North project', aliases: [], scope })
+      const report = await memory.entity({ name: 'Monthly report', aliases: [], scope })
+      const quote = 'North project adopts the Monthly report.'
+      const evidence = await memory.create({ kind: 'fact', scope, title: 'Reporting conclusion', text: quote,
+        source: { label: 'Meeting', text: quote }, candidate: false })
+      if (!project.ok || !report.ok || !evidence.ok) throw Error('关系验收记录未创建')
+      expect((await memory.knowledgeLink({ action: 'save', scope, predicate: 'adopts', detail: 'Applies to monthly reporting.',
+        from: { kind: 'entity', id: project.value.id, revision: project.value.revision ?? 1 },
+        to: { kind: 'entity', id: report.value.id, revision: report.value.revision ?? 1 },
+        evidence: { memoryId: evidence.value.id, revision: evidence.value.revision, quote } })).ok).toBe(true)
+      await page.getByRole('button', { name: 'Entity graph', exact: true }).click()
+      const links = page.getByRole('region', { name: 'Knowledge relationships', exact: true })
+      await links.getByText('North project · adopts → Monthly report', { exact: true }).click()
+      await links.getByText(quote, { exact: true }).waitFor()
+      expect(console.pageErrors).toEqual([])
+    } finally { await browser.close() }
+  } finally { registration(); await scaffold.close() }
+})
+
 it('keeps facts compact while source and revision edits remain reviewable and persisted', async () => {
   const scaffold = await launchWebScaffold({ extraOverlayPath: overlay, extraInstallAnchors: anchors })
   try {
@@ -53,7 +137,7 @@ it('keeps facts compact while source and revision edits remain reviewable and pe
       await detail.getByText('Original request evidence which is available when requested.', { exact: true }).waitFor()
       await detail.getByRole('button', { name: 'Back', exact: true }).click()
       await detail.getByRole('button', { name: 'Edit', exact: true }).click()
-      const editor = page.getByRole('region', { name: 'Edit memory', exact: true })
+      const editor = page.getByRole('form', { name: 'Edit memory', exact: true })
       await editor.getByRole('textbox', { name: 'Content', exact: true }).fill('Use the revised short result.')
       await editor.getByRole('button', { name: 'Save revision', exact: true }).click()
       await expect.poll(() => scaffold.ctx.atlasMemory.catalog().entries[0]?.text).toBe('Use the revised short result.')
@@ -85,10 +169,11 @@ it('keeps a nonmodal note usable across pages and reads the saved material after
       const input = note.getByRole('textbox', { name: 'Content', exact: true })
       await input.fill('Global note first input')
       await page.getByRole('button', { name: 'Memory library', exact: true }).click()
-      expect(await input.inputValue()).toBe('Global note first input')
+      expect(await input.innerText()).toBe('Global note first input')
       await input.fill('Global note final input')
       await expect.poll(() => scaffold.ctx.atlasWorkbench.catalog().notes[0]?.text).toBe('Global note final input')
       expect(scaffold.ctx.atlasWorkbench.catalog().notes).toHaveLength(1)
+      const noteId = scaffold.ctx.atlasWorkbench.catalog().notes[0]!.id
       expect(await page.locator('[aria-modal="true"]').count()).toBe(0)
       const initial = await note.boundingBox()
       const handle = note.getByRole('button', { name: 'Move note with drag or arrow keys', exact: true })
@@ -99,10 +184,10 @@ it('keeps a nonmodal note usable across pages and reads the saved material after
       expect(await input.count()).toBe(0)
       await page.getByRole('button', { name: 'Practices', exact: true }).click()
       await note.getByRole('button', { name: 'Restore note', exact: true }).click()
-      expect(await input.inputValue()).toBe('Global note final input')
+      expect(await input.innerText()).toBe('Global note final input')
       await note.getByRole('button', { name: 'Close', exact: true }).click()
       await page.getByRole('button', { name: 'Quick note', exact: true }).click()
-      expect(await input.inputValue()).toBe('Global note final input')
+      expect(await input.innerText()).toBe('Global note final input')
       await page.setViewportSize({ width: 390, height: 844 })
       const box = await note.boundingBox()
       expect(box!.x).toBeGreaterThanOrEqual(0)
@@ -119,7 +204,8 @@ it('keeps a nonmodal note usable across pages and reads the saved material after
       await page.reload()
       await page.getByRole('button', { name: 'Memory library', exact: true }).click()
       expect(await page.getByRole('button', { name: 'Quick note', exact: true }).count()).toBe(0)
-      await page.getByRole('list', { name: 'Memory and materials' }).getByRole('button', { name: /Global note final input/ }).click()
+      await page.getByRole('button', { name: 'Material', exact: true }).click()
+      await page.getByRole('list', { name: 'Memory and materials' }).locator(`[data-note-id="${noteId}"]`).click()
       await page.getByRole('complementary', { name: 'Material details' }).getByRole('paragraph')
         .filter({ hasText: 'Global note final input' }).waitFor()
       expect(console.pageErrors).toEqual([])

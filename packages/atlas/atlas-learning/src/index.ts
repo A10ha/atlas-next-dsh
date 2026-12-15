@@ -2,9 +2,12 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { Context, Service } from '@deepseek-ai/cordis'
 import s from '@deepseek-ai/schemastery'
+import { z } from 'zod'
 import { brandString } from '@deepseek-ai/dsh-brand'
 import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
+import { createUserMessage, lastAssistantStreamChunk } from '@deepseek-ai/dsh-llm'
+import type { MessageId } from '@deepseek-ai/dsh-llm/brand'
+import type { SessionSeq } from '@deepseek-ai/dsh-session/types'
 import { SessionId, type Session, type SessionHeader } from '@deepseek-ai/dsh-session'
 import { NativeToolExecutor } from '@deepseek-ai/dsh-tool-executor-native'
 import { decisionId, type DecisionId } from '@deepseek-ai/dsh-atlas-decision/types'
@@ -13,13 +16,13 @@ import type {} from '@deepseek-ai/dsh-atlas-memory'
 import type {} from '@deepseek-ai/dsh-atlas-workbench'
 import type {} from '@deepseek-ai/dsh-agent-default-model'
 import type { AgentHandle } from '@deepseek-ai/dsh-agent'
-import type { AtlasLearningBatchId, AtlasMemoryDecisionId, AtlasMemoryMaterialId, MemoryFreezeRequest,
+import type { AtlasLearningBatchId, AtlasMemoryDecisionId, AtlasMemoryMaterialId, AtlasMemorySourceId, MemoryFreezeRequest,
   MemoryFrozenBatch, MemoryGovernance, MemoryLearningBatch, MemoryMaterialSnapshot, MemoryProposal } from '@deepseek-ai/dsh-atlas-memory/types'
 import { admissionFromAudit } from './admission.ts'
-import { LEARNING_INSTRUCTIONS, parseProposals } from './proposals.ts'
+import { explicitLearningDrafts, parseProposals, proposalInstructions, renderLearningInput } from './proposals.ts'
 import { KNOWLEDGE_POLICY_VERSION, KNOWLEDGE_QUESTIONS } from './questions.ts'
 import type { AnswerFeedbackRequest, MemoryResult } from '@deepseek-ai/dsh-atlas-memory/types'
-import type { LearningFailure, LearningStatus } from './types.ts'
+import type { LearningFailure, LearningPreviewRequest, LearningPreviewResult, LearningPreviewRun, LearningRuleInfo, LearningStatus } from './types.ts'
 
 export type * from './types.ts'
 
@@ -83,6 +86,7 @@ export class AtlasLearning extends TypertRemoteService {
     connectionRevision: number
   }>()
   private readonly lifetime = new AbortController()
+  private preview: { controller: AbortController; task: Promise<LearningPreviewResult> } | undefined
   private readonly watchers = new Set<() => void>()
   private revision = 0
   private intakeGeneration = 0
@@ -161,9 +165,9 @@ export class AtlasLearning extends TypertRemoteService {
       this.intakeGeneration++
       this.lifetime.abort()
       if (this.timer !== undefined) clearTimeout(this.timer)
-      this.queued.clear(); this.running?.controller.abort()
+      this.queued.clear(); this.running?.controller.abort(); this.preview?.controller.abort()
       await Promise.allSettled([...this.intake])
-      try { await this.running?.task }
+      try { await Promise.all([this.running?.task, this.preview?.task]) }
       finally { material(); verifier(); this.auditLocations.clear() }
     }, 'atlas-learning: drain background work')
   }
@@ -179,6 +183,120 @@ export class AtlasLearning extends TypertRemoteService {
     return this.ctx.atlasMemory.markAnswer(request, selected)
   }
 
+  /** 读取实际规则和路由，无模型请求或记忆写入。
+   * @returns 供偏好界面展示的规则与模型。
+   */
+  @Remote('ruleInfo')
+  ruleInfo(): LearningRuleInfo {
+    return { extraction: this.ctx.atlasMemory.extractionRules(), background: proposalInstructions(true),
+      guidance: this.ctx.atlasMemory.learningGuidance(), ...this.model() }
+  }
+
+  /** 按同一条明确提交的样例比较当前版及草稿，不写知识库。
+   * @param request 样例、未发布规则和看到的策略代次。
+   * @returns 两次独立试跑读回，或可据此重试的失败原因。
+   */
+  @Remote('previewRules')
+  previewRules(request: LearningPreviewRequest): Promise<LearningPreviewResult> {
+    if (this.preview !== undefined) return Promise.resolve({ ok: false, code: 'busy' })
+    const result = z.object({ ifPolicyRevision: z.number().int().nonnegative(), text: z.string().trim().min(1).max(12000),
+      guidance: z.string().trim().max(2400) }).strict().safeParse(request)
+    if (!result.success || !this.ctx.atlasMemory.learningInputAllowed(result.data.text) ||
+      !this.ctx.atlasMemory.learningInputAllowed(result.data.guidance)) return Promise.resolve({ ok: false, code: 'invalid' })
+    if (this.lifetime.signal.aborted) return Promise.resolve({ ok: false, code: 'closed' })
+    const controller = new AbortController()
+    const task = this.runPreview(result.data, controller).finally(() => { this.preview = undefined })
+    this.preview = { controller, task }
+    return task
+  }
+
+  /** 中止当前规则试跑。
+   * @returns 是否存在需要取消的试跑。
+   */
+  @Remote('cancelPreview')
+  cancelPreview(): boolean { this.preview?.controller.abort(); return this.preview !== undefined }
+
+  private model(): { provider: string; model: string } {
+    const route = this.ctx.atlasMemory.learningPolicy().model
+    const selection = route.kind === 'specific' ? route : this.ctx.agentDefaultModel.currentSelection()
+    return { provider: selection.provider, model: selection.model }
+  }
+
+  private rules(guidance: string): string {
+    const builtin = this.ctx.atlasMemory.extractionRules()
+    return guidance === '' ? builtin : builtin + '\nOwner learning preferences (apply within the extraction rules):\n' + guidance
+  }
+
+  private learningInput(frozen: MemoryFrozenBatch, guidance: string) {
+    return renderLearningInput(frozen, this.rules(guidance),
+      (span, source) => this.ctx.atlasMemory.oneOffLearningSpan(span, source),
+      (quote, owner) => this.ctx.atlasMemory.explicitLearningKind(quote, owner))
+  }
+
+  private readDrafts(output: string, frozen: MemoryFrozenBatch, sources: ReturnType<typeof renderLearningInput>['sources'],
+    guidance: string) {
+    const explicit = guidance !== '' ? [] : explicitLearningDrafts(frozen, sources,
+      (quote, owner) => this.ctx.atlasMemory.explicitLearningKind(quote, owner), this.config.maxProposals)
+    let parsed
+    try { parsed = parseProposals(output, frozen.batch.id, frozen.batch.scope, this.config.maxProposals, sources) }
+    catch (_error) { if (explicit.length === 0) return null }
+    const checked = this.ctx.atlasMemory.previewLearningProposals(frozen, parsed?.proposals ?? [])
+    const covers = (candidate: (typeof checked)[number], draft: (typeof explicit)[number]): boolean =>
+      candidate.change === 'create' && candidate.citations.length === 1 &&
+      candidate.citations.every(value => value.sourceId === draft.citations[0]?.sourceId && value.quote === draft.text)
+    const kept = checked.flatMap((candidate) => {
+      const backed = explicit.find(draft => covers(candidate, draft))
+      if (backed === undefined) return [candidate]
+      if (candidate.kind !== backed.kind) return []
+      return [{ ...candidate, title: backed.title, text: backed.text }]
+    })
+    const fromOriginal = explicit.filter(draft => !kept.some(value => covers(value, draft)))
+    const proposals = [...fromOriginal, ...kept].slice(0, this.config.maxProposals)
+    return { proposals, rejected: Math.max(0, (parsed?.received ?? 0) - kept.length),
+      fromOriginal: new Set(fromOriginal.map(draft => draft.id)) }
+  }
+
+  private async runPreview(request: LearningPreviewRequest, controller: AbortController): Promise<LearningPreviewResult> {
+    if (request.ifPolicyRevision !== this.ctx.atlasMemory.catalog().governance.policyRevision) return { ok: false, code: 'stale' }
+    const model = this.model()
+    const sampleId = SessionId(randomUUID())
+    const scope = { kind: 'session' as const, key: sampleId }
+    const id = brandString<AtlasLearningBatchId>(randomUUID())
+    const ref = { kind: 'conversation' as const, id: brandString<AtlasMemorySourceId>(randomUUID()), sessionId: sampleId,
+      messageId: brandString<MessageId>(randomUUID()), version: 'preview', seq: 0 as SessionSeq }
+    const at = Date.now()
+    const batch: MemoryLearningBatch = { id, policyRevision: request.ifPolicyRevision, exclusionRevision: 0,
+      sources: [ref], scope, targets: [], status: 'running', at, updatedAt: at }
+    const frozen: MemoryFrozenBatch = { batch, sources: [{ ref, title: '', text: request.text, scope, at }], related: [] }
+    const currentInput = this.learningInput(frozen, this.ctx.atlasMemory.learningGuidance())
+    const screenedOneOff = currentInput.screened
+    if (currentInput.sources.length === 0) {
+      const empty = { proposals: [], rejected: 0 }
+      return { ok: true, ...model, screenedOneOff, current: empty, draft: empty }
+    }
+    if (!model.provider || !model.model) return { ok: false, code: 'unconfigured-model' }
+    const runs: LearningPreviewRun[] = []
+    for (const [guidance, { input, sources }] of [
+      [this.ctx.atlasMemory.learningGuidance(), currentInput],
+      [request.guidance, this.learningInput(frozen, request.guidance)],
+    ] as const) {
+      if (input.length > this.config.maxInputChars) return { ok: false, code: 'input-too-large' }
+      const sessionId = SessionId(randomUUID())
+      const failure = await this.extract(input, id, sessionId, model, controller, (output, _session, usage) => {
+        const drafts = this.readDrafts(output, frozen, sources, guidance)
+        if (drafts === null) runs.push({ sessionId, proposals: [], rejected: 0, failure: 'invalid-output', usage })
+        else runs.push({ sessionId, proposals: drafts.proposals, rejected: drafts.rejected, fromOriginal: drafts.fromOriginal.size, usage })
+        return Promise.resolve(null)
+      })
+      if (failure === 'cancelled' || failure === 'audit-unavailable') return { ok: false, code: failure }
+      if (failure !== null) runs.push({ sessionId, proposals: [], rejected: 0, failure })
+      if (request.ifPolicyRevision !== this.ctx.atlasMemory.catalog().governance.policyRevision) return { ok: false, code: 'stale' }
+    }
+    const [current, draft] = runs
+    if (current === undefined || draft === undefined) return { ok: false, code: 'invalid-output' }
+    return { ok: true, ...model, screenedOneOff, current, draft }
+  }
+
   /** 查询只反映实际运行和配置，不会启动后台发送。
    * @returns 任务状态及自动准入可用性。
    */
@@ -191,7 +309,8 @@ export class AtlasLearning extends TypertRemoteService {
       this.running !== null ? 'running' : this.error === 'unconfigured-model' ? 'unconfigured' : this.error !== null ? 'failed' : 'idle',
     active: this.running === null ? null : { batchId: this.running.batch.id, sessionId: this.running.sessionId, phase: this.running.phase },
     queued: this.queued.size, automaticAdmission: !this.ctx.atlasDecision.canUse({ purpose: 'knowledge', revision: decision.revision }) ? 'unconfigured' :
-      automatic && this.config.minimumProbability !== undefined ? 'ready' : 'review-only', error: this.error }
+      automatic && this.config.minimumProbability !== undefined && this.ctx.atlasMemory.learningGuidance() === '' ?
+        'ready' : 'review-only', error: this.error }
   }
 
   /** 只读取运行事实与已保存模式，不扫描完整知识目录。
@@ -351,7 +470,7 @@ export class AtlasLearning extends TypertRemoteService {
     this.policyRevision = current.policyRevision; this.exclusionRevision = current.exclusionRevision
     this.intakeGeneration++
     if (this.timer !== undefined) { clearTimeout(this.timer); this.timer = undefined }
-    this.queued.clear(); this.running?.controller.abort()
+    this.queued.clear(); this.running?.controller.abort(); this.preview?.controller.abort()
     this.publish()
   }
   private async run(request: MemoryFreezeRequest, controller: AbortController): Promise<void> {
@@ -364,16 +483,49 @@ export class AtlasLearning extends TypertRemoteService {
       await this.ctx.atlasMemory.setBatchState({ id: request.id, status: 'paused' }); return
     }
     const frozen = current.value
-    const route = this.governance().learning.model
-    const selection = route.kind === 'specific' ? route : this.ctx.agentDefaultModel.currentSelection()
+    const guidance = this.ctx.atlasMemory.learningGuidance()
+    const { input, sources, screened } = this.learningInput(frozen, guidance)
+    if (screened > 0) this.ctx.logger.info('Atlas learning batch %s screened %d one-off spans before extraction', request.id, screened)
+    if (sources.length === 0) {
+      const running = await this.ctx.atlasMemory.setBatchState({ id: request.id, status: 'running', screenedOneOff: screened })
+      if (!running.ok) return
+      const submitted = await this.ctx.atlasMemory.submitProposals({ batchId: request.id, proposals: [] })
+      if (submitted.ok) this.error = null
+      else await this.failed(request.id, 'stale')
+      return
+    }
+    const selection = this.model()
     if (!selection.provider || !selection.model) { await this.failed(request.id, 'unconfigured-model'); return }
-    const input = LEARNING_INSTRUCTIONS + '\nAuthorized frozen input:\n' + JSON.stringify(frozen)
     if (input.length > this.config.maxInputChars) { await this.failed(request.id, 'input-too-large'); return }
     const sessionId = SessionId(randomUUID())
-    const running = await this.ctx.atlasMemory.setBatchState({ id: request.id, status: 'running', sessionId })
+    const running = await this.ctx.atlasMemory.setBatchState({ id: request.id, status: 'running', sessionId, screenedOneOff: screened })
     if (!running.ok) return
     if (this.running !== null) { this.running.sessionId = sessionId; this.running.phase = 'extracting'; this.publish() }
+    const failure = await this.extract(input, request.id, sessionId, selection, controller, async (output, session) => {
+      const extracted = this.readDrafts(output, frozen, sources, guidance)
+      if (extracted === null || extracted.proposals.length === 0 && extracted.rejected > 0) return 'invalid-output'
+      const submitted = await this.ctx.atlasMemory.submitProposals({ batchId: request.id, proposals: extracted.proposals })
+      if (!submitted.ok) return submitted.code === 'invalid' ? 'invalid-output' : 'stale'
+      if (extracted.rejected > 0 || extracted.fromOriginal.size > 0) this.ctx.logger.info(
+        'Atlas learning batch %s rejected %d model proposals and retained %d explicit source candidates',
+        request.id, extracted.rejected, extracted.fromOriginal.size)
+      this.error = null
+      if (this.running !== null) { this.running.phase = 'reviewing'; this.publish() }
+      for (const value of submitted.value) {
+        controller.signal.throwIfAborted()
+        if (this.halted) break
+        if (value.status === 'pending' && !extracted.fromOriginal.has(value.id)) await this.review(frozen, value, session, controller.signal)
+      }
+      return null
+    })
+    if (failure !== null) await this.failed(request.id, failure)
+  }
+
+  private async extract(input: string, batchId: AtlasLearningBatchId, sessionId: SessionId,
+    selection: { provider: string; model: string }, controller: AbortController,
+    consume: (output: string, session: Session, usage: LearningPreviewRun['usage']) => Promise<LearningFailure | null>): Promise<LearningFailure | null> {
     let handle: AgentHandle | undefined
+    let usage: LearningPreviewRun['usage']
     const observed = { output: '', completed: false, finished: false, failure: 'cancelled' as LearningFailure }
     const stop = this.ctx.on('session/event', (session, event) => {
       if (session.id !== sessionId) return
@@ -381,6 +533,13 @@ export class AtlasLearning extends TypertRemoteService {
       if (event.type === 'assistant/message') {
         observed.output = event.data.message.content.flatMap(block => block.type === 'text' ? [block.text] : []).join('\n')
         if (observed.output.length > this.config.maxOutputChars) { observed.failure = 'invalid-output'; controller.abort() }
+      }
+      const tokens = event.type === 'assistant/message' ? event.data.usage :
+        event.type === 'assistant/attempt' ? lastAssistantStreamChunk(event.data.stream, 'usage')?.usage : undefined
+      if (tokens !== undefined) {
+        usage ??= { input: 0, output: 0 }
+        usage.input += tokens.inputTokens + (tokens.cacheReadTokens ?? 0) + (tokens.cacheWriteTokens ?? 0)
+        usage.output += tokens.outputTokens
       }
     })
     const timer = setTimeout(() => { observed.failure = 'timeout'; controller.abort(new Error('Atlas learning deadline')) }, this.config.timeoutMs)
@@ -393,28 +552,17 @@ export class AtlasLearning extends TypertRemoteService {
           agentCtx.tools.setExecutor(new NativeToolExecutor(agentCtx)); agentCtx.tools.restrict({ allow: [] })
         } })
       controller.signal.throwIfAborted()
-      handle.agent.followup(createUserMessage({ content: [{ type: 'text', text: input }], source: { kind: 'atlas-memory-learning', batchId: request.id } }))
+      handle.agent.followup(createUserMessage({ content: [{ type: 'text', text: input }], source: { kind: 'atlas-memory-learning', batchId } }))
       await handle.agent.whenIdle()
       observed.finished = true
       controller.signal.throwIfAborted()
-      if (!observed.completed) { await this.failed(request.id, 'model-failed'); return }
-      if (!await this.ctx.sessions.flush(handle.agent.session)) { await this.failed(request.id, 'audit-unavailable'); return }
-      let proposals
-      try { proposals = parseProposals(observed.output, request.id, frozen.batch.scope, this.config.maxProposals) }
-      catch (_error) { await this.failed(request.id, 'invalid-output'); return }
-      const submitted = await this.ctx.atlasMemory.submitProposals({ batchId: request.id, proposals })
-      if (!submitted.ok) { await this.failed(request.id, submitted.code === 'invalid' ? 'invalid-output' : 'stale'); return }
-      this.error = null
-      if (this.running !== null) { this.running.phase = 'reviewing'; this.publish() }
-      for (const value of submitted.value) {
-        controller.signal.throwIfAborted()
-        if (this.halted) break
-        if (value.status === 'pending') await this.review(frozen, value, handle.agent.session, controller.signal)
-      }
+      if (!observed.completed) return 'model-failed'
+      if (!await this.ctx.sessions.flush(handle.agent.session)) return 'audit-unavailable'
+      return await consume(observed.output, handle.agent.session, usage)
     } catch (error) {
       if (observed.finished && !cancelled()) throw error
-      await this.failed(request.id, cancelled() ? observed.failure : 'model-failed')
       if (!cancelled()) this.ctx.logger.warn('Atlas background extraction failed', error)
+      return cancelled() ? observed.failure : 'model-failed'
     } finally {
       clearTimeout(timer); controller.signal.removeEventListener('abort', cancel); stop()
       await handle?.dispose()
@@ -423,7 +571,9 @@ export class AtlasLearning extends TypertRemoteService {
   private async review(frozen: MemoryFrozenBatch, proposal: MemoryProposal, session: Session, signal: AbortSignal): Promise<void> {
     const minimumProbability = this.config.minimumProbability
     if (minimumProbability === undefined || proposal.kind !== 'fact' || proposal.change === 'revise' || proposal.claim !== undefined ||
-      (proposal.entitySuggestions?.length ?? 0) > 0 || this.ctx.atlasMemory.learningPolicy().mode !== 'automatic') return
+      (proposal.entitySuggestions?.length ?? 0) > 0 || (proposal.linkSuggestions?.length ?? 0) > 0 ||
+      this.ctx.atlasMemory.learningPolicy().mode !== 'automatic' ||
+      this.ctx.atlasMemory.learningGuidance() !== '') return
     const policy = this.governance()
     if (!this.enabled(policy) || !policy.proposals.some(value => value.id === proposal.id && value.status === 'pending')) return
     const decision = this.ctx.atlasDecision.status()

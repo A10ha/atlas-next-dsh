@@ -163,7 +163,7 @@ it.each(['service', 'agent'] as const)('forgets the complete entity impact throu
   } finally { await owner?.dispose() }
 })
 
-it('preserves recall after an unrelated replacement and rebuilds it when another producer replaces the memory surface', async () => {
+it('rebuilds one active recall after idle cleanup and unrelated or memory surface replacements', async () => {
   const { ctx, provider } = await boot(await freshRoot())
   const record = await remember(ctx, '银杏计划在周三评审。')
   const { owner } = await manager(ctx, provider)
@@ -182,16 +182,22 @@ it('preserves recall after an unrelated replacement and rebuilds it when another
     await run(owner.agent, '银杏计划何时评审？')
     expect(memoryContext(provider.requests.at(-1)).join('')).toContain(record.text)
     const memory = memories().at(-1)
+    const expectOneRecall = (turns: number): void => {
+      const rows = memories().flatMap(event => event.type === 'user/message' && event.data.source.kind === 'atlas-memory'
+        ? [event.data.source.entryIds] : [])
+      expect(rows).toEqual(Array.from({ length: turns }, () => [[record.id], []]).flat())
+      const current = memoryContext(provider.requests.at(-1)).filter(Boolean)
+      expect(current).toHaveLength(1)
+      expect(current[0]).toContain(record.text)
+    }
+    expectOneRecall(1)
     const question = session.snapshotEvents().find(event => event.type === 'user/message' && event.data.source.kind === 'user')
     if (memory === undefined || question === undefined) throw new Error('缺少真实召回或主人问题事件')
     replace(question.seq, 'replace-question')
     await run(owner.agent, '银杏计划何时评审？')
-    expect(memories()).toHaveLength(1)
-    expect(memoryContext(provider.requests.at(-1)).join('')).toContain(record.text)
+    expectOneRecall(2)
     replace(memory.seq, 'replace-memory')
     await run(owner.agent, '银杏计划何时评审？')
-    expect(memories()).toHaveLength(2)
-    expect(memoryContext(provider.requests.at(-1))).toHaveLength(1)
-    expect(memoryContext(provider.requests.at(-1)).join('')).toContain(record.text)
+    expectOneRecall(3)
   } finally { await owner.dispose() }
 })

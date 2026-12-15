@@ -41,6 +41,20 @@ it('accepts a verbatim proposed procedure as an unverified method and rejects in
   expect(() => readAnswerLearning('{"items":[{"index":1,"kind":"fact"}]}', ['试试看'], answer)).toThrow()
 })
 
+it('keeps a standing rule, corrects a checked procedure and drops a separately qualified reschedule', () => {
+  const standing = 'The regular inspection room is Cedar.'
+  const temporary = 'Availability for the review moves to Tuesday.'
+  const qualifier = 'This is a one-time change.'
+  const method = 'Before closing the monthly review, first compare the confirmed slips, then verify every slip matches the ledger.'
+  const source = [standing, temporary, qualifier, method].join(' ')
+  const output = JSON.stringify({ items: [0, 1, 3].map(index => ({ index, kind: 'fact' })) })
+  expect(readAnswerLearning(output, [standing, temporary, qualifier, method], source, source)
+    .map(value => ({ kind: value.kind, text: value.text }))).toEqual([
+    { kind: 'fact', text: standing },
+    { kind: 'method', text: method },
+  ])
+})
+
 it('rejects a stale writer, keeps candidates out of real recall, and retains an adopted record after undo', async () => {
   const { ctx, provider, owner, address, memory, row, mark } = await fixture()
   try {
@@ -199,7 +213,7 @@ it('restricts a recall correction to an observed record version, question and se
   } finally { await another.dispose(); await owner.dispose() }
 })
 
-it('can correct an unchanged snapshot on the next answer and refuses it after an unrelated empty request', async () => {
+it('refreshes recalled evidence after idle and only offers correction for the current answer', async () => {
   const { ctx, owner, memory } = await fixture()
   const record = await remember(ctx, 'The Cinderhook register has ivory tabs.')
   const query = 'Cinderhook register tabs'
@@ -215,7 +229,9 @@ it('can correct an unchanged snapshot on the next answer and refuses it after an
       e.data.source.entryIds.includes(record.id)).length
     expect(injections()).toBe(1)
     await run(owner.agent, query)
-    expect(injections()).toBe(1)
+    expect(injections()).toBe(2)
+    expect(owner.agent.session.deriveMessages().filter(message => message.source.kind === 'atlas-memory')
+      .flatMap(message => message.content.map(block => block.type === 'text' ? block.text : '')).join('\n')).not.toContain(record.text)
     expect((await markLatest()).ok).toBe(true)
     await run(owner.agent, 'How heavy is the lunar module?')
     expect(await markLatest()).toEqual({ ok: false, code: 'conflict' })

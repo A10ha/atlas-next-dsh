@@ -2,8 +2,9 @@
 import type { Branded } from '@deepseek-ai/dsh-brand'
 import type { MessageId } from '@deepseek-ai/dsh-llm/brand'
 import type { SessionId, SessionSeq } from '@deepseek-ai/dsh-session/types'
-import type { AtlasMemoryId, MemoryKind, MemoryScope, MemoryEntry } from './types.ts'
+import type { AtlasMemoryId, MemoryFactType, MemoryKind, MemoryScope, MemoryEntry } from './types.ts'
 import type { MemoryEntitySuggestion, MemoryEntitySelection } from './entity-types.ts'
+import type { ProposedKnowledgeLink } from './knowledge-link-types.ts'
 
 /** 跨 fork 稳定的原始消息或素材身份。 */
 export type AtlasMemorySourceId = Branded<'AtlasMemorySourceId'>
@@ -30,16 +31,27 @@ export interface MemoryLearningSettings {
   materials: boolean
   model: { kind: 'current' } | { kind: 'specific'; provider: string; model: string }
 }
+/** 发布后不可改写的用户学习规则，零号为内置规则。 */
+export interface MemoryLearningRuleVersion {
+  revision: number
+  guidance: string
+  at: number
+}
+/** 草稿提交比较治理代次，旧版本重新启用保留其身份。 */
+export type MemoryLearningRuleRequest = { ifPolicyRevision: number } & (
+  { action: 'publish'; guidance: string } | { action: 'activate'; revision: number })
 /** 只保存来源身份及观察版本，不另存完整会话。 */
 export interface MemoryLearningBatch {
   id: AtlasLearningBatchId
   policyRevision: number
   exclusionRevision: number
+  ruleRevision?: number | undefined
   sources: MemoryEvidenceRef[]
   scope: MemoryScope
   targets: { id: AtlasMemoryId; version: string }[]
   status: 'waiting' | 'running' | 'review' | 'completed' | 'failed' | 'cancelled' | 'paused'
   sessionId?: SessionId | undefined
+  screenedOneOff?: number | undefined
   error?: string | undefined
   at: number
   updatedAt: number
@@ -53,11 +65,13 @@ export interface MemoryProposalDraft {
   targetId?: AtlasMemoryId | undefined
   ifVersion?: string | undefined
   kind: MemoryKind
+  factType?: MemoryFactType | undefined
   title: string
   text: string
   scope: MemoryScope
   citations: { sourceId: AtlasMemorySourceId; quote: string }[]
   entitySuggestions?: MemoryEntitySuggestion[] | undefined
+  linkSuggestions?: ProposedKnowledgeLink[] | undefined
   /** 持续变更的拟生效日期，null 表示需要审核者确定日期。 */
   effectiveDate?: string | null | undefined
   /** 新增事实已知的排他结束日期。 */
@@ -99,6 +113,7 @@ export interface MemoryGovernance {
   policyRevision: number
   exclusionRevision: number
   learning: MemoryLearningSettings
+  rules?: { active: number; versions: MemoryLearningRuleVersion[] } | undefined
   conversationsSince: number | null
   materialsSince: number | null
   temporarySessions: SessionId[]
@@ -134,8 +149,15 @@ export interface MemoryReviewRequest {
   effectiveUntil?: number | undefined
   /** 本人选择的冲突记录及当前版本。 */
   replaceTarget?: { id: AtlasMemoryId; version: string } | undefined
-  revision?: { title: string; text: string; scope: MemoryScope } | undefined
+  revision?: {
+    title: string
+    text: string
+    scope: MemoryScope
+    kind?: MemoryKind | undefined
+    factType?: MemoryFactType | null | undefined
+  } | undefined
   entitySelections?: MemoryEntitySelection[] | undefined
+  linkSelections?: number[] | undefined
 }
 /** 素材拥有者在读取时重新认定权限与当前版本。 */
 export interface MemoryMaterialSnapshot {

@@ -27,7 +27,11 @@ Explicit answer feedback uses the configured learning model even in manual mode.
 
 The Atlas bundle composes this plugin with native Agents, sessions, persistence, default model selection, Atlas memory, notes and decisions. Select learning mode and future-source permission in memory settings. Saving permission does not scan historical conversations or existing notes. Temporary conversations cannot read or teach memory; their private prefix remains excluded after temporary mode ends. A note must be saved after material permission begins before it can be captured.
 
-Each batch freezes actual source identities, versions, scope, policy revision and exclusions. Extraction uses the selected native model in an independent tool-free Agent. Empty output proposals are a successful decision to retain nothing. Unsupported citations and invalid responses cannot enter the review queue. Review displays exact evidence and allows acceptance, revision, dismissal or source blocking through the owning memory service.
+Each batch freezes authorized sources, versions, scope and policy. The Host removes excerpts explicitly limited to one occasion before extraction. When no excerpts remain, the batch completes without a model request. The Host counts skipped excerpts in batch history and rule previews. The independent tool-free Agent selects short source keys and span positions. The Host restores exact source identities and uses the original wording for plain new facts and profiles. An entity suggestion with an unsupported name or alias is omitted while its supported knowledge remains reviewable. A misclassified fact becomes a method candidate when the original provides a recurring situation, ordered steps and a check.
+
+With the built-in rule and no related records to reconcile, clearly stated standing arrangements, owner preferences and complete repeatable procedures can survive invalid or empty model output. The Host retains their exact wording as candidates for human review. Preview distinguishes these retained excerpts from model proposals. Custom guidance and revisions to related records continue through model extraction and source checks.
+
+When the sentence immediately after ordered steps supplies their check, the two sentences stay together as one exact citation. Each sentence must pass the one-off screen.
 
 Related knowledge is retrieved across the eligible library before freezing, with exact observed versions checked again at commit. Extraction produces separate summary titles and typed entities with exact source quotes; the Host assigns suggestion keys. Review selects creation or a unique exact-name, same-type entity in the same scope by default; the owner can cancel or adjust each selection. A proposal containing entity suggestions always remains for human review; acceptance commits knowledge and the chosen references atomically.
 
@@ -47,7 +51,7 @@ Pause revokes queued and in-flight work. Cancel stops current work without chang
 
 `activitySummary()` includes the saved learning mode and runtime status without copying the memory catalogue. Status changes notify `atlas-learning/status-changed` observers.
 
-Extraction runs in a model audit session. Its stream belongs to that session, and its settlements remain readable for usage reporting.
+Extraction runs in a model audit session. The Host numbers each source excerpt and resolves model references back to the frozen original. Published custom guidance applies to background extraction and marked answers. New records learned with custom guidance require review, even in automatic mode. A settings preview compares the active and draft rules in distinct audit sessions using an explicitly supplied sample. It returns candidates and available token counts without changing sources, cursors or memory. Its settlements remain readable for usage reporting.
 
 -----
 
@@ -74,7 +78,7 @@ Procedure proposals remain pending for owner review, even in automatic mode, and
 
 #### What the model sees
 
-The independent native Agent receives extraction instructions, authorized source text and related records. Its logged `atlas-memory-learning` message cannot become owner teaching evidence. Jev receives the same frozen evidence and proposal only when its knowledge purpose is enabled. The extractor compares a lasting fact change with the relevant record’s period and can suggest an effective date from its cited source. The source timestamp supplies the reference for any relative date. An ambiguous start needs human confirmation. The learning prompt excludes one-off rescheduling and plans without a confirmed decision. A source-backed entity claim carries a subject, property, value and whether multiple values can coexist. Claims enter human review.
+The independent native Agent receives extraction instructions, authorized source text and related records. Background and answer-feedback extraction share rules for distinguishing conclusions from procedures, writing short titles and selecting useful entities. Its logged `atlas-memory-learning` message cannot become owner teaching evidence. Jev receives the same frozen evidence and proposal only when its knowledge purpose is enabled. The extractor compares a lasting fact change with the relevant record’s period and can suggest an effective date from its cited source. The source timestamp supplies the reference for any relative date. An ambiguous start needs human confirmation. The learning prompt excludes one-off rescheduling and plans without a confirmed decision. A source-backed entity claim carries a subject, property, value and whether multiple values can coexist. Claims enter human review.
 
 #### Token effect
 

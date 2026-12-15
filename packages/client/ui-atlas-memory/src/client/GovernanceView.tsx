@@ -51,45 +51,61 @@ export function GovernanceView({ catalog, pending, section, workspace, actions, 
         ...(source?.kind === 'conversation' && open !== undefined ? { open: () => { open(source) } } : {}) }
       }) : []
     const claim = proposal.claim
-    return <ProposalReview key={proposal.id} value={{ title: proposal.title, text: proposal.text, scope: proposal.scope }}
-      transition={proposal.change === 'revise' && proposal.kind === 'fact' && previous?.status === 'confirmed' && previous.enabled ?
-        { suggested: proposal.effectiveDate, previous } : proposal.change === 'create' && proposal.claim !== undefined ?
-          { suggested: proposal.effectiveDate, end: proposal.endDate } : undefined}
-      claim={claim}
-      conflicts={claim === undefined ? undefined : (scope, start, end) => {
-        const fact = bindMemoryClaim(catalog, scope, claim)
-        return fact === undefined ? [] : conflictingMemoryFacts(catalog, scope, fact, { validFrom: start, validUntil: end })
-          .filter(entry => entry.id !== previous?.id)
-      }}
-      related={batch && !stale ? catalog.entries.filter(entry => canSupportProposal(entry, proposal, batch)) : []}
-      previous={previous} scopeLabel={scopeName(proposal.scope)}
-      {...(previous == null ? {} : { previousScopeLabel: scopeName(previous.scope) })}
-      evidence={evidence} reason={proposal.reason} stale={stale} busy={busy} error={error} draft={workspace.draft}
-      {...(proposal.entitySuggestions === undefined || proposal.entitySuggestions.length === 0 ? {} : { entityReview: {
-        suggestions: proposal.entitySuggestions, entities: catalog.entities, scope: workspace.draft?.scope ?? proposal.scope,
-        selections: entitySelections, onSelection: (entitySelections) => {
-          actions.onReviewWorkspace({ ...workspace, entitySelections })
-        },
+    return <ProposalReview key={proposal.id} value={{ title: proposal.title, text: proposal.text, scope: proposal.scope,
+      kind: proposal.kind, factType: proposal.factType }}
+    canChangeKind={proposal.change === 'create' && proposal.claim === undefined && proposal.effectiveDate === undefined}
+    transition={proposal.change === 'revise' && proposal.kind === 'fact' && previous?.status === 'confirmed' && previous.enabled ?
+      { suggested: proposal.effectiveDate, previous } : proposal.change === 'create' && proposal.claim !== undefined ?
+        { suggested: proposal.effectiveDate, end: proposal.endDate } : undefined}
+    claim={claim}
+    conflicts={claim === undefined ? undefined : (scope, start, end) => {
+      const fact = bindMemoryClaim(catalog, scope, claim)
+      return fact === undefined ? [] : conflictingMemoryFacts(catalog, scope, fact, { validFrom: start, validUntil: end })
+        .filter(entry => entry.id !== previous?.id)
+    }}
+    related={batch && !stale ? catalog.entries.filter(entry => canSupportProposal(entry, proposal, batch)) : []}
+    previous={previous} scopeLabel={scopeName(proposal.scope)}
+    {...(previous == null ? {} : { previousScopeLabel: scopeName(previous.scope) })}
+    evidence={evidence} reason={proposal.reason} stale={stale} busy={busy} error={error} draft={workspace.draft}
+    {...(proposal.entitySuggestions === undefined || proposal.entitySuggestions.length === 0 ? {} : { entityReview: {
+      suggestions: proposal.entitySuggestions, entities: catalog.entities, scope: workspace.draft?.scope ?? proposal.scope,
+      selections: entitySelections, onSelection: (entitySelections) => {
+        actions.onReviewWorkspace({ ...workspace, entitySelections })
+      },
+    } })}
+    {...(proposal.linkSuggestions === undefined || proposal.linkSuggestions.length === 0 ||
+        workspace.draft !== null && (!sameEntityScope(workspace.draft.scope, proposal.scope) ||
+          workspace.draft.kind !== undefined && workspace.draft.kind !== proposal.kind) ? {} : { linkReview: {
+        items: proposal.linkSuggestions, selected: workspace.linkSelections ?? [],
+        resolve: endpoint => endpoint.kind === 'entity' ? endpoint.name : endpoint.kind === 'proposed-method' ?
+          t('links.proposedMethod') : catalog.entries.find(entry => entry.id === endpoint.id)?.title ?? t('review.beforeUnavailable'),
+        onChange: (linkSelections) => { actions.onReviewWorkspace({ ...workspace, linkSelections }) },
       } })}
-      onDraft={(draft) => { actions.onReviewWorkspace({ ...workspace, draft,
-        ...(draft !== null && !sameEntityScope(draft.scope, workspace.draft?.scope ?? proposal.scope)
-          ? { entitySelections: undefined } : {}) }) }}
-      onAccept={async (revision, supportTarget, effectiveFrom, replaceTarget, effectiveUntil) => {
-        const saved = await actions.onReview({ id: proposal.id, ifPolicyRevision: governance.policyRevision, action: 'accept', ...(supportTarget ? { supportTarget } : { revision }),
-          entitySelections, ...(effectiveFrom === undefined ? {} : { effectiveFrom }),
-          ...(replaceTarget === undefined ? {} : { replaceTarget }),
-          ...(effectiveUntil === undefined ? {} : { effectiveUntil }) })
-        if (saved) actions.onReviewWorkspace(undefined)
-        return saved
-      }} onIgnore={async () => {
-        const saved = await actions.onReview({ id: proposal.id, ifPolicyRevision: governance.policyRevision, action: 'ignore' })
-        if (saved) actions.onReviewWorkspace(undefined)
-        return saved
-      }} onBlockSource={async () => {
-        const saved = await actions.onReview({ id: proposal.id, ifPolicyRevision: governance.policyRevision, action: 'block-source' })
-        if (saved) actions.onReviewWorkspace(undefined)
-        return saved
-      }} onClose={() => { actions.onReviewWorkspace(undefined) }} renderFactorySlot={renderFactorySlot} t={t} />
+    onDraft={(draft) => { actions.onReviewWorkspace({ ...workspace, draft,
+      ...(draft !== null && !sameEntityScope(draft.scope, workspace.draft?.scope ?? proposal.scope)
+        ? { entitySelections: undefined, linkSelections: undefined } : {}),
+      ...(draft?.kind !== undefined && draft.kind !== proposal.kind ? { linkSelections: undefined } : {}) }) }}
+    onAccept={async (revision, supportTarget, effectiveFrom, replaceTarget, effectiveUntil) => {
+      const { title, text, scope, kind, factType } = revision
+      const saved = await actions.onReview({ id: proposal.id, ifPolicyRevision: governance.policyRevision, action: 'accept',
+        ...(supportTarget ? { supportTarget } : { revision: { title, text, scope,
+          ...(kind === undefined || kind === proposal.kind ? {} : { kind }),
+          ...(factType === undefined || factType === proposal.factType ? {} : { factType }) } }),
+        entitySelections, ...(workspace.linkSelections === undefined ? {} : { linkSelections: workspace.linkSelections }),
+        ...(effectiveFrom === undefined ? {} : { effectiveFrom }),
+        ...(replaceTarget === undefined ? {} : { replaceTarget }),
+        ...(effectiveUntil === undefined ? {} : { effectiveUntil }) })
+      if (saved) actions.onReviewWorkspace(undefined)
+      return saved
+    }} onIgnore={async () => {
+      const saved = await actions.onReview({ id: proposal.id, ifPolicyRevision: governance.policyRevision, action: 'ignore' })
+      if (saved) actions.onReviewWorkspace(undefined)
+      return saved
+    }} onBlockSource={async () => {
+      const saved = await actions.onReview({ id: proposal.id, ifPolicyRevision: governance.policyRevision, action: 'block-source' })
+      if (saved) actions.onReviewWorkspace(undefined)
+      return saved
+    }} onClose={() => { actions.onReviewWorkspace(undefined) }} renderFactorySlot={renderFactorySlot} t={t} />
   }
   const changes = governance?.changes.toReversed() ?? []
   const rows = section === 'pending' ? pending : changes

@@ -20,6 +20,7 @@ import { TurnMemoryReferences } from './TurnMemoryReferences.tsx'
 import { AnswerFeedbackActions } from './AnswerFeedbackActions.tsx'
 import type { AnswerFeedbackRequest, MemoryCreateRequest, MemoryEditRequest } from '@deepseek-ai/dsh-atlas-memory/types'
 import { MemoryPreferences } from './Preferences.tsx'
+import type { LearningRuleActions } from './LearningRules.tsx'
 import { SessionMemoryControl } from './SessionMemoryControl.tsx'
 import { MemoryToolView } from './MemoryToolView.tsx'
 import type {} from '@deepseek-ai/dsh-client-ui-tool/client'
@@ -271,6 +272,7 @@ function assemble(ctx: Context, stockHost: boolean,
     onRetrievalStatus: () => controller.readRetrieval(),
     onRebuildIndex: () => controller.readRetrieval(true),
     onRelate: request => controller.run(() => ctx.remote.atlasMemory.relate(request)),
+    onKnowledgeLink: request => controller.run(() => ctx.remote.atlasMemory.knowledgeLink(request)),
     onMethodWorkspace: (value) => { controller.setMethodWorkspace(value) },
     onMaterialEditing: (value) => { controller.setMaterialEditing(value) },
     onPrepare: async (request) => {
@@ -311,11 +313,23 @@ function assemble(ctx: Context, stockHost: boolean,
   ctx.slots.inject('shell.overlay', () => ctx.slots.register({ name: 'shell.overlay', id: 'atlas-memory-feedback', locale: 'atlas.memory',
     inject: () => ({ hooks: actions.hooks, dismiss: () => { controller.dismissSaved() } }) }, MemoryNotice))
   const preferencesIcon = { name: 'settings.section.icon', key: 'atlas-memory', id: 'atlas-memory' } as const
+  const learningRuleActions: LearningRuleActions = {
+    onRuleInfo: async () => {
+      const result = await answerRemote?.ruleInfo()
+      return result?.ok ? result.value : null
+    },
+    onLearningRules: request => controller.run(() => ctx.remote.atlasMemory.learningRules(request)),
+    onPreviewRules: async (request) => {
+      const result = await answerRemote?.previewRules(request)
+      return result?.ok ? result.value : { ok: false, code: 'closed' }
+    },
+    onCancelPreview: async () => { await answerRemote?.cancelPreview() },
+  }
   ctx.slots.inject('settings.section.icon', () => ctx.slots.register(preferencesIcon, IconBrainOutlineMedium))
   ctx.slots.inject('settings.section', () => ctx.slots.register({ name: 'settings.section', id: 'atlas-memory', order: 45,
     label: () => ctx.locale.bind('atlas.memory')('preferences'), locale: 'atlas.memory',
     inject: () => ({ ...indexActions, hooks: { ...actions.hooks, ...embeddingActions.hooks, ...indexActions.hooks },
-      openModels,
+      openModels, learningRuleActions,
       onControls: actions.onControls, onLearning: actions.onLearning,
       onRefresh: actions.onRefresh, onLoadModels: actions.onLoadModels, onReadLearning: actions.onReadLearning,
       onCancelLearning: actions.onCancelLearning, onRetryLearning: actions.onRetryLearning,

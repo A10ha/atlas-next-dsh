@@ -1,5 +1,5 @@
 /** 后台提炼运行状态；知识、批次和审核结果由记忆服务持有。 @module */
-import type { AtlasLearningBatchId } from '@deepseek-ai/dsh-atlas-memory/types'
+import type { AtlasLearningBatchId, MemoryProposalDraft } from '@deepseek-ai/dsh-atlas-memory/types'
 import type { SessionId } from '@deepseek-ai/dsh-session/types'
 
 /** 失败不会使聊天失败，也不会把待审知识自动确认。 */
@@ -18,4 +18,37 @@ export interface LearningStatus {
   queued: number
   automaticAdmission: 'unconfigured' | 'review-only' | 'ready'
   error: LearningFailure | null
+}
+/** 只读试跑接受用户明确提交的文本和未发布的规则。 */
+export interface LearningPreviewRequest {
+  ifPolicyRevision: number
+  text: string
+  guidance: string
+}
+/** 试跑结果引用审计会话，候选只返回给本次调用者。 */
+export interface LearningPreviewRun {
+  sessionId?: SessionId | undefined
+  proposals: MemoryProposalDraft[]
+  rejected: number
+  fromOriginal?: number | undefined
+  usage?: { input: number; output: number } | undefined
+  failure?: LearningFailure | undefined
+}
+/** 同一输入下当前规则与草稿的实际运行结果。 */
+export type LearningPreviewResult = {
+  ok: true
+  provider: string
+  model: string
+  screenedOneOff?: number | undefined
+  current: LearningPreviewRun
+  draft: LearningPreviewRun
+} | { ok: false; code: LearningFailure | 'invalid' | 'busy' }
+
+/** 基础规则、当前补充规则及已选路由的只读说明。 */
+export interface LearningRuleInfo {
+  extraction: string
+  background: string
+  guidance: string
+  provider: string
+  model: string
 }

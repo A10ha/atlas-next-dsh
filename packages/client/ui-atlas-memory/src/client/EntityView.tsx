@@ -15,6 +15,7 @@ import management from './EntityManagement.module.css'
 import palette from './EntityType.module.css'
 import { EntityTypeLabel } from './EntityTypeLabel.tsx'
 import { MemorySourceLinks } from './MemorySourceLinks.tsx'
+import { KnowledgeLinkList } from './KnowledgeLinks.tsx'
 import css from './EntityView.module.css'
 
 type Props = Pick<MemoryPageProps, 'useMemory' | 'onGraph' | 'onQueryEntities' | 'onEntityCommand' |
@@ -296,6 +297,8 @@ export function EntityView({ useMemory, onGraph, onQueryEntities, onEntityComman
       </div>
     </AnchoredPanel>}
     {!historical && backfill?.(graphQuery.scope)}
+    {!historical && <KnowledgeLinkList links={(graph?.knowledgeLinks ?? []).filter(link => entity === undefined ||
+      link.from.id === entity.id || link.to.id === entity.id)} onOpen={onOpenSource} busy={busy} t={t} />}
     {graph?.comparison && <section className={css.timeComparison} aria-label={t('graph.comparison')}>
       <h3>{t('graph.comparison')}</h3>
       {graph.comparison.truncated && <p role="status">{t('graphTruncated')}</p>}

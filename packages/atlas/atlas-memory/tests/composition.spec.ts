@@ -123,6 +123,9 @@ describe('Atlas memory through Loader and the real DSH loop', () => {
     await run(owner.agent, '周报提交时间')
     expect(memoryContext(provider.requests.at(-1)).join('')).toContain('周报在每周四提交')
     expect(memoryContext(provider.requests.at(-1)).join('')).not.toContain('备用服务器')
+    const input = provider.requests.at(-1)?.messages.map(message => message.source?.kind)
+      .filter(kind => kind === 'atlas-memory' || kind === 'user')
+    expect(input).toEqual(['atlas-memory', 'user'])
     await run(owner.agent, '你好')
     expect(memoryContext(provider.requests.at(-1)).join('')).toContain('写报告先给结论')
     expect(memoryContext(provider.requests.at(-1)).join('')).not.toContain('周报在每周四提交')
@@ -913,8 +916,8 @@ describe('Atlas memory through Loader and the real DSH loop', () => {
     expect(document).toContain('BACKUP_SOURCE_ONLY')
     expect(document).not.toContain('session.jsonl')
     expect(() =>{  ctx.atlasMemory.validateBackup(document) }).not.toThrow()
-    expect(document).toContain('\"version\":2')
-    expect(() =>{  ctx.atlasMemory.validateBackup(document.replace('\"version\":2', '\"version\":999')) }).toThrow()
+    expect(document).toContain('\"version\":3')
+    expect(() =>{  ctx.atlasMemory.validateBackup(document.replace('\"version\":3', '\"version\":999')) }).toThrow()
     const destination = await boot(await freshRoot())
     await destination.ctx.atlasMemory.restoreBackup(document)
     expect(destination.ctx.atlasMemory.exportBackup()).toBe(document)
@@ -930,22 +933,22 @@ describe('Atlas memory through Loader and the real DSH loop', () => {
     expect(destination.ctx.atlasMemory.exportBackup()).toContain('KEEP_EXISTING_DATA')
   })
 
-  it('reads legacy memory data and backups while stamping new writes with version two', async () => {
+  it.each([1, 2])('reads version %s memory data and backups while stamping new writes with version three', async (version) => {
     const root = await freshRoot(); const legacy = await boot(root)
     await remember(legacy.ctx, 'LEGACY_UNTYPED_MEMORY')
-    const backup = legacy.ctx.atlasMemory.exportBackup().replace('\"version\":2', '\"version\":1')
+    const backup = legacy.ctx.atlasMemory.exportBackup().replace('\"version\":3', JSON.stringify({ version }).slice(1, -1))
     const state = legacy.ctx.atlasMemory.catalog()
     await legacy.ctx.fiber.dispose(); contexts.splice(contexts.indexOf(legacy.ctx), 1)
-    await writeFile(join(root, 'storage', 'atlas_memory.json'), JSON.stringify({ unit: { name: 'atlas_memory', version: 1 },
+    await writeFile(join(root, 'storage', 'atlas_memory.json'), JSON.stringify({ unit: { name: 'atlas_memory', version },
       global: state, tables: {} }))
     const upgraded = await boot(root)
     expect(upgraded.ctx.atlasMemory.catalog().entries[0]?.text).toBe('LEGACY_UNTYPED_MEMORY')
-    await remember(upgraded.ctx, 'FIRST_VERSION_TWO_WRITE')
-    expect(await readFile(join(root, 'storage', 'atlas_memory.json'), 'utf8')).toMatch(/"version": 2/u)
+    await remember(upgraded.ctx, 'FIRST_VERSION_THREE_WRITE')
+    expect(await readFile(join(root, 'storage', 'atlas_memory.json'), 'utf8')).toMatch(/"version": 3/u)
     const destination = await boot(await freshRoot())
     await destination.ctx.atlasMemory.restoreBackup(backup)
     expect(destination.ctx.atlasMemory.catalog().entries[0]?.text).toBe('LEGACY_UNTYPED_MEMORY')
-    expect(destination.ctx.atlasMemory.exportBackup()).toContain('\"version\":2')
+    expect(destination.ctx.atlasMemory.exportBackup()).toContain('\"version\":3')
   })
 
   it('restores temporal validity on rollback and preserves explicit AI entity references when creating knowledge', async () => {

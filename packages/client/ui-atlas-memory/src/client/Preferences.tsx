@@ -6,6 +6,7 @@ import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
 import type { MemoryInjected } from './MemoryPage.tsx'
 import { LearningStrategy } from './LearningStrategy.tsx'
 import { LearningStatus } from './LearningStatus.tsx'
+import { LearningRules, type LearningRuleActions } from './LearningRules.tsx'
 import { ExistingRestrictions } from './ExistingRestrictions.tsx'
 import { EmbeddingIndexControls, type EmbeddingIndexInjected } from './EmbeddingIndex.tsx'
 import type { EmbeddingInjected } from './EmbeddingSettings.tsx'
@@ -14,11 +15,12 @@ import css from './LearningPreferences.module.css'
 /** 使用观察到的策略代次保存，设置本身不发送来源文本。 @param props 权威策略、模型目录与操作。 @returns 记忆偏好。 */
 export function MemoryPreferences({ useMemory, useModels, useLearning, useSessions, onControls, onLearning, onRefresh, onLoadModels,
   openModels, onReadLearning, onCancelLearning, onRetryLearning, onRetrievalStatus, onRebuildIndex, useEmbedding, useEmbeddingIndex,
-  selectEmbeddingIndexScope, readEmbeddingIndex, startEmbeddingIndex, cancelEmbeddingIndex, renderFactorySlot, t }:
+  selectEmbeddingIndexScope, readEmbeddingIndex, startEmbeddingIndex, cancelEmbeddingIndex, learningRuleActions, renderFactorySlot, t }:
   PropsRuntime<'settings.section'> & PropsLocale<'atlas.memory'> & PropsRenderFactories &
   InjectFace<Pick<MemoryInjected, 'hooks' | 'onControls' | 'onLearning' | 'onRefresh' | 'onLoadModels' |
     'onReadLearning' | 'onCancelLearning' | 'onRetryLearning' | 'onRetrievalStatus' | 'onRebuildIndex'> &
-    Pick<EmbeddingInjected, 'hooks'> & EmbeddingIndexInjected> & { openModels?: ((this: void) => void) | undefined }) {
+    Pick<EmbeddingInjected, 'hooks'> & EmbeddingIndexInjected> &
+  { openModels?: ((this: void) => void) | undefined; learningRuleActions?: LearningRuleActions | undefined }) {
   const view = useMemory(value => value)
   const models = useModels(value => value)
   const runtime = useLearning(value => value)
@@ -63,6 +65,8 @@ export function MemoryPreferences({ useMemory, useModels, useLearning, useSessio
           onChange={(materials) => { update({ ...settings, materials }) }} /></div>
         <p className={css.hint}>{t('learning.sourcesHint')}</p>
       </section>}
+      {governance !== undefined && learningRuleActions !== undefined &&
+        <LearningRules governance={governance} actions={learningRuleActions} busy={view.busy} t={t} />}
       <details className={css.preferenceGroup}><summary>{t('preferences.advanced')}</summary>
         <div className={css.strategyControls}><label className={css.mode}>{t('learning.model')}
           <Select aria-label={t('learning.model')} disabled={view.busy}

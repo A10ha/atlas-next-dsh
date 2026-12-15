@@ -43,11 +43,14 @@ afterEach(async () => {
 })
 class Provider extends LlmAdapter {
   inputs: MemoryFrozenBatch[] = []
+  prompts: string[] = []
   learningSignals: (AbortSignal | undefined)[] = []
   hold = false
   extractionBarrier?: Promise<void>
   recalled: string[] = []
   invalid = false
+  mixedEvidence = false
+  splitStatements = false
   kind: 'fact' | 'method' | 'profile' | 'original' = 'fact'
   override resolveModel(provider: string, model: string): Promise<LlmResolvedModelInfo> {
     return Promise.resolve({ provider, id: model, name: model, context: { contextWindow: 1000000 } })
@@ -66,17 +69,30 @@ class Provider extends LlmAdapter {
     if (input !== undefined) {
       this.learningSignals.push(request.signal)
       const serialized = input.content.flatMap(block => block.type === 'text' ? [block.text] : []).join('')
-      const frozen = JSON.parse(serialized.split('Authorized frozen input:\n')[1]!) as MemoryFrozenBatch
-      this.inputs.push(frozen)
+      const frozen = JSON.parse(serialized.split('Authorized frozen input:\n')[1]!) as Omit<MemoryFrozenBatch, 'sources'> & {
+        sources: (MemoryFrozenBatch['sources'][number] & { spans: string[] })[]
+      }
+      this.prompts.push(serialized)
+      this.inputs.push({ ...frozen, sources: frozen.sources.map(source => ({ ...source, text: source.spans.join(' ') })) })
       await this.extractionBarrier
       if (this.hold) await new Promise<void>((_resolve, reject) => {
         const abort = (): void => { reject(new Error('controlled extraction cancellation')) }
         if (request.signal?.aborted) abort(); else request.signal?.addEventListener('abort', abort, { once: true })
       })
       const source = frozen.sources[0]!
-      text = JSON.stringify({ proposals: [{ change: 'create', kind: this.kind, title: 'Atlas release policy',
-        text: source.text, citations: [{ sourceId: this.invalid ? 'invented-source' : source.ref.id, quote: source.text }],
-        reason: 'Explicit reusable project fact.' }] })
+      const proposal = { change: 'create', kind: this.kind, title: 'Atlas release policy',
+        text: source.spans.join(' '), citations: source.spans.map((_span, span) => ({
+          sourceId: this.invalid ? 'invented-source' : source.ref.id, span,
+        })),
+        reason: 'Explicit reusable project fact.' }
+      text = JSON.stringify({ proposals: this.mixedEvidence ? [
+        { ...proposal, kind: 'unrecognized' },
+        { ...proposal, title: 'Unverified owner', text: 'The release owner is Beatrice.',
+          citations: [{ sourceId: source.ref.id, quote: 'Beatrice is the release owner.' }] },
+        proposal,
+      ] : this.splitStatements ? source.spans.map((text, span) => ({
+        ...proposal, text, citations: [{ sourceId: source.ref.id, span }],
+      })) : [proposal] })
     }
     yield { type: 'block-start', index: 0, blockType: 'text' }
     yield { type: 'text-delta', index: 0, text }
@@ -146,8 +162,11 @@ async function fixture(options: { automatic?: boolean; calibrated?: boolean; dec
       value: { mode, paused: false, conversations: true, materials: true, model: { kind: 'current' } } })
     expect(result.ok).toBe(true)
   }
-  const send = async (text: string) => {
-    const handle = await ctx.agents.create({ sessionId: SessionId(randomUUID()), agentOptions: { provider: 'controlled', model: 'memory' } })
+  const send = async (text: string, cwd?: string) => {
+    const handle = await ctx.agents.create({
+      sessionId: SessionId(randomUUID()), ...(cwd === undefined ? {} : { meta: { cwd } }),
+      agentOptions: { provider: 'controlled', model: 'memory' },
+    })
     handle.agent.followup(createUserMessage({ content: [{ type: 'text', text }], source: { kind: 'user' } }))
     await handle.agent.whenIdle()
     return handle
@@ -192,6 +211,159 @@ it('rejects invented citations and never sends them to the decision model', asyn
   expect(f.ctx.atlasMemory.catalog().governance.proposals).toHaveLength(0)
   expect(f.requests).toHaveLength(0)
 })
+
+it('compares draft rules on the same evidence without capturing a source, and restores a published revision after restart', async () => {
+  const f = await fixture({ automatic: true, calibrated: true })
+  await f.enable()
+  const memory = f.ctx.atlasMemory
+  const before = memory.catalog().governance
+  const guidance = 'Prefer project governance decisions.'
+  const result = await f.ctx.atlasLearning.previewRules({ ifPolicyRevision: before.policyRevision, guidance,
+    text: 'Release notes must include the compatibility summary.' })
+  expect(result).toMatchObject({ ok: true,
+    current: { proposals: [expect.objectContaining({ citations: [expect.objectContaining({
+      quote: 'Release notes must include the compatibility summary.',
+    })] })] },
+    draft: { proposals: [expect.objectContaining({ kind: 'fact' })] } })
+  expect(f.provider.prompts[0]).not.toContain(guidance)
+  expect(f.provider.prompts[1]).toContain(guidance)
+  expect(memory.catalog().governance).toEqual(before)
+  expect(await memory.learningRules({ action: 'publish', ifPolicyRevision: before.policyRevision, guidance })).toMatchObject({ ok: true })
+  expect(await memory.learningRules({ action: 'activate', ifPolicyRevision: before.policyRevision, revision: 0 }))
+    .toEqual({ ok: false, code: 'conflict' })
+  await f.send('Future Atlas releases always require a checklist.')
+  await expect.poll(() => memory.catalog().governance.proposals[0]?.status, { timeout: 10000 }).toBe('pending')
+  expect(memory.catalog().governance.batches[0]?.ruleRevision).toBe(1)
+  expect(f.requests).toEqual([])
+  await f.ctx.fiber.dispose()
+  const restarted = await f.start()
+  const policy = restarted.atlasMemory.catalog().governance
+  expect(restarted.atlasMemory.learningGuidance()).toBe(guidance)
+  expect(await restarted.atlasMemory.learningRules({ action: 'activate', ifPolicyRevision: policy.policyRevision, revision: 0 }))
+    .toMatchObject({ ok: true })
+  expect(restarted.atlasMemory.learningGuidance()).toBe('')
+  expect(restarted.atlasMemory.catalog().governance.rules?.versions).toEqual([expect.objectContaining({ revision: 1, guidance })])
+})
+
+it('keeps an independently supported proposal beside malformed and unsupported items', async () => {
+  const f = await fixture()
+  f.provider.mixedEvidence = true
+  await f.enable()
+  const source = 'Atlas release notes always include the compatibility summary.'
+  const cwd = '/synthetic-release-project'
+  await f.send(source, cwd)
+  const state = () => f.ctx.atlasMemory.catalog().governance
+  await expect.poll(() => state().batches[0]?.status, { timeout: 10000 }).toBe('review')
+  expect(state().proposals).toEqual([expect.objectContaining({ status: 'pending', text: source })])
+  expect(f.provider.inputs).toHaveLength(1)
+  const proposal = state().proposals[0]!
+  expect(await f.ctx.atlasMemory.reviewProposal({
+    id: proposal.id, action: 'accept', ifPolicyRevision: state().policyRevision,
+  })).toMatchObject({ ok: true })
+  expect(f.ctx.atlasMemory.catalog().entries.map(entry => entry.text)).toEqual([source])
+  expect(await f.ctx.atlasMemory.learningSettings({
+    ifPolicyRevision: state().policyRevision, value: { ...state().learning, paused: true },
+  })).toMatchObject({ ok: true })
+  await f.send('Atlas release notes compatibility summary', cwd)
+  expect(f.provider.recalled.join('\n')).toContain(source)
+  await f.send('Atlas release notes compatibility summary', '/unrelated-release-project')
+  expect(f.provider.recalled.join('\n')).not.toContain(source)
+})
+
+it('uses cited evidence to review a reusable procedure as a method and skip a one-off reschedule', async () => {
+  const f = await fixture({ automatic: true, calibrated: true })
+  await f.enable()
+  const procedure = '每次准备青禾月报时，先导出支付成功订单，再按订单号匹配退款明细，确认明细中每条退款都能对应订单后再汇总。'
+  const temporary = '这周周会先临时改到周三，只改这一次，下周照旧。'
+  const catalog = () => f.ctx.atlasMemory.catalog()
+  await f.send(procedure, '/synthetic-procedure-project')
+  await expect.poll(() => catalog().governance.batches[0]?.status, { timeout: 10000 }).toBe('review')
+  expect(catalog().governance.proposals).toMatchObject([{ kind: 'method', text: procedure, status: 'pending' }])
+  await f.send(temporary, '/synthetic-temporary-project')
+  await expect.poll(() => catalog().governance.batches[1]?.status, { timeout: 10000 }).toBe('completed')
+  expect(catalog().governance.batches[1]?.screenedOneOff).toBe(1)
+  expect(f.provider.inputs).toHaveLength(1)
+  expect(catalog().governance.proposals).toHaveLength(1)
+  expect(catalog().entries).toHaveLength(0)
+  expect(f.requests).toHaveLength(0)
+  await f.enable('review')
+  f.provider.splitStatements = true
+  const usual = '青禾项目常规维护在周五；'
+  await f.send(usual + '本周改成周二。只改这一次。', '/synthetic-usual-project')
+  await expect.poll(() => catalog().governance.batches[2]?.status, { timeout: 10000 }).toBe('review')
+  expect(catalog().governance.proposals.slice(1)).toMatchObject([{ kind: 'fact', text: usual, status: 'pending' }])
+  expect(f.provider.inputs.at(-1)?.sources.map(source => source.text)).toEqual([usual])
+})
+
+it('explains a fully screened sample before either rule version calls the model', async () => {
+  const f = await fixture()
+  const before = f.ctx.atlasMemory.catalog().governance
+  const result = await f.ctx.atlasLearning.previewRules({ ifPolicyRevision: before.policyRevision,
+    text: 'The service desk moves to Bay 2 for this week only.', guidance: 'Prefer service desk assignments.' })
+  expect(result).toMatchObject({ ok: true, screenedOneOff: 1, current: { proposals: [], rejected: 0 },
+    draft: { proposals: [], rejected: 0 } })
+  expect(f.provider.inputs).toEqual([])
+  expect(f.ctx.atlasMemory.catalog().governance).toEqual(before)
+})
+
+it('routes an explicit standing owner preference to profile review even when labelled fact', async () => {
+  const f = await fixture({ automatic: true, calibrated: true })
+  await f.enable()
+  const source = 'I prefer Next steps as the final section of my review every time.'
+  await f.send(source, '/synthetic-preference-project')
+  await expect.poll(() => f.ctx.atlasMemory.catalog().governance.proposals, { timeout: 10000 })
+    .toMatchObject([{ kind: 'profile', text: source, status: 'pending' }])
+  expect(f.requests).toEqual([])
+})
+
+it('retains an explicit standing rule through a malformed model response only under the built-in rule', async () => {
+  const f = await fixture({ automatic: true, calibrated: true })
+  f.provider.invalid = true
+  await f.enable()
+  const usual = '北栎展室的固定钥匙由杜白保管。'
+  const temporary = '仅此一次由周楠借管，下次恢复。'
+  const catalog = () => f.ctx.atlasMemory.catalog().governance
+  await f.send(usual + temporary, '/synthetic-built-in-project')
+  await expect.poll(() => catalog().batches[0]?.status, { timeout: 10000 }).toBe('review')
+  expect(catalog().batches[0]?.screenedOneOff).toBe(1)
+  expect(f.provider.inputs[0]?.sources.map(item => item.text)).toEqual([usual])
+  expect(catalog().proposals).toMatchObject([{ text: usual, status: 'pending', kind: 'fact' }])
+  expect(f.requests).toEqual([])
+  const guidance = 'Do not retain custody assignments.'
+  const comparison = await f.ctx.atlasLearning.previewRules({ ifPolicyRevision: catalog().policyRevision,
+    text: usual + temporary, guidance })
+  expect(comparison).toMatchObject({ ok: true, screenedOneOff: 1,
+    current: { proposals: [{ text: usual }], fromOriginal: 1 },
+    draft: { proposals: [], failure: 'invalid-output' } })
+})
+
+it('keeps a standing rule when the next sentence opens a new temporary arrangement with a comma', async () => {
+  const f = await fixture()
+  f.provider.invalid = true
+  await f.enable()
+  const usual = '竹岭工坊的固定装订地点是青砖室。'
+  const temporary = '只改这一次，今天的装订挪到旧仓库。'
+  const catalog = () => f.ctx.atlasMemory.catalog().governance
+  await f.send(usual + temporary, '/synthetic-binding-project')
+  await expect.poll(() => catalog().batches[0]?.status ?? 'waiting', { timeout: 3500 })
+    .toMatch(/^(?:review|completed|failed)$/u)
+  expect(catalog().batches[0]?.status).toBe('review')
+  expect(catalog().batches[0]?.screenedOneOff).toBe(1)
+  expect(catalog().proposals).toMatchObject([{ text: usual, status: 'pending', kind: 'fact' }])
+})
+
+it('keeps a subsequent check with the procedure in a single exact citation', async () => {
+  const f = await fixture()
+  f.provider.invalid = true
+  await f.enable()
+  const source = 'When filing a cedar docket, first open the gray log, then enter the seal code. Verify the code before closing the log.'
+  const catalog = () => f.ctx.atlasMemory.catalog().governance
+  await f.send(source, '/synthetic-docket-project')
+  await expect.poll(() => catalog().batches[0]?.status ?? 'waiting', { timeout: 3500 })
+    .toMatch(/^(?:review|completed|failed)$/u)
+  expect(catalog().proposals).toMatchObject([{ text: source, kind: 'method', status: 'pending', citations: [{ quote: source }] }])
+})
+
 it('cancels in-flight extraction when learning is paused and restores it without replay', async () => {
   const f = await fixture(); f.provider.hold = true
   await f.enable(); await f.send('Atlas pauses background learning on owner request.')

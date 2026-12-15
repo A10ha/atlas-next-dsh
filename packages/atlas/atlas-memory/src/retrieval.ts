@@ -4,7 +4,7 @@ import { resolveMemoryEntityIds, projectMemoryEntities } from './entities.ts'
 import { isActiveMemory, isDatedFact } from './entry-state.ts'
 import { sameMemoryScope } from './governance.ts'
 import { memoryInformationTerms, memoryRelevance, memoryTerms } from './relevance.ts'
-import { memoryEvidenceFacet, selectMemoryEvidence } from './evidence-selection.ts'
+import { memoryEvidenceFacet, memoryEvidenceTerms, memoryFactualSubject, selectMemoryEvidence } from './evidence-selection.ts'
 import { ForeignMemoryIndexError, MemorySearchIndex } from './search-index.ts'
 import type { AtlasEntityId, AtlasMemoryId, MemoryEntry, MemoryEntity, MemorySnapshot } from './types.ts'
 import type { MemoryEvidenceDecision, MemoryRetrievalCandidate, MemoryRetrievalLimits, MemoryRetrievalRequest, MemoryRetrievalResult,
@@ -42,7 +42,7 @@ function references(snapshot: MemorySnapshot): EvidenceReferences {
       const entity = resolved === undefined ? undefined : entities.get(resolved)
       if (entity !== undefined && sameMemoryScope(entity.scope, entry.scope)) ids.add(entity)
     }
-    records.set(entry.id, { entry, entities: ids, terms: new Set(memoryInformationTerms(`${entry.title}\n${entry.text}`)) })
+    records.set(entry.id, { entry, entities: ids, terms: new Set(memoryEvidenceTerms(`${entry.title}\n${entry.text}`)) })
   }
   for (const relation of snapshot.relations) {
     const record = records.get(relation.memoryId)
@@ -247,6 +247,13 @@ export class MemoryRetrieval {
   }
   private async execute(request: MemoryRetrievalRequest, signal: AbortSignal): Promise<MemoryRetrievalResult> {
     signal.throwIfAborted()
+    if (request.purpose === 'recall') {
+      // 紧接在问题后的连续选项只供作答。代号、实体和正文筛选都以问题为准。
+      const optionList = /[?？][ \t]*\r?\n[ \t]*A[.)、][ \t]+[^\r\n]+\r?\n[ \t]*B[.)、][ \t]+[^\r\n]+/u.exec(request.query)
+      if (optionList !== null && !/[?？]/u.test(request.query.slice(optionList.index + optionList[0].length))) {
+        request = { ...request, query: request.query.slice(0, optionList.index + 1) }
+      }
+    }
     let snapshot = this.options.current()
     this.reconcile(snapshot)
     const first = this.plan(snapshot, request)
@@ -322,6 +329,10 @@ export class MemoryRetrieval {
       const supported = new Set(selectMemoryEvidence({
         query: request.query, candidates: ranked,
         documents: new Map(rows.map(record => [record.entry.id, record.terms])),
+        subjects: new Map(rows.flatMap(({ entry, entities }) => {
+          const name = entry.kind === 'fact' && entities.size === 0 ? memoryFactualSubject(entry.text) : undefined
+          return name === undefined ? [] : [[entry.id, name] as const]
+        })),
         identityNames, objects, semantic: semantic.hits, limits: this.options.limits,
         ...(evidence === undefined ? {} : { diagnose: (decision: MemoryEvidenceDecision) => { evidence.set(decision.id, decision) } }),
       }).map(candidate => candidate.id))

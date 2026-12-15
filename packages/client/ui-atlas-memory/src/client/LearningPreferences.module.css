@@ -21,3 +21,16 @@
 .preferenceGroup { padding-top: 14px; border-top: 0.5px solid var(--dsw-alias-border-l2); }
 .preferenceGroup > summary { cursor: pointer; }
 .preferenceGroup > :not(summary) { margin-top: 14px; }
+.rules { display: flex; flex-direction: column; align-items: stretch; gap: 12px; min-width: 0; }
+.rules label { display: flex; flex-direction: column; gap: 6px; }
+.rules textarea { box-sizing: border-box; width: 100%; resize: vertical; padding: 8px; font: inherit; color: inherit;
+  border: 1px solid var(--dsw-alias-border-l2); border-radius: 6px; background: var(--dsw-alias-bg-base); }
+.rules summary { cursor: pointer; }
+.ruleText { margin-block: 8px; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+.ruleResults { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px; }
+.ruleResults > section { min-width: 0; overflow-wrap: anywhere; padding: 8px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 6px; }
+.ruleResults h3 { font-size: inherit; font-weight: 500; }
+.knowledgeLinks { display: grid; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
+.knowledgeLinks summary { cursor: pointer; }
+.knowledgeLinks h3 { margin: 0; font-size: inherit; font-weight: 500; }
+.knowledgeLinks figure { margin-inline: 0; }

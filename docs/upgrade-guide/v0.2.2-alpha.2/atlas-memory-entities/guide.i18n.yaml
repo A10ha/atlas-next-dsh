@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.2-alpha.2/atlas-memory-entities/guide.md
 /:
-  en: 304b9375097d29e5
-  zh: f8840f957b6a004c
+  en: 0fc3bd7a6b4ffa94
+  zh: 125c8bd57ac46021
 /atlas-memory-entities-and-retrieval:
   en: ce61890684786072
   zh: b4945126cd3df583
 /atlas-memory-entities-and-retrieval/change:
-  en: 2e537f1f3884ba72
-  zh: 90f1cde635eba32e
+  en: abee7edc5d7d44c3
+  zh: fd2c3b0f70eb6d0a
 /atlas-memory-entities-and-retrieval/migration:
-  en: 7fb7e8038f74f447
-  zh: f47219907f832af9
+  en: 1bdfa2035ca64600
+  zh: 8ea941e67c6a86a4

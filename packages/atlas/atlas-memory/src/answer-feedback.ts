@@ -4,7 +4,7 @@ import type { Context } from '@deepseek-ai/cordis'
 import type { AnswerFeedback, AnswerFeedbackRequest, AtlasMemoryId, MemoryEntry, MemoryResult, MemorySnapshot } from './types.ts'
 import { agreedSchedules, hasDistinctSchedule } from './scheduled-facts.ts'
 import { isActiveMemory, memoryPointKey } from './entry-state.ts'
-import { memoryGovernanceOf, sameMemoryScope, isExcludedMemorySource, memoryContainsSecret } from './governance.ts'
+import { activeLearningGuidance, memoryGovernanceOf, sameMemoryScope, isExcludedMemorySource, memoryContainsSecret } from './governance.ts'
 import { answerLearningPrompt, answerStatements, readAnswerLearning, withdrawAnswerCandidates, answerQueryHash,
   answerReviewPrompt, reviewedAnswerPoints } from './answer-learning.ts'
 import type { AnswerLearningSource, MemorySources } from './sources.ts'
@@ -201,7 +201,8 @@ export class AnswerLearning {
     const statements = [...new Set([...own, ...recalled.map(entry => entry.text)])]
     if (!source.answer.trim() || !statements.length) { await this.finish(mark, 'empty'); return }
     if (!model.model || !model.provider) { await this.finish(mark, 'unconfigured'); return }
-    const prompt = answerLearningPrompt(source.answer, statements)
+    const guidance = activeLearningGuidance(memoryGovernanceOf(snapshot))
+    const prompt = answerLearningPrompt(source.answer, statements, guidance)
     if (prompt.length > this.maxChars) { await this.finish(mark, 'failed'); return }
     if (signal.aborted) return
     const output = await this.extract(model, prompt, signal, mark)
@@ -209,7 +210,7 @@ export class AnswerLearning {
     if (!permitted(this.snapshot(), source)) { await this.finish(mark, 'excluded'); return }
     if (memoryGovernanceOf(this.snapshot()).policyRevision !== revision) { await this.finish(mark, 'paused'); return }
     if (!output.ok) { await this.finish(mark, 'failed'); return }
-    const points = readAnswerLearning(output.value, statements, source.answer)
+    const points = readAnswerLearning(output.value, statements, source.answer, source.text)
     const active = snapshot.entries.filter(entry => isActiveMemory(entry) && inScope(entry, source))
     const confirmed = new Set(active.map(memoryPointKey))
     const eligible = points.filter(point => point.kind !== 'method' && own.includes(point.text) &&
@@ -217,7 +218,7 @@ export class AnswerLearning {
     const originals = new Map(active.map(entry => [entry.id, entry.version]))
     const approved = new Set<string>()
     const compared = new Set<string>()
-    if (eligible.length) {
+    if (guidance === '' && eligible.length) {
       try {
         const review = answerReviewPrompt(source.text, source.answer, eligible.map(point => point.text))
         if (review.length <= this.maxChars) {
@@ -306,6 +307,7 @@ export class AnswerLearning {
             (!entry.enabled || entry.status === 'withdrawn') && entry.feedbackWithdrawalVersion !== entry.version)) continue
           const now = Date.now()
           const entry: MemoryEntry = { id: randomUUID() as AtlasMemoryId, kind: point.kind, scope: source.scope, text: point.text,
+            ...(point.factType === undefined ? {} : { factType: point.factType }),
             title: point.title, status: adopted ? 'confirmed' : 'candidate', enabled: true, revision: 1, version: randomUUID(), history: [],
             source: { sessionId: mark.sessionId, messageId: fromAnswer ? mark.messageId : source.ref.messageId, text: point.text,
               label: fromAnswer ? 'Marked answer' : 'User message', refs: fromAnswer ? [source.ref, source.answerRef] : [source.ref] },

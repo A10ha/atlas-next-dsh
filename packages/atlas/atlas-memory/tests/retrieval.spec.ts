@@ -73,6 +73,42 @@ it('rejects an unknown explicit code without treating URLs or versions as projec
   expect(ids(await query('工程M900升级', 'learning'))).toEqual([fact.id])
 })
 
+it('matches the subject of a question with listed alternatives without using the suggested answers as evidence', async () => {
+  const fact = entry('return-desk', 'The standing badge return desk for Copper Oriole is Larch.')
+  const other = entry('other-desk', 'The standing badge return desk for Amber Cormorant is Pine.')
+  const state = snapshot([fact, other])
+  const value = retrieval(() => state)
+  const query = async (text: string) => ids(await value.query({ query: text, purpose: 'recall', eligible: [fact, other] },
+    new AbortController().signal))
+  expect(await query('Where should I return a Copper Oriole badge once this month is over?\nA. Pine\nB. Larch\nC. Unknown\nAnswer in JSON.'))
+    .toEqual([fact.id])
+  expect(await query('Where should I return a Jade Plover badge next month?\nA. Pine\nB. Larch\nC. Unknown\nAnswer in JSON.'))
+    .toEqual([])
+})
+
+it('retains the recurring subject of a Chinese role question alongside formatting instructions', async () => {
+  const fact = entry('responsibility', '栀木展厅的每月复核统一由夏榆负责。')
+  const other = entry('other-role', '枫南展厅的每月复核统一由郁槐负责。')
+  const state = snapshot([fact, other]); const value = retrieval(() => state, { limits: { minLexicalCoverage: 0.35 } })
+  const result = await value.query({ query: '下季度栀木展厅的月度复核应交给谁？\nA. 郁槐\nB. 夏榆\nC. 不确定\n请按要求提交选择结果。',
+    purpose: 'recall', eligible: [fact, other] }, new AbortController().signal)
+  expect(ids(result)).toEqual([fact.id])
+  const withContext = await value.query({ query: '我在更新栀木展厅职责表，谁是月度复核长期负责人？',
+    purpose: 'recall', eligible: [fact, other] }, new AbortController().signal)
+  expect(ids(withContext)).toEqual([fact.id])
+})
+
+it('requires an attribute match beyond the organization name in an unlinked fact', async () => {
+  const fact = entry('entrance', '雨棠剧社的固定排练入口是南门。')
+  const state = snapshot([fact])
+  const value = retrieval(() => state, { limits: { minLexicalCoverage: 0.35 } })
+  const query = async (text: string) => ids(await value.query({ query: text, purpose: 'recall', eligible: [fact] },
+    new AbortController().signal))
+  expect(await query('雨棠剧社的固定排练入口是哪道门？')).toEqual([fact.id])
+  expect(await query('雨棠剧社的固定演出服存放地点在哪里？')).toEqual([])
+  expect(await query('木岸剧社的固定排练入口是哪道门？')).toEqual([])
+})
+
 it('filters allowed versions before the lexical candidate limit', async () => {
   const hidden = Array.from({ length: 200 }, (_, index) => entry(`a-${index}`, '星河发布负责人',
     { scope: { kind: 'project', key: '/another-project' } }))

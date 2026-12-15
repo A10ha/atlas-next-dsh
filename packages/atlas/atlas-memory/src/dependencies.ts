@@ -6,6 +6,12 @@ import type { AtlasMemoryId, MemorySnapshot } from './types.ts'
  */
 export function invalidateMemoryDependencies(state: MemorySnapshot, changedId: AtlasMemoryId): void {
   state.relations = state.relations.filter(relation => relation.memoryId !== changedId)
+  if (state.knowledgeLinks !== undefined) state.knowledgeLinks = state.knowledgeLinks.flatMap((link) => {
+    if ([link.from, link.to].some(endpoint => endpoint.kind === 'method' && endpoint.id === changedId)) return []
+    const evidence = link.evidence.filter(item => item.memoryId !== changedId)
+    return evidence.length === 0 ? [] : evidence.length === link.evidence.length ? [link] :
+      [{ ...link, evidence, revision: link.revision + 1 }]
+  })
   const changed = state.entries.find(entry => entry.id === changedId)
   if (changed !== undefined) changed.entities = []
   for (const entity of state.entities) {

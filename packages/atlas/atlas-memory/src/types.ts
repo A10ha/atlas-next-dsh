@@ -1,8 +1,10 @@
 /** Atlas 记忆及经验的远程请求与持久值。 @module */
 import type { MemoryGovernance, MemoryEvidenceRef } from './governance-types.ts'
 export type * from './governance-types.ts'
+export type * from './knowledge-link-types.ts'
 import type { MemoryEntityType } from './entity-types.ts'
 export type * from './entity-types.ts'
+import type { MemoryKnowledgeLink, MemoryKnowledgeLinkView } from './knowledge-link-types.ts'
 export type * from './retrieval-types.ts'
 export type * from './embedding-index-types.ts'
 import type { Branded } from '@deepseek-ai/dsh-brand'
@@ -29,6 +31,8 @@ export interface MemorySource { text: string
   refs?: MemoryEvidenceRef[] | undefined }
 /** 用户可确认的事实、画像、原文或方法。 */
 export type MemoryKind = 'original' | 'fact' | 'profile' | 'method'
+/** 有独立展示需要的两类事实；普通事实可以不标注。 */
+export type MemoryFactType = 'definition' | 'conclusion'
 /** 当前版本；旧版本保留来源以便用户审阅和回退。 */
 export interface MemoryRevision { revision: number
   text: string
@@ -90,6 +94,7 @@ export interface MemoryFactObservation extends Pick<MemoryEntry, 'title' | 'text
 export interface MemoryEntry {
   id: AtlasMemoryId
   kind: MemoryKind
+  factType?: MemoryFactType | undefined
   scope: MemoryScope
   title: string
   text: string
@@ -174,6 +179,7 @@ export interface MemorySnapshot { revision: number
   entries: MemoryEntry[]
   entities: MemoryEntity[]
   relations: MemoryRelation[]
+  knowledgeLinks?: MemoryKnowledgeLink[] | undefined
   controls: MemoryControls
   governance?: MemoryGovernance | undefined }
 /** 创建显式记忆；模型调用始终创建候选。 */
@@ -259,6 +265,7 @@ export interface MemoryGraphSnapshot {
   scope: MemoryScope
   entities: MemoryEntity[]
   relations: MemoryRelation[]
+  knowledgeLinks?: MemoryKnowledgeLinkView[] | undefined
   entries: MemoryEntry[]
   truncated: boolean
   matchedEntityIds?: AtlasEntityId[] | undefined

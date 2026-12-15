@@ -2,8 +2,9 @@
 import { z } from 'zod'
 import { scopeSchema } from './scope.ts'
 export { scopeSchema } from './scope.ts'
-import { governanceSchema, evidenceRefSchema } from './governance-schema.ts'
+import { governanceSchema, evidenceRefSchema, memoryFactTypeSchema } from './governance-schema.ts'
 import { memoryEntitySchema } from './entity-schema.ts'
+import { knowledgeLinkSchema } from './knowledge-links.ts'
 import { validMemoryPeriod } from './entry-state.ts'
 import { memoryInstantSchema } from './temporal-query.ts'
 import { defineDomain } from '@deepseek-ai/dsh-storage-domain'
@@ -45,6 +46,7 @@ inputTokens: z.number().nonnegative(),
 outputTokens: z.number().nonnegative(),
 at: z.number() })
 const entrySchema = z.object({ id: memoryId,
+  factType: memoryFactTypeSchema.optional(),
   kind: z.enum(['original',
     'fact',
     'profile',
@@ -103,6 +105,7 @@ export const snapshotSchema: z.ZodType<MemorySnapshot> = z.object({ revision: z.
     to: entityId,
     label: text,
     memoryId, revision: z.number().int().positive().optional() })),
+  knowledgeLinks: z.array(knowledgeLinkSchema).optional(),
   governance: governanceSchema.optional(),
   controls: z.object({ recall: z.boolean(),
     capture: z.boolean(),
@@ -113,10 +116,13 @@ export const snapshotSchema: z.ZodType<MemorySnapshot> = z.object({ revision: z.
     { message: 'Memory entry identities must be unique', path: ['entries'] })
   .refine(state => new Set(state.entities.map(entity => entity.id)).size === state.entities.length,
     { message: 'Memory entity identities must be unique', path: ['entities'] })
+  .refine(state => state.knowledgeLinks === undefined ||
+    new Set(state.knowledgeLinks.map(link => link.id)).size === state.knowledgeLinks.length,
+  { message: 'Memory relation identities must be unique', path: ['knowledgeLinks'] })
 /** 只有一个原子状态，不依赖跨表事务。 */
 export const memoryDomain = defineDomain({ name: 'atlas_memory',
-  version: 2,
-  compatibleVersions: [1],
+  version: 3,
+  compatibleVersions: [1, 2],
   tables: {},
   global: { schema: snapshotSchema,
     initial: { revision: 0,

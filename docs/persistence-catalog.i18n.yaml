@@ -1560,8 +1560,8 @@
   en: cc1477c3481eeeb2
   zh: 4e50fc840dd2d722
 /session-persistence-event-catalog/resolved-persistence-types/string:
-  en: f95988ac87af3788
-  zh: bfed396c5564d874
+  en: 179c17e1e1f8418e
+  zh: 3a71e2aa1c73b7b7
 /session-persistence-event-catalog/resolved-persistence-types/string~2:
   en: 0089620bf4638263
   zh: 1922bef1713094bb
@@ -1818,20 +1818,20 @@
   en: c40f1bd1bc999168
   zh: 2c9ee7c2873cf3a4
 /session-persistence-event-catalog/resolved-persistence-types/kind-atlas-memory:
-  en: 951a8dcb1de23d3b
-  zh: 9a8d6e12475a2d86
+  en: ad3b47b8a79897d1
+  zh: bcff962c199eb8d5
 /session-persistence-event-catalog/resolved-persistence-types/kind-atlas-memory-learning:
-  en: 2eb70ce104232aba
-  zh: b976f16b74897477
+  en: d2d35900f5cb713c
+  zh: 0b4961dce9501807
 /session-persistence-event-catalog/resolved-persistence-types/kind-atlas-memory-task-memoryid-task:
-  en: a34e925a3443e6fa
-  zh: 57bd80a938a19da7
+  en: b7abffeab4933477
+  zh: 268dfdf3cfc67004
 /session-persistence-event-catalog/resolved-persistence-types/kind-atlas-memory-task-messageid-sessionid-task:
-  en: cf790ef6fda6e9d1
-  zh: df2dd449b251ece6
+  en: e291d684a585486f
+  zh: 1e97b112d64cc8be
 /session-persistence-event-catalog/resolved-persistence-types/kind-atlas-memory-task-sessionid-task:
-  en: 8f088d501d4c28c2
-  zh: 423f6e0eb93ccda0
+  en: 837565ef088cbf03
+  zh: 619cf6d802e2175b
 /session-persistence-event-catalog/resolved-persistence-types/kind-atlas-role-generation:
   en: 1f4feaf738db3dfc
   zh: fc33e99e5a77a9e7

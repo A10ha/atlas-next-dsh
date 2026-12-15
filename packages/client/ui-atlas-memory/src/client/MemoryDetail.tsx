@@ -14,6 +14,8 @@ import type { MemoryInjected } from './MemoryPage.tsx'
 import css from './MemoryPage.module.css'
 import detail from './MemoryDetail.module.css'
 import { MemoryRelations } from './MemoryRelations.tsx'
+import { KnowledgeLinkEditor, KnowledgeLinkList } from './KnowledgeLinks.tsx'
+import type { MemoryKnowledgeLinkView } from '@deepseek-ai/dsh-atlas-memory/types'
 import { EntityTags, EntityReferences } from './EntityReferences.tsx'
 import { MemoryCorrection, type MemoryCorrectionDraft } from './MemoryCorrection.tsx'
 import { entityChoiceLabel, sameEntityScope } from './entity-ui.ts'
@@ -24,11 +26,15 @@ import { MemorySourceLinks } from './MemorySourceLinks.tsx'
 type DetailView = 'content' | 'source' | 'history' | 'relations' | 'properties' | 'validation' | 'references'
 
 /** 阅读当前记录，来源与变更保留在同一详情区域。 @param props 当前记忆、范围名称和已读库。 @returns 详情检查区。 */
-export function MemoryDetail({ entry, state, actions, busy, t, onEdit, onCheckMethod, onClose, anchorRef, scopeLabel, scopeName }: {
+export function MemoryDetail({ entry, state, actions, links, linksLoading, busy, t, onEdit, onCheckMethod, onClose,
+  anchorRef, scopeLabel, scopeName }: {
   anchorRef: RefObject<HTMLElement | null>
   entry: MemoryEntry
   state: MemorySnapshot
-  actions: Pick<InjectFace<MemoryInjected>, 'onEdit' | 'onRelate' | 'onCancelValidation' | 'onEntityCommand' | 'onOpenSource'>
+  actions: Pick<InjectFace<MemoryInjected>, 'onEdit' | 'onRelate' | 'onCancelValidation' | 'onEntityCommand' | 'onOpenSource' | 'onKnowledgeLink'> &
+    Partial<Pick<InjectFace<MemoryInjected>, 'onGraph'>>
+  links?: readonly MemoryKnowledgeLinkView[] | undefined
+  linksLoading?: boolean | undefined
   busy: boolean
   t: TranslateNS<'atlas.memory'>
   scopeLabel?: string
@@ -41,6 +47,7 @@ export function MemoryDetail({ entry, state, actions, busy, t, onEdit, onCheckMe
   const [more, setMore] = useState(false)
   const [forget, setForget] = useState(false)
   const [relating, setRelating] = useState(false)
+  const [editingLink, setEditingLink] = useState<MemoryKnowledgeLinkView | null>()
   const [referenceDraft, setReferenceDraft] = useState<AtlasEntityId[]>(entry.entities)
   const [referenceVersion, setReferenceVersion] = useState(entry.version)
   const [draft, setDraft] = useState<MemoryCorrectionDraft | null>(null)
@@ -59,19 +66,24 @@ export function MemoryDetail({ entry, state, actions, busy, t, onEdit, onCheckMe
   const confirmable = (entry.status !== 'confirmed' || awaitsReview(entry)) && (entry.kind !== 'method' || check !== 'failed')
   const inlineEditable = entry.kind !== 'method' && entry.text.length <= 1000
   const relations = state.relations.filter(value => value.memoryId === entry.id)
+  const relevantLinks = (links ?? []).filter(link => sameEntityScope(link.scope, entry.scope) &&
+    (link.from.id === entry.id || link.to.id === entry.id || link.evidence.some(proof => proof.memoryId === entry.id)))
+  const editorSource = editingLink == null ? entry :
+    state.entries.find(row => row.id === editingLink.evidence[0]?.memoryId) ?? entry
   const relatedEntities = state.entities.filter(entity =>
     !entity.removed && entity.mergedInto === undefined && sameEntityScope(entity.scope, entry.scope))
   const showTitle = entry.title.trim() !== '' && entry.title.trim() !== entry.text.trim().split('\n')[0]?.trim()
   const sourceParagraph = (entry.source.text.trim().split(/\n\s*\n/u)[0] as string).trim()
   const sourceExcerpt = sourceParagraph.length > 360 ? `${sourceParagraph.slice(0, 360)}…` : sourceParagraph
-  const context = [t(`kind.${entry.kind}`), scopeLabel || t(`scope.${entry.scope.kind}`), t(`status.${entry.status}`),
+  const kindLabel = entry.factType === undefined ? t(`kind.${entry.kind}`) : t(`facts.${entry.factType}`)
+  const context = [kindLabel, scopeLabel || t(`scope.${entry.scope.kind}`), t(`status.${entry.status}`),
     ...entry.enabled ? [] : [t('disabled')]].join(' · ')
   const validity = [entry.validFrom == null ? '' : `${t('valid.from')} ${new Date(entry.validFrom).toLocaleString()}`,
     entry.validUntil == null ? '' : `${t('valid.until')} ${new Date(entry.validUntil).toLocaleString()}`].filter(Boolean).join(' · ')
   return <AnchoredPanel anchorRef={anchorRef} className={`${css.inspector} ${detail.panel}`}
     label={t('memoryDetails')} onClose={close}>
     <header className={css.inspectorHeader}>
-      <span className={detail.context}>{draft === null && view === 'content' ? context : t(`kind.${entry.kind}`)}</span>
+      <span className={detail.context}>{draft === null && view === 'content' ? context : kindLabel}</span>
       <Tooltip label={t('close')} portal>
         <Button variant="ghost" size="sm" aria-label={t('close')} disabled={busy} onClick={close}>
           <IconCloseOutlineRegular size={16} />
@@ -110,13 +122,18 @@ export function MemoryDetail({ entry, state, actions, busy, t, onEdit, onCheckMe
           ...(inlineEditable ? [{ id: 'edit', label: t('editor.options'), icon: <IconEditOutlineRegular size={16} /> }] : []),
           { id: 'references', label: t('entity.manageReferences'), icon: <IconNetworkOutlineRegular size={16} /> },
           ...(entry.history.length > 0 ? [{ id: 'history', label: t('viewHistory'), icon: <IconClockOutlineRegular size={16} /> }] : []),
-          ...(relations.length > 0 || entry.entities.length > 0 || relatedEntities.length > 1 ? [{ id: 'relations', label: t('viewRelations'), icon: <IconNetworkOutlineRegular size={16} /> }] : []),
+          ...(relations.length > 0 || entry.entities.length > 0 || relatedEntities.length > 1 || actions.onKnowledgeLink !== undefined ?
+            [{ id: 'relations', label: t('viewRelations'), icon: <IconNetworkOutlineRegular size={16} /> }] : []),
           ...(entry.validations.length > 0 ? [{ id: 'validation', label: t('validationDetails'), icon: <IconChecklistOutlineRegular size={16} /> }] : []),
           { id: 'properties', label: t('technicalDetails'), icon: <IconSlidersTwoOutlineRegular size={16} /> },
         ]} onSelect={(id) => {
           setMore(false)
           if (id === 'edit') onEdit()
           else if (id === 'references') { setReferenceDraft(entry.entities); setReferenceVersion(entry.version); setView('references') }
+          else if (id === 'relations') {
+            setView('relations')
+            void actions.onGraph?.({ scope: entry.scope, includeCandidates: false })
+          }
           else setView(id as 'history' | 'relations' | 'properties' | 'validation')
         }} anchor={<Tooltip label={t('more')} portal>
           <Button variant="ghost" aria-label={t('more')} aria-haspopup="menu" aria-expanded={more}
@@ -186,7 +203,17 @@ export function MemoryDetail({ entry, state, actions, busy, t, onEdit, onCheckMe
       {view === 'relations' && <section className={detail.relations} aria-label={t('viewRelations')}>
         <h2>{t('viewRelations')}</h2>
         <MemoryRelations scopeLabel={scopeLabel} entry={entry} entities={state.entities} relations={relations} t={t} />
-        {relatedEntities.length > 1 && <Button variant="outline" disabled={busy} onClick={() => { setRelating(true) }}>
+        {linksLoading && <p role="status">{t('loading')}</p>}
+        <KnowledgeLinkList links={relevantLinks} onOpen={actions.onOpenSource} busy={busy} t={t}
+          onEdit={actions.onKnowledgeLink === undefined ? undefined : setEditingLink}
+          onRemove={actions.onKnowledgeLink === undefined ? undefined : (link) => {
+            void actions.onKnowledgeLink?.({ action: 'remove', id: link.id, ifRevision: link.revision })
+          }} />
+        {actions.onKnowledgeLink !== undefined && entry.enabled && entry.status === 'confirmed' &&
+          <Button variant="outline" disabled={busy} onClick={() => { setEditingLink(null) }}>
+            <IconLinkOutlineRegular size={16} />{t('links.add')}
+          </Button>}
+        {actions.onKnowledgeLink === undefined && relatedEntities.length > 1 && <Button variant="outline" disabled={busy} onClick={() => { setRelating(true) }}>
           <IconLinkOutlineRegular size={16} />{t('addRelation')}
         </Button>}
       </section>}
@@ -208,6 +235,9 @@ export function MemoryDetail({ entry, state, actions, busy, t, onEdit, onCheckMe
       </div>} />
     {relating && <RelationEditor entry={entry} entities={relatedEntities} actions={actions} t={t} busy={busy}
       onClose={() => { setRelating(false) }} />}
+    {editingLink !== undefined && actions.onKnowledgeLink !== undefined &&
+      <KnowledgeLinkEditor entry={editorSource} state={state} existing={editingLink ?? undefined} t={t} busy={busy}
+        onSave={actions.onKnowledgeLink} onClose={() => { setEditingLink(undefined) }} />}
   </AnchoredPanel>
 }
 

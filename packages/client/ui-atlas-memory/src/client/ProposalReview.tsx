@@ -1,19 +1,23 @@
 /** 待判断变更的正文对照与显式处理；草稿由插件工作区持有。 @module */
 import { useState } from 'react'
-import { Button, IconChevronLeftOutlineRegular, Input, Modal } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Button, Checkbox, IconChevronLeftOutlineRegular, Input, Modal, Select } from '@deepseek-ai/dsh-client-ui-primitives'
 import type { PropsRenderFactories, TranslateNS } from '@deepseek-ai/dsh-client-ui-slots'
-import type { MemoryEntry, MemoryFactClaim, MemoryScope } from '@deepseek-ai/dsh-atlas-memory/types'
+import type { MemoryEntry, MemoryFactClaim, MemoryFactType, MemoryScope, ProposedKnowledgeLink } from '@deepseek-ai/dsh-atlas-memory/types'
 import css from './ProposalReview.module.css'
 import { EntitySuggestions, type EntitySuggestionReview } from './EntitySuggestions.tsx'
 import { sameEntityScope } from './entity-ui.ts'
 
 /** 可调整的提案内容，不包含审批身份或来源快照。 */
-export type ProposalContent = Pick<MemoryEntry, 'title' | 'text' | 'scope'>
+export type ProposalContent = Pick<MemoryEntry, 'title' | 'text' | 'scope'> & {
+  kind?: MemoryEntry['kind'] | undefined
+  factType?: MemoryFactType | null | undefined
+}
 
 /** 显示当前授权提案；undefined 旧值表示新增，null 表示旧版本无法核实。 @param props 对照内容、外部草稿与版本绑定操作。 @returns 提案审阅区。 */
 export function ProposalReview({ value, previous, related = [], transition, claim, conflicts, scopeLabel, previousScopeLabel,
   evidence, reason, stale, busy, error,
-  draft, onDraft, onAccept, onIgnore, onBlockSource, onClose, renderFactorySlot, entityReview, t }: PropsRenderFactories & {
+  draft, onDraft, onAccept, onIgnore, onBlockSource, onClose, renderFactorySlot, entityReview, linkReview,
+  canChangeKind, t }: PropsRenderFactories & {
     value: ProposalContent
     related?: readonly MemoryEntry[]
     transition?: { suggested: string | null | undefined; previous?: MemoryEntry; end?: string | undefined } | undefined
@@ -36,6 +40,11 @@ export function ProposalReview({ value, previous, related = [], transition, clai
     onClose(this: void): void
     t: TranslateNS<'atlas.memory'>
     entityReview?: EntitySuggestionReview | undefined
+    canChangeKind?: boolean | undefined
+    linkReview?: { items: readonly ProposedKnowledgeLink[]
+      selected: readonly number[]
+      resolve(this: void, endpoint: ProposedKnowledgeLink['from']): string
+      onChange(this: void, items: number[]): void } | undefined
   }) {
   const [discarding, setDiscarding] = useState<'close' | 'edit' | null>(null)
   const [expandedEvidence, setExpandedEvidence] = useState<number[]>([])
@@ -46,6 +55,10 @@ export function ProposalReview({ value, previous, related = [], transition, clai
   const effectiveFrom = dated ? Date.parse(starts) : undefined
   const end = dated && replacement === undefined && ends !== '' ? Date.parse(ends) : undefined
   const nextScope = (draft ?? value).scope
+  const kinds = ['fact', 'method', 'profile', 'original'] as const
+  const factTypes = ['definition', 'conclusion'] as const
+  const classification = value.factType != null ? t(`facts.${value.factType}`) :
+    value.kind === undefined ? undefined : t(`kind.${value.kind}`)
   const proposedLabel = t(previous === undefined ? 'review.addition' : 'review.after')
   const competing = conflicts?.(nextScope, Number.isFinite(effectiveFrom) ? effectiveFrom : transition?.previous?.validFrom ?? undefined,
     Number.isFinite(end) ? end : transition?.previous?.validUntil) ?? []
@@ -108,6 +121,17 @@ export function ProposalReview({ value, previous, related = [], transition, clai
       })}
     </section>
     {entityReview !== undefined && <EntitySuggestions review={entityReview} disabled={busy || stale} t={t} />}
+    {linkReview !== undefined && <section className={css.sourceReview} aria-label={t('links.suggested')}>
+      <h3>{t('links.suggested')}</h3>
+      {linkReview.items.map((link, index) => <figure key={index} className={css.sourceQuote}>
+        <Checkbox label={[linkReview.resolve(link.from), t(`links.predicate.${link.predicate}`), linkReview.resolve(link.to)].join(' · ')}
+          checked={linkReview.selected.includes(index)} disabled={busy || stale}
+          onChange={(enabled) => {
+            linkReview.onChange(enabled ? [...linkReview.selected, index] : linkReview.selected.filter(value => value !== index))
+          }} />
+        <p className={css.content}>{link.detail}</p><blockquote>{link.quote}</blockquote>
+      </figure>)}
+    </section>}
   </aside>
   const reviewFeedback = <>
     {stale && <p className={css.notice} role="status">{t('review.stale')}</p>}
@@ -131,7 +155,7 @@ export function ProposalReview({ value, previous, related = [], transition, clai
             </>}
           </section>}
           <section aria-label={proposedLabel}>
-            <header><h3>{proposedLabel}</h3><span>{scopeLabel}</span></header>
+            <header><h3>{proposedLabel}</h3><span>{classification === undefined ? scopeLabel : classification + ' · ' + scopeLabel}</span></header>
             {value.title !== value.text.split('\n')[0] && <h4>{value.title}</h4>}
             <p className={css.content}>{value.text}</p>
           </section>
@@ -155,7 +179,7 @@ export function ProposalReview({ value, previous, related = [], transition, clai
         </div>
         <div className={css.actions}>
           <Button variant="outline" disabled={busy || stale || evidence.length === 0}
-            onClick={() => { onDraft({ ...value }) }}>{t('review.adjust')}</Button>
+            onClick={() => { onDraft({ title: value.title, text: value.text, scope: value.scope }) }}>{t('review.adjust')}</Button>
           <Button variant="primary" disabled={acceptDisabled}
             onClick={() => { void onAccept(value, undefined, effectiveFrom, replacement, end) }}>{t('review.accept')}</Button>
         </div>
@@ -170,6 +194,16 @@ export function ProposalReview({ value, previous, related = [], transition, clai
             onChange={(event) => { onDraft({ ...draft, text: event.target.value }) }} /></label>
           <label>{t('titleField')}<Input required maxLength={240} value={draft.title}
             onChange={(event) => { onDraft({ ...draft, title: event.target.value }) }} /></label>
+          {canChangeKind && <label>{t('kind')}<Select aria-label={t('kind')} value={draft.kind ?? value.kind ?? 'fact'}
+            options={kinds.map(kind => ({ value: kind, label: t(`kind.${kind}`) }))}
+            onChange={(selected) => {
+              const kind = kinds.find(item => item === selected)
+              if (kind !== undefined) onDraft({ ...draft, kind, factType: kind === 'fact' ? draft.factType : null })
+            }} /></label>}
+          {(draft.kind ?? value.kind) === 'fact' && <label>{t('facts.type')}<Select aria-label={t('facts.type')}
+            value={(draft.factType === undefined ? value.factType : draft.factType) ?? ''}
+            options={[{ value: '', label: t('kind.fact') }, ...factTypes.map(kind => ({ value: kind, label: t(`facts.${kind}`) }))]}
+            onChange={(selected) => { onDraft({ ...draft, factType: factTypes.find(item => item === selected) ?? null }) }} /></label>}
           {renderFactorySlot('atlas.memory.scope', { value: draft.scope,
             onChange: (scope) => { onDraft({ ...draft, scope }) }, disabled: busy || stale, compact: true })}
         </fieldset>

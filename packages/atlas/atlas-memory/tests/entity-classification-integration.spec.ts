@@ -159,7 +159,8 @@ it('pauses actual native requests and resumes only the remaining entities after 
     for (let index = 3; index < 6; index++) { await held.waitCalls(index + 1); held.calls[index]!.release(output) }
     expect(await waitStatus(ctx, value => value.state === 'completed')).toMatchObject({ total: 4, done: 4, applied: 4 })
     expect(ctx.atlasMemory.catalog().entities.filter(value => value.type === 'project')).toHaveLength(4)
-    const firstSource = records[0]!.entry!.id
+    const firstSource = records.find(row => JSON.stringify(held.calls[0]?.request.messages).includes(row.entry!.id))?.entry?.id
+    if (!firstSource) throw new Error('第一个完成的请求没有包含待分类来源')
     expect(held.calls.filter(call => JSON.stringify(call.request.messages).includes(firstSource))).toHaveLength(1)
     expect(ctx.agents.list()).toEqual([])
   } finally { observer.abort(); await held.close(); await stream.return?.() }

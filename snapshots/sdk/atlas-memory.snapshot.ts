@@ -26,7 +26,8 @@ it('replays Atlas memory correction, semantic recall and withdrawal through a sh
   const fixturePath = join(dir, sessionFixtureName(0, SESSION_FORMAT_VERSION))
   const fixture = author ? undefined : await readFile(fixturePath, 'utf8')
   const tasks = author ? ['Check synthetic preference', 'Correct synthetic memory', 'Withdraw synthetic memory',
-    '陈敏什么时候有空？', 'Find an earlier route by meaning', 'Withdraw semantic memory', '查看陈敏实体。', '忘掉陈敏的关联知识。']
+    '陈敏什么时候有空？\nA. 午餐后\nB. 深夜\nC. 不确定\n请按选项标号回答。',
+    'Find an earlier route by meaning', 'Withdraw semantic memory', '查看陈敏实体。', '忘掉陈敏的关联知识。']
     : parseSessionLog(fixture ?? '').flatMap(event => event.type === 'user/message' && event.data.source.kind === 'user'
       ? [event.data.content.flatMap(block => block.type === 'text' ? [block.text] : []).join('')] : [])
   expect(tasks).toHaveLength(8)

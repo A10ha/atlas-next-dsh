@@ -19,11 +19,15 @@ import type {} from '@deepseek-ai/cordis-plugin-loader'
 import type {} from '@deepseek-ai/dsh-settings'
 import { credentialRef } from '@deepseek-ai/dsh-credentials'
 import { MemoryEmbeddings, emptyEmbeddingSettings, parseEmbeddingSettings } from './embeddings.ts'
-import { MemoryGovernanceManager, memoryGovernanceOf, writableMemoryGovernance, sameMemoryScope as scopeEqual } from './governance.ts'
+import { activeLearningGuidance, MemoryGovernanceManager, memoryGovernanceOf, writableMemoryGovernance,
+  sameMemoryScope as scopeEqual } from './governance.ts'
 import { MemorySources, isGeneratedMemoryContext, memorySourceVersion } from './sources.ts'
 import { hasSchedule, hasScheduleGroup, scheduledAnswer } from './scheduled-facts.ts'
+import { explicitLearningKind, learningEvidence } from './learning-evidence.ts'
 import { isExcludedMemorySource, memoryContainsSecret } from './source-permissions.ts'
-import { answerRecallFilter } from './answer-learning.ts'
+import { answerRecallFilter, MEMORY_EXTRACTION_RULES } from './answer-learning.ts'
+import { applyKnowledgeLink, visibleKnowledgeLinks } from './knowledge-links.ts'
+import type { MemoryKnowledgeLink, MemoryKnowledgeLinkCommand } from './knowledge-link-types.ts'
 import { memoryRelevance } from './relevance.ts'
 import { applyMemoryCommand, findManageableMemory, authorizesMemoryEntityCommand } from './commands.ts'
 import { invalidateMemoryDependencies } from './dependencies.ts'
@@ -50,7 +54,8 @@ import type { EntityClassificationRequest, EntityClassificationSuggestion, Memor
   MemoryEntityQuery, MemoryEntityPage, MemoryRetrievalStatus, MemoryEntityImpact } from './types.ts'
 import { expectedJsonSchema, generatedMethodSchema, methodOutputMatches } from './method-plan.ts'
 import { memoryDomain, snapshotSchema, createSchema, editSchema, scopeSchema, sourceSchema, toolSchema } from './schema.ts'
-import type { MemoryGovernance, MemoryLearningSettings, MemoryFreezeRequest, MemoryFrozenBatch, MemoryProposalDraft, MemoryProposal,
+import type { MemoryGovernance, MemoryLearningRuleRequest, MemoryLearningSettings, MemoryFreezeRequest, MemoryFrozenBatch,
+  MemoryProposalDraft, MemoryProposal,
   MemoryReviewRequest, MemoryMaterialResolver, MemoryAdmissionVerifier, AtlasMemoryDecisionId, AtlasMemoryProposalId, AtlasLearningBatchId,
   MemoryLearningBatch } from './types.ts'
 import type { MessageId } from '@deepseek-ai/dsh-llm/brand'
@@ -557,15 +562,10 @@ export class AtlasMemoryService extends TypertRemoteService {
       if (text === previous.text) return decision
       clearRecall(agent.session, previous.seq, state.revision)
       if (text === '') return { ...decision, startsRequestSeries: true }
-      return { ...decision,
-        startsRequestSeries: true,
-        messages: [...decision.messages,
-          createUserMessage({ content: [{ type: 'text',
-            text }],
-          source: { kind: 'atlas-memory',
-            revision: state.revision,
-            entryIds: entries.map(entry =>
-              entry.id) } })] }
+      const recall = createUserMessage({ content: [{ type: 'text', text }],
+        source: { kind: 'atlas-memory', revision: state.revision, entryIds: entries.map(entry => entry.id) } })
+      // 本轮问题和输出要求保留在召回依据之后。
+      return { ...decision, startsRequestSeries: true, messages: [recall, ...decision.messages] }
     }, { prepend: true })
     this.ctx.on('session/event', (session, event) => {
       if (event.type !== 'user/message' ||
@@ -781,6 +781,54 @@ export class AtlasMemoryService extends TypertRemoteService {
    * @returns 独立可读的当前学习策略。
    */
   learningPolicy(): MemoryLearningSettings { return structuredClone(memoryGovernanceOf(this.snapshot()).learning) }
+  /** 读取各学习入口共用的分类与命名说明。
+   * @returns 供背景提炼使用的规则；来源与写入权限另行核验。
+   */
+  extractionRules(): string { return MEMORY_EXTRACTION_RULES }
+  /** 当前用户规则同时供后台和主动反馈调用。
+   * @returns 启用的补充规则；空文本表示内置规则。
+   */
+  learningGuidance(): string { return activeLearningGuidance(memoryGovernanceOf(this.snapshot())) }
+
+  /** 试跑只接受与正式学习相同的内容限制。
+   * @param text 用户明确提交的来源或规则。
+   * @returns 来源可以发送给已选择的学习模型。
+   */
+  learningInputAllowed(text: string): boolean { return !memoryContainsSecret(text) }
+
+  /** 判断送模型前可排除的有明确次数限制的原文。
+   * @param span 切分后的确切原句。
+   * @param source 原句所在的完整授权来源。
+   * @returns 原文明确限定为一次时为真。
+   */
+  oneOffLearningSpan(span: string, source: string): boolean { return learningEvidence(span, source) === 'one-off' }
+
+  /** 识别可独立作为人审候选的明确原句。
+   * @param quote 已通过学习筛选的原句。
+   * @param ownerStatement 是否来自已授权的本人会话。
+   * @returns 可核对的候选类型。
+   */
+  explicitLearningKind(quote: string, ownerStatement: boolean): ReturnType<typeof explicitLearningKind> {
+    return explicitLearningKind(quote, ownerStatement)
+  }
+
+  /** 核验只读试跑候选。
+   * @param frozen 本次试跑的编号来源。
+   * @param proposals 格式已校验的候选。
+   * @returns 通过证据与范围核验的候选。
+   */
+  previewLearningProposals(frozen: MemoryFrozenBatch, proposals: readonly MemoryProposalDraft[]): MemoryProposalDraft[] {
+    return this.governance.previewProposals(frozen, proposals)
+  }
+
+  /** 持久化新发布规则，或重新启用明确选中的旧版本。
+   * @param request 观察代次及发布或回退操作。
+   * @returns 已保存的完整版本历史及当前代次。
+   */
+  @Remote('learningRules')
+  learningRules(request: MemoryLearningRuleRequest): Promise<MemoryResult<MemoryGovernance>> {
+    return this.governance.learningRules(request)
+  }
 
   /** 学习许可及暂停的原子设置。
    * @param request 观察代次与设置。
@@ -817,9 +865,9 @@ export class AtlasMemoryService extends TypertRemoteService {
   async pendingConversationSources(sessionId: SessionId, beforeSeq: number = Infinity): Promise<MessageId[]> {
     return this.governance.pendingConversationSources(sessionId, beforeSeq)
   }
-  /** 同一批次的原子提案提交。
+  /** 核对整批权限后，原子提交该批通过证据与目标检查的提案。
    * @param request 本批提案。
-   * @returns 已持久候选。
+   * @returns 已持久候选。非空提案全部被拒时返回失败。
    */
   submitProposals(request: { batchId: AtlasLearningBatchId; proposals: MemoryProposalDraft[] }): Promise<MemoryResult<MemoryProposal[]>> {
     return this.governance.submit(request)
@@ -847,6 +895,7 @@ export class AtlasMemoryService extends TypertRemoteService {
   setBatchState(request: { id: AtlasLearningBatchId
     status: MemoryLearningBatch['status']
     sessionId?: SessionId
+    screenedOneOff?: number
     error?: string }): Promise<MemoryResult<MemoryLearningBatch>> {
     return this.governance.setBatchState(request)
   }
@@ -1049,16 +1098,27 @@ export class AtlasMemoryService extends TypertRemoteService {
       .toSorted((a, b) => (b.validFrom ?? -Infinity) - (a.validFrom ?? -Infinity) || b.createdAt - a.createdAt)
     const linked = currentRelations.filter(relation => evidence.has(relation.memoryId) && ids.has(relation.from) && ids.has(relation.to))
     const relations = linked.slice(0, this.graphLimits.relations)
+    const permission = memoryGovernanceOf(state)
+    const allowedLinks = new Set(eligible.filter(entry => (entry.kind !== 'method' || this.methodSourceCurrent(state, entry.source)) &&
+      !(entry.source.refs ?? []).some(ref => isExcludedMemorySource(permission, ref, 'explicit'))).map(entry => entry.id))
+    const knowledgeLinks = historical ? [] : visibleKnowledgeLinks(state, request.scope, allowedLinks).filter((link) => {
+      if (request.entityId !== undefined) return [link.from, link.to].some(value => value.kind === 'entity' && value.id === selectedId)
+      if (request.type !== undefined && ![link.from, link.to].some(value => value.kind === 'entity' && ids.has(value.id))) return false
+      return query === '' || [link.fromTitle, link.toTitle, link.detail].some(value =>
+        value.normalize('NFKC').toLocaleLowerCase().includes(query))
+    })
     return structuredClone({ revision: state.revision, scope: request.scope, entities: visibleEntities,
       entries: entries.map(({ observations: _observations, ...entry }) => ({ ...entry,
         entities: [...new Set(entry.entities.flatMap((id) => {
           const canonical = resolveMemoryEntityId(state, id); return canonical === undefined ? [] : [canonical]
         }))] })), relations,
+      ...(knowledgeLinks.length === 0 ? {} : { knowledgeLinks: knowledgeLinks.slice(0, this.graphLimits.relations) }),
       ...(timeline.length === 0 ? {} : { timeline: timeline.slice(0, this.graphLimits.evidence).map(
         ({ id, seriesId, title, text, source, validFrom, validUntil, createdAt, recordedFrom }) =>
           ({ id, seriesId, title, text, source, validFrom, validUntil, createdAt, recordedFrom })) }),
       ...(filtered ? { matchedEntityIds: matched.map(entity => entity.id) } : {}),
       truncated: matched.length > this.graphLimits.entities || linked.length > relations.length || related.length > entries.length ||
+        knowledgeLinks.length > this.graphLimits.relations ||
         timeline.length > this.graphLimits.evidence })
   }
 
@@ -1420,6 +1480,15 @@ export class AtlasMemoryService extends TypertRemoteService {
     })
   }
 
+  /** 保存、修订或移除一种带明确方向的关系。
+   * @param request 端点、证据及用户观察到的修订。
+   * @returns 原子保存结果；删除成功时为 null。
+   */
+  @Remote('knowledgeLink')
+  knowledgeLink(request: MemoryKnowledgeLinkCommand): Promise<MemoryResult<MemoryKnowledgeLink | null>> {
+    return this.mutate(state => applyKnowledgeLink(state, request))
+  }
+
   /** 记录回答学习与召回反馈，提交时核对评分、依据及现有知识。
    * @param request 回答地址和已观察的反馈版本。
    * @param model 当前学习配置选定的路由。
@@ -1751,10 +1820,11 @@ export class AtlasMemoryService extends TypertRemoteService {
   }
   private parseBackup(document: string): MemorySnapshot {
     const value: unknown = JSON.parse(document)
-    return z.object({ format: z.literal('atlas-memory'), version: z.union([z.literal(1), z.literal(2)]), state: snapshotSchema }).strict().parse(value).state
+    return z.object({ format: z.literal('atlas-memory'), version: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+      state: snapshotSchema }).strict().parse(value).state
   }
   private backupText(value: MemorySnapshot): string {
-    return JSON.stringify({ format: 'atlas-memory', version: 2, state: value }, (_key, item: unknown) => {
+    return JSON.stringify({ format: 'atlas-memory', version: 3, state: value }, (_key, item: unknown) => {
       if (typeof item !== 'object' || item === null || Array.isArray(item)) return item
       return Object.fromEntries(Object.keys(item).sort().flatMap((key) => {
         const value: unknown = Reflect.get(item, key)
@@ -1817,7 +1887,8 @@ export class AtlasMemoryService extends TypertRemoteService {
     }).toSorted((a,
       b) =>
       b.updatedAt - a.updatedAt)
-    const retrievalQuery = asOf === undefined ? query : query.replace(/\b\d{4}-\d{2}-\d{2}\b/g, '').trim()
+    const retrievalQuery = asOf === undefined ? query :
+      query.replace(/^Atlas dates [^\n]+\n/u, '').replace(/\b\d{4}-\d{2}-\d{2}\b/g, '').trim()
     const retrieved = await this.readyRetrieval().query({ query: retrievalQuery, purpose: 'recall', eligible, asOf,
       ...(diagnostic === undefined ? {} : { diagnosticLimit: diagnostic.limit }) }, signal)
     if (diagnostic !== undefined) diagnostic.retrieval = { revision: retrieved.revision, coverage: retrieved.coverage,

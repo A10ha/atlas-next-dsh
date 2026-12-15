@@ -26,6 +26,7 @@ import { awaitsReview, reviewList } from './review-list.ts'
 import { LearningStatus } from './LearningStatus.tsx'
 import type { MemorySourceAddress } from './MemorySourceLinks.tsx'
 import type { LearningView } from './learning-controller.ts'
+import type { MemoryKnowledgeLinkCommand } from '@deepseek-ai/dsh-atlas-memory/types'
 import type { MemoryMaterialsOwnerProps } from './slot-contract.ts'
 import css from './MemoryPage.module.css'
 
@@ -55,6 +56,7 @@ export interface MemoryInjected {
   onRetrievalStatus(this: void): Promise<void>
   onRebuildIndex(this: void): Promise<void>
   onRelate(this: void, request: MemoryRelation): Promise<boolean>
+  onKnowledgeLink?(this: void, request: MemoryKnowledgeLinkCommand): Promise<boolean>
   onMethodWorkspace(this: void, value: MethodWorkspace | undefined): void
   /** 保留素材编辑布局。 @param editing 是否有打开的素材工作区。 */
   onMaterialEditing(this: void, editing: boolean): void
@@ -229,6 +231,7 @@ export function MemoryPage(props: MemoryPageProps) {
         renderFactorySlot={props.renderFactorySlot} t={t} />}
       {entry !== undefined && detailSnapshot !== undefined && !editing &&
         <MemoryDetail key={entry.id} entry={entry} state={detailSnapshot}
+          links={view.graph?.knowledgeLinks} linksLoading={view.graphLoading}
           actions={props} busy={view.busy} t={t} anchorRef={memoryAnchor} scopeName={scopeName}
           scopeLabel={scopeName(entry.scope)} onCheckMethod={() => { openMethod(entry, true) }}
           onClose={closeDetail} onEdit={() => { if (entry.kind === 'method') openMethod(entry); else { beginEditing(); setEditor({ kind: 'edit', entry }) } }} />}

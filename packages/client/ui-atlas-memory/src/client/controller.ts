@@ -27,7 +27,8 @@ export interface MemoryView { catalog: MemorySnapshot | null
   materialEditing?: boolean | undefined
   reviewWorkspace?: { id: AtlasMemoryProposalId
     draft: NonNullable<MemoryReviewRequest['revision']> | null
-    entitySelections?: MemoryEntitySelection[] | undefined } | undefined }
+    entitySelections?: MemoryEntitySelection[] | undefined
+    linkSelections?: number[] | undefined } | undefined }
 /** 生命周期跟随插件；未完成的旧读回不能覆盖较新操作。 */
 export class MemoryController implements HostObservable<MemoryView> {
   private state: MemoryView = { catalog: null, graphQuery: { scope: { kind: 'personal' }, includeCandidates: false }, graph: null, graphLoading: false, loading: false, busy: false, error: null, saved: false }

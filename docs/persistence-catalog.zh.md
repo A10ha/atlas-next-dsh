@@ -6349,7 +6349,7 @@ SHA-256: `5d03ba38734809bcbd2a55221bd938b3b3fc34b49bb686c6113e9e4931e3aa78`
 
 SHA-256: `4cd48f3e5108bd6ebedf7301c3638839b8b2b9db8dbd493974177fbdeb91a01b`
 
-来源：[`packages/api/session-controller/src/types.ts:391`](../packages/api/session-controller/src/types.ts) · [`packages/atlas/atlas-channels/src/types.ts:10`](../packages/atlas/atlas-channels/src/types.ts) · [`packages/atlas/atlas-channels/src/types.ts:6`](../packages/atlas/atlas-channels/src/types.ts) · [`packages/atlas/atlas-decision/src/types.ts:8`](../packages/atlas/atlas-decision/src/types.ts) · [`packages/atlas/atlas-memory/src/governance-types.ts:13`](../packages/atlas/atlas-memory/src/governance-types.ts) · [`packages/atlas/atlas-memory/src/types.ts:13`](../packages/atlas/atlas-memory/src/types.ts) · [`packages/attachment/attachment/src/brand.ts:6`](../packages/attachment/attachment/src/brand.ts) · [`packages/compaction/compaction/src/brand.ts:4`](../packages/compaction/compaction/src/brand.ts) · [`packages/core/session/src/types.ts:21`](../packages/core/session/src/types.ts) · [`packages/experimental/agent-team/src/types.ts:21`](../packages/experimental/agent-team/src/types.ts) · [`packages/experimental/agent-team/src/types.ts:33`](../packages/experimental/agent-team/src/types.ts) · [`packages/experimental/agent-team/src/types.ts:9`](../packages/experimental/agent-team/src/types.ts) · [`packages/experimental/webhook/src/brand.ts:12`](../packages/experimental/webhook/src/brand.ts) · [`packages/experimental/webhook/src/brand.ts:6`](../packages/experimental/webhook/src/brand.ts) · [`packages/experimental/webhook/src/brand.ts:9`](../packages/experimental/webhook/src/brand.ts) · [`packages/feedback/message-feedback/src/types.ts:14`](../packages/feedback/message-feedback/src/types.ts) · [`packages/goal/goal/src/types.ts:17`](../packages/goal/goal/src/types.ts) · [`packages/interaction/commands/src/brand.ts:31`](../packages/interaction/commands/src/brand.ts) · [`packages/interaction/user-approval/src/types.ts:17`](../packages/interaction/user-approval/src/types.ts) · [`packages/jobs/jobs/src/brand.ts:19`](../packages/jobs/jobs/src/brand.ts) · [`packages/llm/llm-retry/src/brand.ts:4`](../packages/llm/llm-retry/src/brand.ts) · [`packages/llm/llm/src/brand.ts:16`](../packages/llm/llm/src/brand.ts) · [`packages/llm/llm/src/brand.ts:31`](../packages/llm/llm/src/brand.ts) · [`packages/llm/llm/src/brand.ts:43`](../packages/llm/llm/src/brand.ts) · [`packages/llm/llm/src/brand.ts:67`](../packages/llm/llm/src/brand.ts) · [`packages/schedule/schedule/src/types.ts:14`](../packages/schedule/schedule/src/types.ts) · [`packages/session/session-title/src/index.ts:42`](../packages/session/session-title/src/index.ts) · [`packages/session/session-title/src/types.ts:17`](../packages/session/session-title/src/types.ts) · [`packages/workflow/workflow/src/types.ts:13`](../packages/workflow/workflow/src/types.ts)
+来源：[`packages/api/session-controller/src/types.ts:391`](../packages/api/session-controller/src/types.ts) · [`packages/atlas/atlas-channels/src/types.ts:10`](../packages/atlas/atlas-channels/src/types.ts) · [`packages/atlas/atlas-channels/src/types.ts:6`](../packages/atlas/atlas-channels/src/types.ts) · [`packages/atlas/atlas-decision/src/types.ts:8`](../packages/atlas/atlas-decision/src/types.ts) · [`packages/atlas/atlas-memory/src/governance-types.ts:14`](../packages/atlas/atlas-memory/src/governance-types.ts) · [`packages/atlas/atlas-memory/src/types.ts:15`](../packages/atlas/atlas-memory/src/types.ts) · [`packages/attachment/attachment/src/brand.ts:6`](../packages/attachment/attachment/src/brand.ts) · [`packages/compaction/compaction/src/brand.ts:4`](../packages/compaction/compaction/src/brand.ts) · [`packages/core/session/src/types.ts:21`](../packages/core/session/src/types.ts) · [`packages/experimental/agent-team/src/types.ts:21`](../packages/experimental/agent-team/src/types.ts) · [`packages/experimental/agent-team/src/types.ts:33`](../packages/experimental/agent-team/src/types.ts) · [`packages/experimental/agent-team/src/types.ts:9`](../packages/experimental/agent-team/src/types.ts) · [`packages/experimental/webhook/src/brand.ts:12`](../packages/experimental/webhook/src/brand.ts) · [`packages/experimental/webhook/src/brand.ts:6`](../packages/experimental/webhook/src/brand.ts) · [`packages/experimental/webhook/src/brand.ts:9`](../packages/experimental/webhook/src/brand.ts) · [`packages/feedback/message-feedback/src/types.ts:14`](../packages/feedback/message-feedback/src/types.ts) · [`packages/goal/goal/src/types.ts:17`](../packages/goal/goal/src/types.ts) · [`packages/interaction/commands/src/brand.ts:31`](../packages/interaction/commands/src/brand.ts) · [`packages/interaction/user-approval/src/types.ts:17`](../packages/interaction/user-approval/src/types.ts) · [`packages/jobs/jobs/src/brand.ts:19`](../packages/jobs/jobs/src/brand.ts) · [`packages/llm/llm-retry/src/brand.ts:4`](../packages/llm/llm-retry/src/brand.ts) · [`packages/llm/llm/src/brand.ts:16`](../packages/llm/llm/src/brand.ts) · [`packages/llm/llm/src/brand.ts:31`](../packages/llm/llm/src/brand.ts) · [`packages/llm/llm/src/brand.ts:43`](../packages/llm/llm/src/brand.ts) · [`packages/llm/llm/src/brand.ts:67`](../packages/llm/llm/src/brand.ts) · [`packages/schedule/schedule/src/types.ts:14`](../packages/schedule/schedule/src/types.ts) · [`packages/session/session-title/src/index.ts:42`](../packages/session/session-title/src/index.ts) · [`packages/session/session-title/src/types.ts:17`](../packages/session/session-title/src/types.ts) · [`packages/workflow/workflow/src/types.ts:13`](../packages/workflow/workflow/src/types.ts)
 
 `string`
 
@@ -7502,7 +7502,7 @@ SHA-256: `5107de2f1edcd78bc08580d779065af452c367df4cb910b58ab432442bf1c0c2`
 
 SHA-256: `cca48045e487c69f07b4be6e85b28abd88a9fb4ecdb5382f41fb086d36afb818`
 
-来源：[`packages/atlas/atlas-memory/src/index.ts:171`](../packages/atlas/atlas-memory/src/index.ts)
+来源：[`packages/atlas/atlas-memory/src/index.ts:176`](../packages/atlas/atlas-memory/src/index.ts)
 
 | 属性 | 存在性 | 类型 |
 |---|---|---|
@@ -7516,7 +7516,7 @@ SHA-256: `cca48045e487c69f07b4be6e85b28abd88a9fb4ecdb5382f41fb086d36afb818`
 
 SHA-256: `da2964ef6b08743989fac731977d4b4904d7748d28c9b993c4c9dee1643e5d16`
 
-来源：[`packages/atlas/atlas-learning/src/index.ts:36`](../packages/atlas/atlas-learning/src/index.ts)
+来源：[`packages/atlas/atlas-learning/src/index.ts:39`](../packages/atlas/atlas-learning/src/index.ts)
 
 | 属性 | 存在性 | 类型 |
 |---|---|---|
@@ -7529,7 +7529,7 @@ SHA-256: `da2964ef6b08743989fac731977d4b4904d7748d28c9b993c4c9dee1643e5d16`
 
 SHA-256: `84fc5a48af37bd0bc57f618fe12280f5182f7d7c50a582904512072a552d6176`
 
-来源：[`packages/atlas/atlas-memory/src/index.ts:165`](../packages/atlas/atlas-memory/src/index.ts)
+来源：[`packages/atlas/atlas-memory/src/index.ts:170`](../packages/atlas/atlas-memory/src/index.ts)
 
 | 属性 | 存在性 | 类型 |
 |---|---|---|
@@ -7543,7 +7543,7 @@ SHA-256: `84fc5a48af37bd0bc57f618fe12280f5182f7d7c50a582904512072a552d6176`
 
 SHA-256: `ed4559ccbdd85697255ee511a62ffede389a07fc302e47a9886192d90105e412`
 
-来源：[`packages/atlas/atlas-memory/src/index.ts:166`](../packages/atlas/atlas-memory/src/index.ts)
+来源：[`packages/atlas/atlas-memory/src/index.ts:171`](../packages/atlas/atlas-memory/src/index.ts)
 
 | 属性 | 存在性 | 类型 |
 |---|---|---|
@@ -7559,7 +7559,7 @@ SHA-256: `ed4559ccbdd85697255ee511a62ffede389a07fc302e47a9886192d90105e412`
 
 SHA-256: `05a8f10141026be9e95cd938639df0d4c3d92136ee94e063497f49c0360d8a12`
 
-来源：[`packages/atlas/atlas-memory/src/index.ts:165`](../packages/atlas/atlas-memory/src/index.ts)
+来源：[`packages/atlas/atlas-memory/src/index.ts:170`](../packages/atlas/atlas-memory/src/index.ts)
 
 | 属性 | 存在性 | 类型 |
 |---|---|---|

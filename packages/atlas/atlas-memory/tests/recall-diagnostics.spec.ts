@@ -37,7 +37,7 @@ it('is opt-in and preserves the same model-visible memory with diagnostic collec
   expect(contexts[0]).toEqual(contexts[1])
 })
 
-it('reports scope, confirmation, zero recall and unchanged snapshots without copying source text', async () => {
+it('reports eligibility and prepares a fresh snapshot after idle without copying source text', async () => {
   const { ctx, provider } = await boot(await freshRoot(), false, 'root-native', 64, undefined, { recallDiagnostics: true })
   const records = capture(ctx)
   const fact = await remember(ctx, '星河发布需要保留回滚方案')
@@ -56,7 +56,7 @@ it('reports scope, confirmation, zero recall and unchanged snapshots without cop
     expect(JSON.stringify(records)).not.toContain(fact.text)
     expect(JSON.stringify(records)).not.toContain('星河发布')
     await run(owner.agent, '星河发布')
-    expect(records[2]).toMatchObject({ phase: 'prepared', snapshot: { reused: true } })
+    expect(records[2]).toMatchObject({ phase: 'prepared', snapshot: { reused: false, selectedCount: 1 } })
     expect(records[3]).toMatchObject({ phase: 'request-started', matchesPrepared: true })
     await run(owner.agent, '计算十七加四')
     expect(records[4]).toMatchObject({ phase: 'prepared', snapshot: { selectedCount: 0 } })
